@@ -159,6 +159,10 @@ Penyelesaian yang dihasilkan memvalidasi bentuk respons, teks biasa, asal usul a
 
 `202610140001_warranty_pending_status.sql` menambahkan `pending` pada constraint `warranty_tickets_status_check`. Kelima nilai lama dan default `new` dipertahankan. Migrasi tidak mengubah baris tiket, solusi, bukti, trigger, atau kebijakan akses. Jalur rilis otomatis menerapkannya sebelum promosi aplikasi. Lihat [kontrol status garansi](../features/warranty.md#restored-status-controls).
 
+## Waktu solusi tiket garansi
+
+Migrasi lokal `202611100001_warranty_solution_timestamp.sql` menambahkan kolom `solution_at timestamptz` yang boleh null pada `warranty_tickets`. Tiket lama yang sudah bersolusi diisi dengan `updated_at`-nya; trigger `warranty_tickets_updated` dimatikan selama pengisian dalam transaksi yang sama agar `updated_at` dan notifikasi admin tidak berubah, lalu diaktifkan kembali. Fungsi `gascomp_update_warranty_timestamp()` diperluas: selain `updated_at`, ia mengisi `solution_at` hanya ketika nilai `solution` berubah dan mengosongkannya bila solusi dikosongkan. Constraint, RLS, dan hak akses tidak berubah. Migrasi belum diterapkan ke produksi dan harus diterapkan melalui jalur rilis sebelum aplikasi baru dipromosikan. Lihat [ekspor berdasarkan tanggal solusi](../features/warranty.md#solution-date-export).
+
 ## Penyimpanan CareDirect
 
 Migrasi lokal `202610220001_care_direct_reports.sql` menambahkan tabel laporan terpisah, identitas pengiriman unik, pembatasan status, RLS dan pencabutan akses `anon`/`authenticated`, serta bucket video privat 50 MiB. Metadata JSONB menyimpan laporan dan identitas bukti; hanya server menggunakan peran layanan. [Spesifikasi CareDirect](../features/care-direct.md) memiliki kontrak pelanggan/admin.

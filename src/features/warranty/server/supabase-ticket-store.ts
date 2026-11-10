@@ -5,6 +5,7 @@ import path from "node:path";
 import { createAdminSupabaseClient } from "@/shared/integrations/supabase/server";
 import type { WarrantyEvidence, WarrantyEvidenceKind, WarrantyTicket, WarrantyTicketStatus, WarrantySolution } from "../model/types";
 import type { WarrantyTicketInput } from "../model/input";
+import type { ExportDateBasis } from "../model/ticket-export";
 import { allowedExtension, evidenceInputs } from "../model/evidence";
 
 import { claimStorageFetch, uploadClaimEvidence } from "./claim-storage";
@@ -84,7 +85,8 @@ export async function saveSupabaseTicket(input: WarrantyTicketInput, ticketId: s
   }
 }
 
-export async function listSupabaseTickets(bounds?: { start: string; end: string }): Promise<WarrantyTicket[]> {
+export async function listSupabaseTickets(bounds?: { start: string; end: string }, basis: ExportDateBasis = "submitted"): Promise<WarrantyTicket[]> {
+  const dateColumn = basis === "solution" ? "solution_at" : "submitted_at";
   const client = createAdminSupabaseClient();
   if (!client) return [];
   const ticketRows: Record<string, unknown>[] = [];
@@ -96,7 +98,7 @@ export async function listSupabaseTickets(bounds?: { start: string; end: string 
     if (bounds && table === "warranty_evidence") continue;
     for (let offset = 0; ; offset += 500) {
       let query = client.from(table).select("*").order(order).range(offset, offset + 499);
-      if (bounds) query = query.gte("submitted_at", bounds.start).lt("submitted_at", bounds.end);
+      if (bounds) query = query.gte(dateColumn, bounds.start).lt(dateColumn, bounds.end);
       const result = await query;
       if (result.error) throw result.error;
       rows.push(...(result.data ?? []));
@@ -106,6 +108,7 @@ export async function listSupabaseTickets(bounds?: { start: string; end: string 
   return ticketRows.filter((row) => !row.deleted_at).sort((a, b) => String(b.submitted_at).localeCompare(String(a.submitted_at))).map((row) => ({
     ticketId: String(row.ticket_id), status: row.status as WarrantyTicketStatus,
     solution: row.solution as WarrantySolution | null,
+    solutionAt: row.solution_at ? String(row.solution_at) : null,
     submittedAt: String(row.submitted_at), updatedAt: String(row.updated_at),
     customer: { name: String(row.customer_name), email: String(row.customer_email), whatsapp: String(row.customer_whatsapp) },
     product: { id: row.product_id ? String(row.product_id) : undefined, name: String(row.product_name), sku: String(row.sku) },

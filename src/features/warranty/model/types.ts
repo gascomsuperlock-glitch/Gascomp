@@ -24,6 +24,8 @@ export type WarrantyTicket = {
   ticketId: string;
   status: WarrantyTicketStatus;
   solution?: WarrantySolution | null;
+  // When the saved solution last changed; null while the ticket has no solution.
+  solutionAt?: string | null;
   submittedAt: string;
   updatedAt: string;
   customer: {
