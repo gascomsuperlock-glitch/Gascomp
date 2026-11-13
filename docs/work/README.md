@@ -18,6 +18,7 @@ verifikasi file saat ini sebelum mempercayainya. Indeks ini bukan daftar tugas p
 | Kegagalan halaman browser saat mengirim klaim garansi | [Pengiriman garansi](handoffs/handoff-warranty-submission-complete-v1.md) |
 | Solusi klaim garansi tukar tambah pada tiket garansi | [Solusi tukar tambah](handoffs/handoff-warranty-trade-in-complete-v2.md) |
 | Ekspor tiket garansi berdasarkan tanggal solusi | [Ekspor tanggal solusi](handoffs/handoff-warranty-solution-date-export-review-v1.md) |
+| Catatan Resolution input admin | [Catatan Resolution](handoffs/handoff-resolution-records-review-v1.md) |
 | Perubahan pengetahuan yang ada dan catatan produk | [Pengetahuan](handoffs/handoff-knowledge-review-v1.md) |
 | Seluruh vault pengetahuan untuk Gascomp Assistant | [Pengetahuan penuh asisten](handoffs/handoff-full-knowledge-assistant-v1.md) |
 | Balasan Duoke 24/7 dari Obsidian admin Q&A, diorkestasi oleh Hermes melalui Chrome tanpa antarmuka | [Hermes Duoke](handoffs/handoff-duoke-hermes-active-v2.md) |

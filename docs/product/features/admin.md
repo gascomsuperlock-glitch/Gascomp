@@ -25,6 +25,7 @@ Header halaman depan publik mencakup tautan **Admin login** pada desktop dan mob
 | Pengaturan | Kelola tujuan WhatsApp dan jam dukungan |
 | Pusat Layanan | Tambah, edit, aktifkan, nonaktifkan, dan hapus lokasi Indonesia; lihat [support](support.md) |
 | Tiket Garansi | Tinjau pengajuan pribadi dan perbarui status |
+| Resolution | Buat, lihat, edit, hapus, dan ekspor catatan Resolution input admin; lihat [Resolution](resolution.md) |
 
 Gambar menerima JPG, PNG, atau WebP hingga 8 MB masing-masing dan enam gambar per produk. Browser mengompresnya menjadi WebP sebelum unggah. Gambar yang dikelola administrator dan konten dipertahankan ketika data Duoke atau gudang diimpor kembali.
 
@@ -45,6 +46,8 @@ Respons penyimpanan memakai panjang byte UTF-8 eksplisit dan menonaktifkan trans
 Dashboard dapat mengunduh satu kode QR per produk ketika `GASCOMP_PUBLIC_BASE_URL` dikonfigurasi dengan origin HTTPS produksi. Dashboard juga menyediakan tindakan Klaim Garansi, Gascomp Care, dan Pusat Layanan sesuai konteks produk dan SKU saat ini.
 
 Ruang kerja **Service Centers** yang terpisah menggunakan tindakan **Save location** eksplisit untuk setiap lokasi. Edit dan persistensinya tidak bergantung pada **Save**/**Cancel** katalog. Lihat [administrasi Pusat Layanan](support.md#service-center-administration) untuk kolom wajib, pemilihan peta, dan visibilitas.
+
+Ruang kerja **Resolution** yang terpisah mencatat pengiriman sparepart, barang kurang, dan barang salah yang hanya diinput admin. Setiap catatan disimpan dengan tindakan simpannya sendiri lewat endpoint `/admin/resolution/...`, sehingga tidak bergantung pada **Save**/**Cancel** katalog. Lihat [Resolution](resolution.md) untuk formulir, validasi, dan ekspor CSV.
 
 <a id="help-content-workspace"></a>
 ## Ruang kerja konten bantuan

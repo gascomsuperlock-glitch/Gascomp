@@ -14,6 +14,7 @@ Supabase PostgreSQL adalah database bersama utama; Supabase Storage menyimpan ga
 | Metadata gambar dan hubungan produk/variasi | PostgreSQL |
 | Laporan kendala CareDirect | Tabel `care_direct_reports` privat dan bucket `care-direct-evidence` privat; video hingga 50 MiB |
 | Tiket garansi dan metadata bukti | Tabel PostgreSQL privat |
+| Catatan Resolution input admin | Tabel `resolution_records` privat; akses hanya server |
 | Akun GascompCare, sesi, dan batas login | Tabel PostgreSQL privat; akses hanya server |
 | Lokasi pusat layanan | PostgreSQL; pembacaan publik terbatas pada lokasi aktif |
 | File bukti garansi | Bucket `warranty-evidence` privat; file video hingga 50 MB |
@@ -170,3 +171,8 @@ Migrasi lokal `202610220001_care_direct_reports.sql` menambahkan tabel laporan t
 Bukti diunggah sebelum metadata laporan diterbitkan. Pengulangan dengan identitas dan isi yang sama mengembalikan laporan tersimpan; isi berbeda ditolak. Kegagalan konfirmasi penyimpanan direkonsiliasi sebelum bukti dihapus. Jika database tidak dapat memastikan apakah penulisan berhasil, bukti dipertahankan agar laporan yang mungkin sudah tersimpan tidak kehilangan videonya. Kondisi tersebut memerlukan pemeriksaan operasional; jangan menghapus objek hanya karena respons klien gagal.
 
 Pengembangan tanpa Supabase menyimpan data privat di `.data/care-direct`; produksi tanpa konfigurasi penyimpanan menolak pengiriman. Migrasi diterapkan dan diverifikasi melalui GitHub Actions `39715753674` pada 22 Oktober 2026 sebelum promosi commit `0f58985` ke `main`. Pembacaan produksi mengonfirmasi bucket privat, batas 50 MiB, dan penolakan akses tabel anonim; uji sintetis pengiriman/status/video live lulus dan data uji dibersihkan. Bukti pengujian terisolasi dan rilis berada di [serah terima CareDirect](../../work/handoffs/handoff-care-direct-complete-v1.md).
+
+<a id="resolution-records-migration"></a>
+## Penyimpanan catatan Resolution
+
+Migrasi `202611130001_resolution_records.sql` (belum diterapkan ke produksi) menambahkan tabel `resolution_records` dengan kolom bertipe, `id` berformat `RES-` ditambah UUID huruf kecil, `version` untuk optimistic concurrency, constraint panjang dan format, nilai `resolution` terbatas pada `spare_part`, `missing_item`, dan `wrong_item`, serta indeks `resolution_records_created_at_idx`. RLS diaktifkan, akses dicabut dari `public`, `anon`, dan `authenticated`, dan hanya `service_role` yang dapat memilih, menambah, mengubah, dan menghapus. `supabase/release-baseline.json` tidak diubah oleh migrasi ini. Jalur rilis harus menerapkannya sebelum aplikasi dipromosikan, dengan otorisasi pemilik terpisah. Lihat [Resolution](../features/resolution.md#storage).

@@ -21,6 +21,7 @@ Baca spesifikasi produk yang sesuai, lalu hanya baca konteks untuk area yang aka
 | `src/features/catalog/` | [Baca konteks](src/features/catalog/CONTEXT.md) | Katalog dan bantuan produk |
 | `src/features/care-direct/` | [Baca konteks](src/features/care-direct/CONTEXT.md) | Laporan kendala CareDirect |
 | `src/features/warranty/` | [Baca konteks](src/features/warranty/CONTEXT.md) | Klaim garansi dan tiket |
+| `src/features/resolution/` | [Baca konteks](src/features/resolution/CONTEXT.md) | Catatan Resolution input admin |
 | `src/features/gascomp-care/` | [Baca konteks](src/features/gascomp-care/CONTEXT.md) | Keanggotaan GascompCare |
 | `src/features/service-center/` | [Baca konteks](src/features/service-center/CONTEXT.md) | Direktori pusat layanan |
 | `src/features/ai-assistance/` | [Baca konteks](src/features/ai-assistance/CONTEXT.md) | Bantuan AI pelanggan |
@@ -54,3 +55,10 @@ Gunakan [alur kerja kontinuitas](docs/work/workflow.md) untuk menyimpan kemajuan
 
 Tangkap koreksi yang dapat digunakan kembali dengan [alur kerja pembelajaran](docs/work/learning.md).
 Untuk tugas berulang, gunakan prosedur konkret yang ditautkan oleh konteks foldernya; periksa bukti berlabel sebelum menganggap bahwa metode tersebut terverifikasi.
+
+<a id="router-change-log"></a>
+## Log perubahan
+
+Catatan satu baris per tugas Model Router. Rincian dan bukti tetap berada di catatan serah terima.
+
+- 2026-11-13 — Menu admin Resolution (`src/features/resolution/`, `src/app/admin/resolution/`, migrasi `202611130001`) ditambahkan secara lokal; lihat [serah terima](docs/work/handoffs/handoff-resolution-records-review-v1.md).
