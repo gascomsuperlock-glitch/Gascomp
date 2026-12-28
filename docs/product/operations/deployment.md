@@ -326,8 +326,21 @@ Bukti lengkap berada di [serah terima CareDirect](../../work/handoffs/handoff-ca
 
 Commit `4ba3d5e` dirilis melalui `release` dan Actions `39722309878` yang berhasil. Build `support` `01a161dd-6272-7066-a485-98e7d669121d` selesai pukul 11.29.06 WIB dengan commit serta waktu runtime yang cocok. Tidak ada migrasi baru atau perubahan hosting. Penghapusan laporan sintetis dan video privat diverifikasi lewat browser live serta pembacaan database/Storage; [bukti lengkap](../../work/handoffs/handoff-care-direct-complete-v1.md#tambahan-opsi-hapus--22-oktober-2026).
 
+## Rilis alur publik CareDirect dua langkah — 22 Oktober 2026
+
+Commit `7edf5d2` dirilis melalui `release` dan Actions `39731044155` yang berhasil. Build `support` `01a16232-1f1f-73ac-95cd-6f1fa19f03e5` selesai pukul 13.01.46 WIB; hash commit, path versi, dan waktu runtime sesuai. Tidak ada migrasi baru atau perubahan hosting. Browser live memverifikasi alur dua langkah, persetujuan, tiket lengkap, dan pengulangan idempoten; laporan sintetis beserta videonya dibersihkan. Dua galat penutupan proses sekitar pergantian versi tidak berulang pada pemeriksaan lanjutan. Lihat [bukti CareDirect](../../work/handoffs/handoff-care-direct-complete-v1.md).
+
 ## Penegasan target support pada 23 Oktober 2026
 
 Pemilik mengoreksi bahwa aplikasi yang dimaksud adalah kode murni dan menetapkan `support.gascompsuperlock.com` sebagai target rilis. Aplikasi tersebut sudah memakai JavaScript/TypeScript melalui Next.js. Jangan menafsirkan keberadaan WordPress pada domain induk sebagai instruksi migrasi domain induk. Branch eksperimen migrasi situs utama tidak termasuk rilis support. Konfirmasi domain sebelum memilih implementasi dan layanan yang akan diubah.
 
 Pembaruan keamanan support memakai Next.js/eslint-config-next 16.4.2 dan perbaikan transitif kompatibel; CLI shadcn ditempatkan pada devDependencies. Penanda publik `/deployment.json` untuk rilis ini berisi `support-security-20261023`; penanda harus dicocokkan dengan commit dan state build Hostinger, bukan menjadi bukti tunggal versi aktif. Audit runtime bersih tidak membuktikan keamanan total.
+
+<a id="support-rust-hosting-decision"></a>
+## Keputusan tempat menjalankan support versi Rust — 18 November 2026
+
+**Digantikan pada 28 Desember 2026:** pemilik menghentikan Rust. Support tetap aplikasi Next.js; lihat [serah terima Bun](../../work/handoffs/handoff-bun-rewrite-complete-v1.md). Keputusan lama di bawah hanya sejarah.
+
+Sumber: pemilik menjawab daftar keputusan terbuka penulisan ulang Rust dengan "ikuti rekomendasi kamu, lanjutkan semuanya". Keputusan: server support versi Rust (`gs-support`) berjalan sebagai proses yang terus hidup pada VPS atau kontainer kecil di belakang Cloudflare. Situs utama tetap halaman statis di Hostinger. Alasan yang dinyatakan agen dan diterima pemilik: hosting bersama tidak menjalankan biner yang terus hidup, dan verifikasi video butuh `ffmpeg`.
+
+Belum dilakukan dan masing-masing butuh perintah tersendiri: penyediaan server, perubahan DNS atau Cloudflare, pemulihan Supabase, dan peralihan rute. Aplikasi Next.js di Hostinger tetap yang melayani `support.gascompsuperlock.com`. Urutan peralihan yang diusulkan ada di [prosedur peralihan support](../../work/procedures/support-rust-cutover.md); keadaan kodenya di [serah terima Rust](../../work/handoffs/handoff-rust-rewrite-active-v2.md#rust-round-4).

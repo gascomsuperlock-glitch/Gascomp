@@ -1,8 +1,8 @@
 <a id="full-knowledge-assistant-handoff"></a>
 # Penyerahan pengetahuan penuh Gascomp Assistant
 
-Diperbarui: 2026-09-23
-Status: Pekerja produksi dijalankan ulang atas izin pemilik; pemeriksaan browser belum dilakukan
+Diperbarui: 2026-10-22
+Status: Pekerja produksi aktif; uji percakapan dan cakupan vault dicatat di pembaruan terbaru
 
 <a id="objective"></a>
 ## Tujuan
@@ -77,3 +77,17 @@ Pemilik mendorong `2e02c83` ke `release`. GitHub Actions [35831713953](https://g
 Berbeda dengan dua rilis sebelumnya, build Git otomatis Hostinger kali ini berhasil tanpa perlu unggah arsip. Situs live menyajikan build baru sekitar sembilan puluh detik setelah promosi: `Gascomp Assistant` tidak lagi muncul pada HTML dan `Ayu` muncul pada label tombol, judul panel, serta `aria-label`. Halaman depan, halaman produk, klaim garansi, dan pusat layanan mengembalikan HTTP 200; `/admin` mengembalikan 307 ke login sebagaimana mestinya.
 
 Pekerja produksi berjalan sejak 14:22:05 tanpa baris galat baru, dan vault menghasilkan 855 entri pada versi `365b72b8f093f164`. Perilaku model nyata terhadap Ayu di browser dan evaluasi ketahanan 24 jam tetap tertunda; pemeriksaan ini adalah uji asap rute dan penanda build, bukan pengujian percakapan pelanggan.
+
+## Pemulihan customer support web pada 22 Oktober 2026
+
+Pemilik meminta customer support web dijalankan memakai memori Obsidian. Pemeriksaan langsung menemukan proses produksi berjalan dan model `qwen3.5:4b` tersedia, tetapi kedua jalur vault pada konfigurasi produksi sudah tidak ada. Temuan ini menggantikan asumsi kesiapan dari catatan September.
+
+Konfigurasi privat produksi sekarang menunjuk sumber aktual `douke-chat/knowledge/Douke Knowledge Base/Duoke`. Enam template antarmuka dipulihkan dari `213fb91^` ke direktori privat `scraping/.private/ai-assistance/production/interface-templates`; salam diselaraskan dengan identitas Ayu pada spesifikasi. Tidak ada jawaban produk lama yang dipulihkan dan tidak ada catatan Obsidian yang diubah. Konfigurasi sebelumnya dicadangkan di direktori privat produksi.
+
+`load_bundle` berhasil: 2.008 dokumen terindeks dan 473 entri gabungan, versi `1516dce9fdcc99d1792a092e2238f523f4ae03cd95b2e5e354fdf72b10ca448c`. Layanan `com.gascomp.ai-assistance.production.worker` dijalankan ulang. Browser Playwright membuka situs publik dan menemukan tombol Ayu; API sesi pada origin situs mengonfirmasi `availability=ready` serta salam Ayu. Pemeriksaan pertama saat startup masih `unavailable`, kemudian pemeriksaan berikutnya siap.
+
+Cakupan ini mengikuti pembaca website yang ada: `Percakapan`, `Produk`, serta pohon opsional terdokumentasi. Folder baru `Aturan Bot`, `Jawaban Baku`, dan `Produk Master` serta `Kamus Alias.md` belum didukung pembaca tersebut; jumlah di atas bukan bukti bahwa seluruh struktur Obsidian terbaru sudah dimuat. Penyelarasan pembaca dengan struktur baru dan uji ketahanan 24 jam tetap terbuka. Mac, model lokal, dan koneksi internet harus tetap tersedia.
+
+Tidak ada perubahan kode aplikasi, migrasi, atau deployment. Pengujian aplikasi/build tidak dijalankan karena perubahan hanya konfigurasi runtime privat dan dokumentasi. Langkah lanjutan: verifikasi cakupan folder baru sebelum memperluas klaim penggunaan seluruh memori Obsidian.
+
+Uji percakapan sintetis melalui browser/API situs selesai: pertanyaan bahan `PISAU-6SET` menerima klarifikasi varian/toko, dengan status tetap `ready`. Ini membuktikan alur antrean hingga respons berjalan, bukan ketepatan jawaban faktual untuk SKU tersebut. Tidak ada percakapan pelanggan yang dibaca atau dibalas secara manual dalam pengujian.

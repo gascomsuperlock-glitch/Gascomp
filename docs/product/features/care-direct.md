@@ -53,3 +53,5 @@ Commit `0f58985` aktif di produksi sejak 22 Oktober 2026 pukul 10.24.31 WIB. Pen
 Opsi hapus laporan dan video aktif pada commit `4ba3d5e` sejak 22 Oktober 2026 pukul 11.29.06 WIB. Konfirmasi/batal, penghapusan baris dan objek privat, serta pengulangan DELETE telah diperiksa di produksi menggunakan satu laporan sintetis yang sudah dibersihkan.
 
 Alur publik dua langkah, persetujuan wajib, dan tiket WhatsApp lengkap aktif pada commit `7edf5d2` sejak 22 Oktober 2026 pukul 13.01.46 WIB. Uji browser live dan pengiriman/ulang kirim sintetis berhasil; data uji telah dibersihkan.
+
+Penghapusan blok catatan formulir dan sukses aktif pada commit `5523f84` sejak 22 Oktober 2026 pukul 16.47.08 WIB. Browser live kedua bahasa pada ukuran ponsel/desktop telah memverifikasi penghapusan; rincian dan batas pengujian terdapat pada [serah terima CareDirect](../../work/handoffs/handoff-care-direct-complete-v1.md).

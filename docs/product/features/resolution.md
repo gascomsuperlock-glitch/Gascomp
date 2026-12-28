@@ -119,6 +119,6 @@ File diawali BOM, baris dipisah CRLF, setiap sel dikutip, dan `"` digandakan. Se
 <a id="status"></a>
 ## Status
 
-Diimplementasikan secara lokal pada 13 November 2026; migrasi `202611130001_resolution_records.sql` belum diterapkan ke produksi; belum di-deploy; hasil verifikasi dicatat pada catatan serah terima.
+Dirilis pada 13 November 2026 dengan commit `14914bd`. Migrasi `202611130001_resolution_records.sql` diterapkan lewat jalur rilis oleh [GitHub Actions 43361590227](https://github.com/gascomsuperlock-glitch/Gascomp/actions/runs/43361590227) sebelum promosi ke `main`. Build Hostinger `01a1d30a-074f-71d7-93fc-92cd200db333` selesai pada pukul 10.55.28 WIB dan runtime mengonfirmasi rilis aktif. Menu Resolution dan isi tabel belum diperiksa langsung di produksi. Bukti eksekusi dan pemeriksaan yang tersisa dicatat dalam [serah terima](../../work/handoffs/handoff-resolution-records-review-v1.md).
 
 Urutan rilis: migrasi harus diterapkan lewat jalur rilis sebelum aplikasi dipromosikan, dengan otorisasi pemilik terpisah untuk penerapan migrasi dan deployment. Ikuti [prosedur deployment Hostinger](../../work/procedures/hostinger-deployment.md).
