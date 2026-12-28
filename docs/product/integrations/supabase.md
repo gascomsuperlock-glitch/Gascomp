@@ -31,6 +31,25 @@ Alur data: **Duoke atau gudang → validasi/normalisasi → Supabase → panel a
 
 Status: tabel katalog, konten bantuan, riwayat impor, tiket garansi, dan bukti telah diimplementasikan. Bucket `product-images` dan `warranty-evidence` dikonfigurasi. Lihat [penyiapan Supabase](../../setup/supabase.md).
 
+<a id="platform-options-2026-12-28"></a>
+## Arah platform 28 Desember 2026: pindah ke Odoo
+
+- **Recorded:** 2026-12-28
+- **Source:** Pemilik, 28 Desember 2026 (kutipan persis): "Tapi kita kan gak bakalan pakai lagi supabase? kita kan mau migrasi juga ke odooo". Sebelumnya pemilik menyebut biaya Supabase sebagai alasan dan meminta database khusus yang tidak bercampur dengan ERP.
+- **Decision:** Supabase tidak dilanjutkan; data website pindah ke Odoo. Jangan mengusulkan proyek Supabase baru sebagai tujuan akhir.
+- **Bentuk yang disetujui:** website tetap React/Node, data di database Odoo Community yang terpisah dari ERP. Rinciannya di [rencana migrasi Odoo](odoo.md), yang masih menunggu ACC pemilik.
+
+### Usulan agen sebelum keputusan itu (digantikan)
+
+Pemilik menanyakan apakah website sebaiknya pindah ke Odoo Website Builder karena biaya Supabase, dan apakah database-nya akan tercampur dengan ERP. Usulan agen, menunggu keputusan pemilik:
+
+- Pertahankan aplikasi React/Next.js dengan Supabase paket Pro. Database website tetap terpisah dari Odoo dan Accurate.
+- Odoo Website di database ERP yang sama tidak disarankan: data website akan bercampur dengan manufaktur dan SO, dan fitur khusus harus ditulis ulang. Database Odoo terpisah memungkinkan, tetapi [satu langganan Enterprise hanya untuk satu database](https://www.odoo.com/documentation/20.0/administration/on_premise.html).
+- Penghematan yang dapat dinilai setelah ukuran data terukur: aturan retensi video, atau memindahkan video ke penyimpanan berkas seperti Cloudflare R2.
+- Integrasi satu arah ke Odoo lewat API, misalnya tiket garansi, dapat dibuat kemudian sebagai pekerjaan terpisah.
+
+Pemulihan layanan mendahului semua pilihan ini; lihat [serah terima gangguan Supabase](../../work/handoffs/handoff-supabase-storage-restricted-blocked-v1.md).
+
 <a id="automated-migration-baseline"></a>
 ## Baseline migrasi otomatis
 
@@ -163,7 +182,7 @@ Penyelesaian yang dihasilkan memvalidasi bentuk respons, teks biasa, asal usul a
 
 ## Waktu solusi tiket garansi
 
-Migrasi lokal `202611100001_warranty_solution_timestamp.sql` menambahkan kolom `solution_at timestamptz` yang boleh null pada `warranty_tickets`. Tiket lama yang sudah bersolusi diisi dengan `updated_at`-nya; trigger `warranty_tickets_updated` dimatikan selama pengisian dalam transaksi yang sama agar `updated_at` dan notifikasi admin tidak berubah, lalu diaktifkan kembali. Fungsi `gascomp_update_warranty_timestamp()` diperluas: selain `updated_at`, ia mengisi `solution_at` hanya ketika nilai `solution` berubah dan mengosongkannya bila solusi dikosongkan. Constraint, RLS, dan hak akses tidak berubah. Migrasi belum diterapkan ke produksi dan harus diterapkan melalui jalur rilis sebelum aplikasi baru dipromosikan. Lihat [ekspor berdasarkan tanggal solusi](../features/warranty.md#solution-date-export).
+`202611100001_warranty_solution_timestamp.sql` menambahkan kolom `solution_at timestamptz` yang boleh null pada `warranty_tickets`. Tiket lama yang sudah bersolusi diisi dengan `updated_at`-nya; trigger `warranty_tickets_updated` dimatikan selama pengisian dalam transaksi yang sama agar `updated_at` dan notifikasi admin tidak berubah, lalu diaktifkan kembali. Fungsi `gascomp_update_warranty_timestamp()` diperluas: selain `updated_at`, ia mengisi `solution_at` hanya ketika nilai `solution` berubah dan mengosongkannya bila solusi dikosongkan. Constraint, RLS, dan hak akses tidak berubah. Jalur rilis otomatis menerapkannya pada 10 November 2026 sebelum promosi aplikasi. Lihat [ekspor berdasarkan tanggal solusi](../features/warranty.md#solution-date-export).
 
 ## Penyimpanan CareDirect
 
@@ -176,4 +195,4 @@ Pengembangan tanpa Supabase menyimpan data privat di `.data/care-direct`; produk
 <a id="resolution-records-migration"></a>
 ## Penyimpanan catatan Resolution
 
-Migrasi `202611130001_resolution_records.sql` (belum diterapkan ke produksi) menambahkan tabel `resolution_records` dengan kolom bertipe, `id` berformat `RES-` ditambah UUID huruf kecil, `version` untuk optimistic concurrency, constraint panjang dan format, nilai `resolution` terbatas pada `spare_part`, `missing_item`, dan `wrong_item`, serta indeks `resolution_records_created_at_idx`. RLS diaktifkan, akses dicabut dari `public`, `anon`, dan `authenticated`, dan hanya `service_role` yang dapat memilih, menambah, mengubah, dan menghapus. `supabase/release-baseline.json` tidak diubah oleh migrasi ini. Jalur rilis harus menerapkannya sebelum aplikasi dipromosikan, dengan otorisasi pemilik terpisah. Lihat [Resolution](../features/resolution.md#storage).
+Migrasi `202611130001_resolution_records.sql` (diterapkan lewat jalur rilis pada 13 November 2026; isi tabel belum dibaca langsung di produksi) menambahkan tabel `resolution_records` dengan kolom bertipe, `id` berformat `RES-` ditambah UUID huruf kecil, `version` untuk optimistic concurrency, constraint panjang dan format, nilai `resolution` terbatas pada `spare_part`, `missing_item`, dan `wrong_item`, serta indeks `resolution_records_created_at_idx`. RLS diaktifkan, akses dicabut dari `public`, `anon`, dan `authenticated`, dan hanya `service_role` yang dapat memilih, menambah, mengubah, dan menghapus. `supabase/release-baseline.json` tidak diubah oleh migrasi ini. Jalur rilis harus menerapkannya sebelum aplikasi dipromosikan, dengan otorisasi pemilik terpisah. Lihat [Resolution](../features/resolution.md#storage).
