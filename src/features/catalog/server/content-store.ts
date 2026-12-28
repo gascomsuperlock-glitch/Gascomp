@@ -4,7 +4,7 @@ import snapshot from "@/features/catalog/data/catalog-snapshot.json" with { type
 import { DEFAULT_CONTENT } from "@/features/catalog/model/default-content";
 import type { Product, SiteContent } from "@/features/catalog/model/types";
 import { createAdminSupabaseClient, createPublicSupabaseClient, isSupabaseConfigured } from "@/shared/integrations/supabase/server";
-import { isDataServiceOnline } from "@/shared/lib/data-service";
+import { isDataServiceOnline, isMysqlService } from "@/shared/lib/data-service";
 import { jsonArray, type Row, text, statusFromProduct, mapProduct } from "@/features/catalog/model/product-mappers";
 
 import { videoRecords } from "@/features/catalog/model/video-records";
@@ -94,6 +94,8 @@ export async function loadPublicSiteContent(): Promise<LoadedSiteContent> {
 }
 
 export async function loadAdminSiteContent(): Promise<LoadedSiteContent> {
+  // The catalog has not moved to MySQL yet, so the admin panel shows it without editing.
+  if (isMysqlService()) return { content: CATALOG_SNAPSHOT, storageMode: "static" };
   if (!isSupabaseConfigured()) return { content: DEFAULT_CONTENT, storageMode: "local" };
   try {
     return { content: await loadFromSupabase(true), storageMode: "supabase" };

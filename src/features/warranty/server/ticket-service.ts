@@ -2,11 +2,13 @@ import "server-only";
 import { purchaseDateError } from "../model/claim-eligibility";
 import { randomBytes } from "node:crypto";
 import { isSupabaseConfigured } from "@/shared/integrations/supabase/server";
+import { isMysqlService } from "@/shared/lib/data-service";
 import type { WarrantyTicketInput } from "../model/input";
 import type { WarrantyTicketStatus, WarrantySolution } from "../model/types";
 import { ticketExportDate, type ExportDateBasis } from "../model/ticket-export";
 import { deleteLocalTicket, saveLocalTicket, listLocalTickets, updateLocalTicketStatus, readLocalEvidence } from "./local-ticket-store";
 import { deleteSupabaseTicket, saveSupabaseTicket, listSupabaseTickets, updateSupabaseTicketStatus, readSupabaseEvidence } from "./supabase-ticket-store";
+import { deleteMysqlTicket, listMysqlTickets, mysqlEvidenceResponse, saveMysqlTicket, updateMysqlTicketStatus } from "./mysql-ticket-store";
 import { supabaseEvidenceResponse } from "./supabase-evidence";
 import { evidenceResponse } from "./evidence-response";
 
@@ -20,17 +22,18 @@ export async function saveWarrantyTicket(input: WarrantyTicketInput) {
   if (error) throw new Error(error);
   const ticketId = createTicketId();
   const submittedAt = new Date().toISOString();
-  const ticket = isSupabaseConfigured()
-    ? await saveSupabaseTicket(input, ticketId, submittedAt)
-    : await saveLocalTicket(input, ticketId, submittedAt);
+  const save = isMysqlService() ? saveMysqlTicket : isSupabaseConfigured() ? saveSupabaseTicket : saveLocalTicket;
+  const ticket = await save(input, ticketId, submittedAt);
   return { ticketId: ticket.ticketId, submittedAt: ticket.submittedAt };
 }
 
 export async function listWarrantyTickets() {
+  if (isMysqlService()) return listMysqlTickets();
   return isSupabaseConfigured() ? listSupabaseTickets() : listLocalTickets();
 }
 
 export async function updateWarrantyTicketStatus(ticketId: string, status: WarrantyTicketStatus | undefined, solution: WarrantySolution | undefined) {
+  if (isMysqlService()) return updateMysqlTicketStatus(ticketId, status, solution);
   return isSupabaseConfigured() ? updateSupabaseTicketStatus(ticketId, status, solution) : updateLocalTicketStatus(ticketId, status, solution);
 }
 
@@ -39,17 +42,20 @@ export async function readWarrantyEvidence(ticketId: string, evidenceId: string)
 }
 
 export async function warrantyEvidenceResponse(request: Request, ticketId: string, evidenceId: string) {
+  if (isMysqlService()) return mysqlEvidenceResponse(request, ticketId, evidenceId);
   if (isSupabaseConfigured()) return supabaseEvidenceResponse(request, ticketId, evidenceId);
   const evidence = await readLocalEvidence(ticketId, evidenceId);
   return evidence ? evidenceResponse(request, evidence) : null;
 }
 
 export async function deleteWarrantyTicket(ticketId: string) {
+  if (isMysqlService()) return deleteMysqlTicket(ticketId);
   return isSupabaseConfigured() ? deleteSupabaseTicket(ticketId) : deleteLocalTicket(ticketId);
 }
 
 export async function listWarrantyTicketsForRange(bounds: { start: string; end: string }, basis: ExportDateBasis = "submitted") {
-  const tickets = isSupabaseConfigured() ? await listSupabaseTickets(bounds, basis) : await listLocalTickets();
+  const tickets = isMysqlService() ? await listMysqlTickets(bounds, basis)
+    : isSupabaseConfigured() ? await listSupabaseTickets(bounds, basis) : await listLocalTickets();
   const start = Date.parse(bounds.start);
   const end = Date.parse(bounds.end);
   // Tickets without the chosen date, such as unsolved tickets in solution mode, are left out.

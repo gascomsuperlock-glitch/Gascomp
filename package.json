@@ -30,6 +30,7 @@
     "brochure:preview": "node scripts/catalog/import-brochure-descriptions.mjs",
     "brochure:push": "node scripts/catalog/import-brochure-descriptions.mjs --apply",
     "supabase:check": "node scripts/supabase/check-supabase-connection.mjs",
+    "test:mysql": "node --test src/shared/integrations/mysql/server.test.mjs src/features/warranty/server/mysql-ticket-store.test.mjs src/features/care-direct/server/mysql-report-store.test.mjs",
     "test": "node --test \"src/**/*.test.mjs\" \"scripts/**/*.test.mjs\"",
     "typecheck": "next typegen && tsc --noEmit",
     "ai:check": "scraping/.venv/bin/python -m scraping.ai_assistance.worker --check",
@@ -49,6 +50,7 @@
     "leaflet": "^1.9.4",
     "lucide-react": "^1.43.0",
     "mediabunny": "1.56.3",
+    "mysql2": "^3.27.0",
     "next": "16.4.2",
     "qrcode": "^1.5.4",
     "react": "19.2.8",
@@ -66,8 +68,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.2",
+    "shadcn": "^4.22.1",
     "tailwindcss": "^4",
-    "typescript": "^5",
-    "shadcn": "^4.22.1"
+    "typescript": "^5"
   }
 }

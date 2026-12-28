@@ -1,5 +1,5 @@
 import { postWarrantyClaim } from "@/features/warranty/server/claim-route";
-import { whenDataServiceOnline } from "@/shared/lib/data-service";
+import { whenPublicIntakeOpen } from "@/shared/storage/public-intake";
 
 export const runtime = "nodejs";
-export const POST = whenDataServiceOnline(postWarrantyClaim);
+export const POST = whenPublicIntakeOpen("warranty", postWarrantyClaim);

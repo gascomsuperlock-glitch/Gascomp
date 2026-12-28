@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { CareDirectForm } from "@/features/care-direct/components/care-direct-form";
 import { requestLanguage } from "@/shared/i18n/request-language";
 import { DataServiceUnavailable } from "@/features/catalog/components/data-service-unavailable";
-import { isDataServiceOnline } from "@/shared/lib/data-service";
+import { isPublicIntakeOpen } from "@/shared/storage/public-intake";
 
 export async function generateMetadata(): Promise<Metadata> {
   const language = await requestLanguage();
@@ -17,6 +17,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CareDirectPage() {
   await connection();
-  if (!isDataServiceOnline()) return <DataServiceUnavailable />;
+  if (!(await isPublicIntakeOpen("care-direct"))) return <DataServiceUnavailable />;
   return <CareDirectForm />;
 }

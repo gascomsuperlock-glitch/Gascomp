@@ -1,4 +1,4 @@
 import { postCareDirectReport } from "@/features/care-direct/server/report-route";
-import { whenDataServiceOnline } from "@/shared/lib/data-service";
+import { whenPublicIntakeOpen } from "@/shared/storage/public-intake";
 export const runtime = "nodejs";
-export const POST = whenDataServiceOnline(postCareDirectReport);
+export const POST = whenPublicIntakeOpen("care-direct", postCareDirectReport);

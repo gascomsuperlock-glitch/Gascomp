@@ -1,0 +1,61 @@
+// Applied in order by server.ts under a database lock. MariaDB commits each DDL statement on its own,
+// so every statement must be safe to repeat. Never edit an applied entry; add a new one.
+export const MYSQL_MIGRATIONS: readonly { id: string; statements: readonly string[] }[] = [
+  {
+    id: "202612280001_warranty_and_care_direct",
+    statements: [
+      `CREATE TABLE IF NOT EXISTS warranty_tickets (
+        ticket_id VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        claim_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        status VARCHAR(16) NOT NULL DEFAULT 'new',
+        solution VARCHAR(32) NULL,
+        solution_at DATETIME(3) NULL,
+        submitted_at DATETIME(3) NOT NULL,
+        updated_at DATETIME(3) NOT NULL,
+        deleted_at DATETIME(3) NULL,
+        customer_name VARCHAR(255) NOT NULL,
+        customer_email VARCHAR(255) NOT NULL,
+        customer_whatsapp VARCHAR(64) NOT NULL,
+        product_id VARCHAR(191) NULL,
+        product_name VARCHAR(255) NOT NULL,
+        sku VARCHAR(255) NOT NULL,
+        store VARCHAR(255) NOT NULL,
+        purchase_date DATE NOT NULL,
+        order_number VARCHAR(255) NOT NULL,
+        purchase_price DECIMAL(18,2) NOT NULL,
+        problem TEXT NOT NULL,
+        PRIMARY KEY (ticket_id),
+        UNIQUE KEY warranty_tickets_claim (claim_key),
+        KEY warranty_tickets_submitted (submitted_at),
+        KEY warranty_tickets_solution (solution_at),
+        CONSTRAINT warranty_tickets_status CHECK (status IN ('new','pending','reviewing','approved','rejected','closed')),
+        CONSTRAINT warranty_tickets_solution_value CHECK (solution IN ('warranty_claim','missing_item','wrong_item','return_refund','spare_part','partial_refund','usage_guidance','trade_in')),
+        CONSTRAINT warranty_tickets_price CHECK (purchase_price >= 0)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+      `CREATE TABLE IF NOT EXISTS warranty_evidence (
+        id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        ticket_id VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        kind VARCHAR(8) NOT NULL,
+        original_name VARCHAR(255) NOT NULL,
+        storage_path VARCHAR(191) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        mime_type VARCHAR(100) NOT NULL,
+        size_bytes BIGINT NOT NULL,
+        created_at DATETIME(3) NOT NULL,
+        PRIMARY KEY (id),
+        UNIQUE KEY warranty_evidence_path (storage_path),
+        KEY warranty_evidence_ticket (ticket_id),
+        CONSTRAINT warranty_evidence_ticket_fk FOREIGN KEY (ticket_id) REFERENCES warranty_tickets (ticket_id) ON DELETE CASCADE,
+        CONSTRAINT warranty_evidence_kind CHECK (kind IN ('invoice','photo','video')),
+        CONSTRAINT warranty_evidence_size CHECK (size_bytes > 0)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+      `CREATE TABLE IF NOT EXISTS care_direct_reports (
+        id CHAR(39) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        created_at DATETIME(3) NOT NULL,
+        record LONGTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+        PRIMARY KEY (id),
+        KEY care_direct_reports_created (created_at),
+        CONSTRAINT care_direct_reports_record CHECK (JSON_VALID(record))
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    ],
+  },
+];

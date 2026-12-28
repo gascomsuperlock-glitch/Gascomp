@@ -5,7 +5,7 @@ import { whenDataServiceOnline } from "@/shared/lib/data-service";
 const NO_STORE_HEADERS = { "Cache-Control": "private, no-store" };
 
 export const GET = whenDataServiceOnline(async () => {
-  if (!(await getAdminSession())) {
+  if (!(await getAdminSession("warranty"))) {
     return Response.json(
       { success: false, error: "Your admin session has expired. Sign in again." },
       { status: 401, headers: NO_STORE_HEADERS },
@@ -22,4 +22,4 @@ export const GET = whenDataServiceOnline(async () => {
       { status: 503, headers: NO_STORE_HEADERS },
     );
   }
-});
+}, "warranty");

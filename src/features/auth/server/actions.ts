@@ -15,7 +15,7 @@ export async function loginAction(
   _previousState: LoginState,
   formData: FormData,
 ): Promise<LoginState> {
-  if (!isDataServiceOnline()) {
+  if (!isDataServiceOnline("admin")) {
     return { error: "The admin panel is paused while the database is being moved." };
   }
   if (!isAuthConfigured()) {
@@ -46,7 +46,7 @@ export async function loginAction(
 }
 
 export async function logoutAction() {
-  const session = await getAdminSession();
+  const session = await getAdminSession("admin");
   if (!session) return;
 
   const cookieStore = await cookies();

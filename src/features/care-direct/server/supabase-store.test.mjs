@@ -25,7 +25,7 @@ const client = {
   },
 };
 globalThis.careStoreClient=client;
-const hooks=registerHooks({resolve(s,c,n){if(s==='./video-response')return n('./video-response.ts',c);if(s==='server-only')return {url:'data:text/javascript,export {};',shortCircuit:true};if(s==='@/shared/integrations/supabase/server')return {url:'data:text/javascript,export function createAdminSupabaseClient(){return globalThis.careStoreClient}',shortCircuit:true};return n(s,c);}});
+const hooks=registerHooks({resolve(s,c,n){if(s.startsWith('.')&&!s.endsWith('.ts')&&!c.parentURL?.includes('/node_modules/'))return n(s+'.ts',c);if(s.startsWith('@/shared/')&&!s.includes('/supabase/'))return n(new URL('../../../'+s.slice(2)+'.ts',import.meta.url).href,c);if(s==='server-only')return {url:'data:text/javascript,export {};',shortCircuit:true};if(s==='@/shared/integrations/supabase/server')return {url:'data:text/javascript,export function createAdminSupabaseClient(){return globalThis.careStoreClient}',shortCircuit:true};return n(s,c);}});
 const {deleteCareDirectReport,saveCareDirectReport,streamCareDirectVideo}=await import('./report-store.ts');hooks.deregister();
 const input={name:'Test',problem:'Problem',whatsapp:'628123456789',orderNumber:'ORDER',submissionId:'7a338492-4907-4629-89a0-8195b3897b36'};
 const video=new File(['video bytes'],'video.mp4');

@@ -11,7 +11,7 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier === "@/shared/lib/data-service") return { url: new URL("./data-service.ts", import.meta.url).href, shortCircuit: true };
   return next(specifier, context);
 } });
-const { isDataServiceOnline, whenDataServiceOnline } = await import("./data-service.ts");
+const { isDataServiceOnline, isMysqlService, whenDataServiceOnline } = await import("./data-service.ts");
 const supabase = await import("../integrations/supabase/server.ts");
 hooks.deregister();
 
@@ -79,4 +79,18 @@ test("no Supabase client is created offline even when the URL and keys are set",
   assert.ok(supabase.createAdminSupabaseClient());
   assert.ok(supabase.createPublicSupabaseClient());
   assert.equal(state.clients, 2);
+});
+
+test("MySQL serves only the features that moved to it", async () => {
+  process.env.GASCOMP_DATA_SERVICE = "mysql";
+  assert.equal(isMysqlService(), true);
+  assert.equal(isDataServiceOnline(), false);
+  for (const feature of ["admin", "warranty", "care-direct"]) assert.equal(isDataServiceOnline(feature), true, feature);
+  const handler = () => new Response("handled");
+  assert.equal((await whenDataServiceOnline(handler)()).status, 503);
+  assert.equal((await whenDataServiceOnline(handler, "warranty")()).status, 200);
+  assert.equal(supabase.isSupabaseConfigured(), false);
+  assert.equal(supabase.createAdminSupabaseClient(), null);
+  delete process.env.GASCOMP_DATA_SERVICE;
+  assert.equal(isDataServiceOnline("warranty"), false);
 });
