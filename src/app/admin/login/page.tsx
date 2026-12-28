@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { AdminLoginForm } from "@/features/auth/components/admin-login-form";
 import { Brand } from "@/shared/components/brand";
 import { getAdminSession, isAuthConfigured } from "@/features/auth/server/session";
+import { isDataServiceOnline } from "@/shared/lib/data-service";
 
 export const metadata: Metadata = {
   title: "Admin Login",
@@ -38,7 +39,13 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           <p className="mt-7 text-[10px] font-extrabold tracking-[0.16em] text-[#0066ff]">RESTRICTED AREA</p>
           <h1 className="mt-2 text-3xl font-black tracking-[-0.045em]">Admin login</h1>
           <p className="mt-3 text-sm leading-6 text-[#758089]">Sign in to manage Gascomp product SKUs, tutorials, FAQs, and QR codes.</p>
-          <AdminLoginForm ticketId={ticketId} configured={isAuthConfigured()} />
+          {isDataServiceOnline() ? (
+            <AdminLoginForm ticketId={ticketId} configured={isAuthConfigured()} />
+          ) : (
+            <p role="status" className="mt-6 rounded-2xl bg-[#fff6e5] p-4 text-sm font-semibold leading-6 text-[#6b4a00]">
+              Panel admin ditutup sementara karena database sedang dipindahkan. Untuk saat ini belum ada akun yang bisa masuk. / The admin panel is paused while the database is being moved. No account can sign in for now.
+            </p>
+          )}
         </section>
 
         <p className="mt-5 text-center text-[10px] font-semibold text-[#8a949b]">The session expires automatically after 8 hours.</p>

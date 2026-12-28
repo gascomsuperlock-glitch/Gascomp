@@ -1,11 +1,13 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { createAdminSupabaseClient } from "@/shared/integrations/supabase/server";
+import { isDataServiceOnline } from "@/shared/lib/data-service";
 import { getCarePreviewDatabase } from "./preview-database";
 import type { CareMember } from "../model/types";
 
 export const memberColumns = "id,member_number,name,username,whatsapp,order_reference,created_at,must_change_password";
 export function careDatabase() {
+  if (!isDataServiceOnline()) throw new Error("unavailable");
   const preview = getCarePreviewDatabase(process.env);
   if (preview) return createClient(preview.url, preview.key, { auth: { autoRefreshToken: false, persistSession: false } });
   const db = createAdminSupabaseClient();

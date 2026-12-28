@@ -1,9 +1,11 @@
 import { parseTicketId } from "@/shared/lib/ticket-links";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { AdminDashboard } from "@/features/admin/components/admin-dashboard";
 import { ContentProvider } from "@/features/catalog/components/content-provider";
 import { loadAdminSiteContent } from "@/features/catalog/server/content-store";
 import { listWarrantyTickets } from "@/features/warranty/server/ticket-service";
+import { isDataServiceOnline } from "@/shared/lib/data-service";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
@@ -12,6 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ ticket?: string | string[] }> }) {
+  await connection();
+  if (!isDataServiceOnline()) return <AdminDataUnavailable />;
   const ticketId = parseTicketId((await searchParams).ticket);
   const publicBaseUrl = getPublicBaseUrl();
   const [loaded, ticketResult] = await Promise.all([
@@ -35,6 +39,15 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     <ContentProvider initialContent={loaded.content} storageMode={loaded.storageMode}>
       <AdminDashboard key={ticketId ?? "dashboard"} initialTicketId={ticketId} initialTickets={ticketResult.tickets} backendError={loaded.error} ticketError={ticketResult.error} publicBaseUrl={publicBaseUrl} />
     </ContentProvider>
+  );
+}
+
+function AdminDataUnavailable() {
+  return (
+    <main className="mx-auto max-w-2xl px-5 py-16 text-[#021b40]">
+      <h1 className="text-2xl font-extrabold">Admin data is unavailable</h1>
+      <p role="status" className="mt-4 text-base leading-7 text-[#566779]">The database is being moved. Admin data cannot be shown and nothing can be edited for now.</p>
+    </main>
   );
 }
 

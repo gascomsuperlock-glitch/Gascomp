@@ -1,9 +1,10 @@
 import { getAdminSession } from "@/features/auth/server/session";
 import { listWarrantyTickets } from "@/features/warranty/server/ticket-service";
+import { whenDataServiceOnline } from "@/shared/lib/data-service";
 
 const NO_STORE_HEADERS = { "Cache-Control": "private, no-store" };
 
-export async function GET() {
+export const GET = whenDataServiceOnline(async () => {
   if (!(await getAdminSession())) {
     return Response.json(
       { success: false, error: "Your admin session has expired. Sign in again." },
@@ -21,4 +22,4 @@ export async function GET() {
       { status: 503, headers: NO_STORE_HEADERS },
     );
   }
-}
+});

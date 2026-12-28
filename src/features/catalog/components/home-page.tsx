@@ -87,7 +87,7 @@ export function HomePage() {
                 <Link key={product.id} href={`/produk/${product.slug}`} className={styles.productCard}>
                   <div className={styles.productImage}><ProductVisual tone={product.tone} image={getPrimaryProductImage(product)} alt={product.name} className="h-60 rounded-2xl" /><span className={styles.productBadge}>{copy.productGuide}</span></div>
                   <div className={styles.productCopy}>
-                    <p translate="no">{product.sku} · {product.model}</p>
+                    <p translate="no">{[product.sku, product.model].filter(Boolean).join(" · ")}</p>
                     <h3 translate="no">{product.name}</h3>
                     <p className={styles.productDescription}>{product.description || copy.productFallback}</p>
                     <span className={styles.productAction}>{copy.productAction} <span><ArrowRight aria-hidden="true" size={19} /></span></span>

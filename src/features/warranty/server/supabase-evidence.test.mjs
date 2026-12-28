@@ -6,6 +6,7 @@ const hooks = registerHooks({ resolve(specifier, context, nextResolve) {
   if (specifier === "server-only") return { url: "data:text/javascript,export {};", shortCircuit: true };
   if (specifier === "@/shared/integrations/supabase/server") return { url: new URL("../../../shared/integrations/supabase/server.ts", import.meta.url).href, shortCircuit: true };
   if (specifier === "./evidence-response") return { url: new URL("./evidence-response.ts", import.meta.url).href, shortCircuit: true };
+  if (specifier === "@/shared/lib/data-service") return { url: new URL("../../../shared/lib/data-service.ts", import.meta.url).href, shortCircuit: true };
   return nextResolve(specifier, context);
 } });
 const { supabaseEvidenceResponse } = await import("./supabase-evidence.ts");
@@ -13,6 +14,7 @@ hooks.deregister();
 const originalFetch = globalThis.fetch;
 const originalUrl = process.env.SUPABASE_URL;
 const originalKey = process.env.SUPABASE_SECRET_KEY;
+process.env.GASCOMP_DATA_SERVICE = "supabase";
 process.env.SUPABASE_URL = "https://evidence.example.test";
 process.env.SUPABASE_SECRET_KEY = "test-service-key";
 const bytes = new Uint8Array([0, 1, 2, 3, 4, 5]);

@@ -2,11 +2,12 @@ import { getAdminSession } from "@/features/auth/server/session";
 import { warrantyEvidenceResponse } from "@/features/warranty/server/ticket-service";
 import { evidenceResponse } from "@/features/warranty/server/evidence-response";
 import { createVideoPreview } from "@/features/warranty/server/video-preview";
+import { whenDataServiceOnline } from "@/shared/lib/data-service";
 
-export async function GET(
+export const GET = whenDataServiceOnline(async (
   request: Request,
   { params }: { params: Promise<{ ticketId: string; evidenceId: string }> },
-) {
+) => {
   const privateHeaders = { "Cache-Control": "private, no-store" };
   if (!(await getAdminSession())) return new Response("Unauthorized", { status: 401, headers: privateHeaders });
   const { ticketId, evidenceId } = await params;
@@ -34,6 +35,6 @@ export async function GET(
   }
   return await warrantyEvidenceResponse(request, ticketId, evidenceId)
     ?? new Response("Evidence not found", { status: 404, headers: privateHeaders });
-}
+});
 
 export const HEAD = GET;

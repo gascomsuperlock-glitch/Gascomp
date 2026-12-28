@@ -19,6 +19,6 @@ export default defineConfig({
     url: baseURL,
     timeout: 120_000,
     reuseExistingServer: !process.env.CI,
-    env: { GASCOMP_AI_ASSISTANCE_ENABLED: "false" },
+    env: { GASCOMP_AI_ASSISTANCE_ENABLED: "false", GASCOMP_DATA_SERVICE: "supabase" },
   },
 });

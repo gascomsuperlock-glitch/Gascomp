@@ -5,6 +5,7 @@ import { FloatingWhatsappButton } from "@/features/catalog/components/floating-w
 import { loadPublicSiteContent } from "@/features/catalog/server/content-store";
 import { LanguageProvider } from "@/shared/i18n/language-context";
 import { requestLanguage } from "@/shared/i18n/request-language";
+import { isDataServiceOnline } from "@/shared/lib/data-service";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <LanguageProvider initialLanguage={language}>
           <ContentProvider initialContent={loaded.content} storageMode={loaded.storageMode}>
             {children}
-            {process.env.GASCOMP_AI_ASSISTANCE_ENABLED === "true" ? <AssistantPanel /> : <FloatingWhatsappButton />}
+            {isDataServiceOnline() && process.env.GASCOMP_AI_ASSISTANCE_ENABLED === "true" ? <AssistantPanel /> : <FloatingWhatsappButton />}
           </ContentProvider>
         </LanguageProvider>
       </body>

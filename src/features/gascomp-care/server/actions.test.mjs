@@ -30,6 +30,7 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
     export const cookies = async () => ({ get: () => ({value: globalThis.careActionTest.state.cookie}), set: (...args) => {globalThis.careActionTest.state.writes.push(args); globalThis.careActionTest.state.cookie=args[1];} });
   `);
   if (specifier === 'next/navigation') return mock('export const redirect = path => {throw new Error(`REDIRECT:${path}`)};');
+  if (specifier === '@/shared/lib/data-service') return mock('export const isDataServiceOnline = () => true;');
   if (specifier === '@/features/auth/server/session') return mock('export const getAdminSession = async () => globalThis.careActionTest.state.admin;');
   if (specifier === '@/shared/integrations/supabase/server') return mock('export const createAdminSupabaseClient = () => globalThis.careActionTest.state.configured ? globalThis.careActionTest.db : null;');
   if (specifier.startsWith('./') && context.parentURL?.includes('/gascomp-care/server/') && !specifier.endsWith('.ts') && !specifier.endsWith('.mjs')) return next(`${specifier}.ts`, context);

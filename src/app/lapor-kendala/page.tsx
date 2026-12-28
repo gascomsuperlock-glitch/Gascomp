@@ -1,6 +1,9 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { CareDirectForm } from "@/features/care-direct/components/care-direct-form";
 import { requestLanguage } from "@/shared/i18n/request-language";
+import { DataServiceUnavailable } from "@/features/catalog/components/data-service-unavailable";
+import { isDataServiceOnline } from "@/shared/lib/data-service";
 
 export async function generateMetadata(): Promise<Metadata> {
   const language = await requestLanguage();
@@ -12,6 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function CareDirectPage() {
+export default async function CareDirectPage() {
+  await connection();
+  if (!isDataServiceOnline()) return <DataServiceUnavailable />;
   return <CareDirectForm />;
 }

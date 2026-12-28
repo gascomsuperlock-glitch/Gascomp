@@ -1,5 +1,8 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { WarrantyClaimPage as WarrantyClaimPageContent } from "@/features/warranty/components/warranty-claim-page";
+import { DataServiceUnavailable } from "@/features/catalog/components/data-service-unavailable";
+import { isDataServiceOnline } from "@/shared/lib/data-service";
 
 export const metadata: Metadata = {
   title: "Warranty Claim",
@@ -14,6 +17,9 @@ export default async function WarrantyClaimPage({
   const query = await searchParams;
   const defaultSku = typeof query.sku === "string" ? query.sku.slice(0, 80) : "";
   const defaultProduct = typeof query.product === "string" ? query.product.slice(0, 180) : "";
+
+  await connection();
+  if (!isDataServiceOnline()) return <DataServiceUnavailable productName={defaultProduct || undefined} />;
 
   return <WarrantyClaimPageContent defaultProduct={defaultProduct} defaultSku={defaultSku} />;
 }
