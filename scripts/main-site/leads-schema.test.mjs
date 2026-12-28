@@ -12,7 +12,7 @@ test("lead storage rejects public access and serializes idempotency and acceptan
     await db.exec(
       await readFile(
         new URL(
-          "../../supabase/migrations/202610230001_main_site_leads.sql",
+          "../../supabase/migrations/202612280001_main_site_leads.sql",
           import.meta.url,
         ),
         "utf8",

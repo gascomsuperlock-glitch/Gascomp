@@ -145,7 +145,7 @@ Tunggu keputusan pemilik pada tujuh butir di atas dan persetujuan atas isi halam
 - [Penyiapan dan perintah](../../setup/main-site.md)
 - [Konteks implementasi](../../../src/features/main-site/CONTEXT.md)
 - Kontrak tipe v2: `src/features/main-site/model/types.ts` (dihapus 18 November 2026); penerusnya [`main-site/core/types.ts`](../../../main-site/core/types.ts)
-- [Migrasi SQL](../../../supabase/migrations/202610230001_main_site_leads.sql)
+- [Migrasi SQL](../../../supabase/migrations/202612280001_main_site_leads.sql)
 - [Prosedur aktivasi situs utama](../procedures/main-site-activation.md)
 - [Prosedur deployment Hostinger](../procedures/hostinger-deployment.md)
 - Rencana kerja (di luar repo): `/Users/surya/.claude/plans/gunakan-skill-rea-ini-harmonic-curry.md`

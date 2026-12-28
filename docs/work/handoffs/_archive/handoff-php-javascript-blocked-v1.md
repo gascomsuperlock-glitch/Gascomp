@@ -102,7 +102,7 @@ Lanjutkan implementasi checkout sesuai konfigurasi lama setelah pengaturan pemba
 - Eksporter publik: `scripts/main-site/export-public.mjs` (dihapus 18 November 2026)
 - Persiapan rilis: `scripts/main-site/prepare-release.mjs` (dihapus 18 November 2026)
 - [Antrean email](../../../../scripts/main-site/send-notifications.mjs)
-- [Migrasi SQL](../../../../supabase/migrations/202610230001_main_site_leads.sql)
+- [Migrasi SQL](../../../../supabase/migrations/202612280001_main_site_leads.sql)
 - [Prosedur deployment Hostinger](../../procedures/hostinger-deployment.md)
 
 ## Koreksi target oleh pemilik

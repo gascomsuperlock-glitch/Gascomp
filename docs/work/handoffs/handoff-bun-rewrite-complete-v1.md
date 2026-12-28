@@ -3,7 +3,7 @@
 [Indeks serah terima](../README.md) · [Spesifikasi situs utama](../../product/features/main-site.md) · [Konteks folder](../../../main-site/CONTEXT.md) · [Acuan perilaku Rust](handoff-rust-rewrite-active-v2.md)
 
 Diperbarui: 2026-12-28
-Status: Selesai dan di-commit di `feat/main-site-javascript-migration`; belum ada push atau deployment
+Status: Selesai dan di-commit di `feat/main-site-javascript-migration`; sudah di-push ke GitHub; belum ada deployment
 
 ## Tujuan
 
@@ -56,8 +56,8 @@ Lokal, macOS, 28 Desember 2026, pohon kerja tanpa commit di atas `e491fe2`. Semu
 
 ## Pekerjaan dan keputusan yang tersisa
 
-- Push dan rilis menunggu perintah pemilik. Atas perintah pemilik "bereskan selisih branch dengan origin/main, lalu commit" (28 Desember 2026), `origin/main` digabungkan lewat commit `78cc974`, lalu pekerjaan lokal di-commit per topik.
-- Migrasi `202610230001_main_site_leads.sql` bernomor lebih awal daripada migrasi yang sudah diterapkan di produksi. Skrip rilis menolak urutan itu, jadi nomornya harus diganti sebelum branch ini dirilis; lihat [catatan ekspor tanggal solusi](handoff-warranty-solution-date-export-review-v1.md).
+- Rilis menunggu perintah pemilik. Atas perintah pemilik "bereskan selisih branch dengan origin/main, lalu commit" (28 Desember 2026), `origin/main` digabungkan lewat commit `78cc974`, lalu pekerjaan lokal di-commit per topik.
+- Migrasi lead situs utama diganti nomornya dari `202610230001` menjadi `202612280001_main_site_leads.sql` atas perintah pemilik (28 Desember 2026), karena skrip rilis menolak nomor yang lebih awal daripada migrasi yang sudah diterapkan. Isi SQL tidak berubah dan migrasi ini belum pernah diterapkan. Bila ada migrasi lain yang dirilis lebih dulu dengan nomor lebih baru, nomor ini harus diganti lagi.
 - Formulir lead tahap 2 belum dipindahkan dan tetap di Next.js.
 
 ## Tindakan selanjutnya

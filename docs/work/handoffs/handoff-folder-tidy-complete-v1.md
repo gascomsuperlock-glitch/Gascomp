@@ -3,7 +3,7 @@
 [Indeks serah terima](../README.md) · [Peta ruang kerja](../../../CONTEXT.md) · [Struktur proyek](../../architecture/project-structure.md)
 
 Diperbarui: 2026-12-28
-Status: Selesai dan di-commit di `feat/main-site-javascript-migration`; belum ada push atau deployment
+Status: Selesai dan di-commit di `feat/main-site-javascript-migration`; sudah di-push ke GitHub; belum ada deployment
 
 ## Tujuan
 

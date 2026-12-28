@@ -119,7 +119,7 @@ Flag `GASCOMP_MAIN_SITE_LEADS_ENABLED` bernilai false secara bawaan. Selama fals
 Syarat menyalakan flag:
 
 - Pembatasan layanan Supabase sudah dicabut.
-- Migrasi `202610230001` (`supabase/migrations/202610230001_main_site_leads.sql`) sudah diterapkan lewat rilis yang diizinkan pemilik.
+- Migrasi `202612280001` (`supabase/migrations/202612280001_main_site_leads.sql`, sebelum 28 Desember 2026 bernomor `202610230001`) sudah diterapkan lewat rilis yang diizinkan pemilik.
 - Kunci Turnstile tersedia.
 
 Bagian "Kontak dan reseller" di bawah menjelaskan perilaku formulir ketika flag menyala.

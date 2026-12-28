@@ -22,7 +22,7 @@ Sejak 28 Desember 2026 `origin/main` (termasuk `9ca5d6e`) sudah digabungkan ke `
 - Panel **Filter dates by** dan ekspor mode `Solution saved date` belum diperiksa di admin produksi. Fitur ini hanya terlihat setelah login admin, dan pemeriksaan dengan kredensial produksi tidak dijalankan pada sesi ini.
 - Isi kolom `solution_at` di produksi belum dibaca langsung. Pembacaan baca-saja ke database produksi ditolak oleh aturan izin sesi. Bukti penerapan migrasi berasal dari langkah GitHub Actions, bukan dari pembacaan tabel.
 - Tanggal solusi tiket lama di produksi adalah perkiraan dari `updated_at`. Belum ada permintaan koreksi manual.
-- Migrasi `202610230001_main_site_leads.sql` pada branch migrasi situs utama belum diterapkan dan bernomor lebih awal daripada migrasi ini. Skrip rilis menolak migrasi yang disisipkan sebelum rilis yang sudah diterapkan, sehingga migrasi tersebut harus diberi nomor versi yang lebih baru sebelum branch itu dirilis.
+- Migrasi lead situs utama, yang dulu bernomor lebih awal daripada migrasi ini, diganti nomornya menjadi `202612280001_main_site_leads.sql` pada 28 Desember 2026, sehingga skrip rilis tidak lagi menolaknya. Migrasi itu belum diterapkan.
 
 ## Keputusan dan koreksi
 

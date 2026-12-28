@@ -76,7 +76,6 @@ Struktur ini mengikuti [ICM](https://github.com/RinDig/icm-architect), kecuali e
 
 Sepuluh tugas Model Router terbaru, satu baris per tugas. Tulis entri lengkap di [log perubahan](docs/work/changelog.md), tambahkan ringkasannya di baris paling bawah sini, lalu hapus baris paling atas. Rincian dan bukti tetap berada di catatan serah terima.
 
-- 2026-12-28 — Rencana migrasi data website ke Odoo Community ditulis; lihat [rencana](docs/product/integrations/odoo.md).
 - 2026-12-28 — Rencana Odoo di-ACC; tahap 0 selesai lokal di worktree `douke-web-tahap0`; lihat [serah terima](docs/work/handoffs/handoff-odoo-migration-active-v1.md).
 - 2026-12-28 — Katalog tahap 0 dipulihkan dari 8 menjadi 61 produk; lihat [serah terima](docs/work/handoffs/handoff-odoo-migration-active-v1.md).
 - 2026-12-28 — Rust dihentikan; crate support `sp-*` dan 10 berkas tak terpakai dihapus; lihat [serah terima](docs/work/handoffs/handoff-bun-rewrite-complete-v1.md).
@@ -86,3 +85,4 @@ Sepuluh tugas Model Router terbaru, satu baris per tugas. Tulis entri lengkap di
 - 2026-12-28 — Alat situs utama ditulis ulang untuk Bun 1.5 di `main-site/`; `rust/` dihapus; lihat [serah terima](docs/work/handoffs/handoff-bun-rewrite-complete-v1.md).
 - 2026-12-28 — Struktur folder dirapikan dengan metode ICM; lihat [serah terima](docs/work/handoffs/handoff-folder-tidy-complete-v1.md).
 - 2026-12-28 — Selisih dengan `origin/main` digabungkan (`78cc974`) dan pekerjaan lokal di-commit per topik di `feat/main-site-javascript-migration`; lihat [serah terima](docs/work/handoffs/handoff-bun-rewrite-complete-v1.md).
+- 2026-12-28 — Migrasi lead situs utama diganti nomornya menjadi `202612280001`; lihat [serah terima](docs/work/handoffs/handoff-bun-rewrite-complete-v1.md).

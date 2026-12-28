@@ -19,7 +19,7 @@ Konfigurasi tersedia pada `.env.example`. Jangan menyimpan rahasia di Markdown a
 - `GASCOMP_MAIN_SITE_WHATSAPP`: nomor pemesanan; belum ditetapkan pemilik. Jangan menulis nomor di dokumen atau Git.
 - `GASCOMP_MAIN_SITE_PREVIEW_ENABLED` dihapus bersama halaman pratinjau admin `/admin/main-site` pada 18 November 2026.
 - `GASCOMP_TURNSTILE_SITE_KEY` dan `GASCOMP_TURNSTILE_SECRET_KEY`: konfigurasi provider untuk hostname final. Kunci rahasia hanya berada di server.
-- Konfigurasi Supabase mengikuti penyiapan yang sudah ada. Migrasi `202610230001_main_site_leads.sql` harus diterapkan melalui alur rilis yang diotorisasi sebelum formulir digunakan. File lokal bukan bukti migrasi produksi.
+- Konfigurasi Supabase mengikuti penyiapan yang sudah ada. Migrasi `202612280001_main_site_leads.sql` harus diterapkan melalui alur rilis yang diotorisasi sebelum formulir digunakan. File lokal bukan bukti migrasi produksi.
 
 <a id="export-and-review"></a>
 ## Ekspor, triage, dan persetujuan
