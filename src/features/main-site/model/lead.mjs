@@ -1,3 +1,16 @@
+/**
+ * Honeypot ported from the PHP form handler (`gst_hp`): people never see the "gst_ref"
+ * field, so any value in it marks an automated submission.
+ */
+export function honeypotTripped(body) {
+  return (
+    !!body &&
+    typeof body === "object" &&
+    typeof body.gst_ref === "string" &&
+    body.gst_ref.trim() !== ""
+  );
+}
+
 export function validateLead(body) {
   if (!body || typeof body !== "object" || Array.isArray(body))
     throw new Error("Invalid form");

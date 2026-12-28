@@ -1,0 +1,95 @@
+/*
+ * Design tokens shared by the static main site and the support app.
+ *
+ * Colours follow docs/product/design/brand.md: brand blue, navy, cyan as the gradient partner
+ * and lime for small highlights. Everything else in the stylesheets refers to these names, so
+ * the two sites change together. Plain custom properties only: no build step reads this file.
+ */
+:root {
+  /* Brand */
+  --gs-brand: #0035b9;
+  --gs-brand-strong: #002c98;
+  --gs-brand-bright: #1d5cff;
+  --gs-brand-soft: #e3edff;
+  --gs-cyan: #31b4dd;
+  --gs-lime: #daef69;
+  --gs-navy: #102e55;
+  --gs-navy-deep: #021b40;
+
+  /* Surfaces and text */
+  --gs-surface: #ffffff;
+  --gs-surface-tint: #f0f6ff;
+  --gs-surface-sunken: #f6f8fc;
+  --gs-text: #182535;
+  --gs-text-muted: #4d5d73;
+  --gs-on-dark: #ffffff;
+  --gs-on-dark-muted: #c7d6ee;
+  --gs-line: #dbe4f0;
+  --gs-line-strong: #b9c8dd;
+  --gs-focus: #0035b9;
+  --gs-focus-on-dark: #9ec0ff;
+  --gs-danger: #b33b31;
+  --gs-danger-soft: #fbeceb;
+
+  /* Shape */
+  --gs-radius-sm: 8px;
+  --gs-radius-md: 14px;
+  --gs-radius-lg: 22px;
+  --gs-radius-xl: 32px;
+  --gs-radius-pill: 999px;
+
+  /* Elevation */
+  --gs-shadow-1: 0 1px 2px rgb(2 27 64 / 0.06);
+  --gs-shadow-2: 0 8px 24px -8px rgb(2 27 64 / 0.16);
+  --gs-shadow-3: 0 24px 48px -16px rgb(0 53 185 / 0.28);
+
+  /* Space */
+  --gs-space-1: 4px;
+  --gs-space-2: 8px;
+  --gs-space-3: 12px;
+  --gs-space-4: 16px;
+  --gs-space-6: 24px;
+  --gs-space-8: 32px;
+  --gs-space-12: 48px;
+  --gs-container: 1200px;
+  --gs-gutter: clamp(16px, 4vw, 40px);
+  --gs-section-y: clamp(48px, 8vw, 104px);
+
+  /* Type */
+  --gs-font: "Manrope", Arial, Helvetica, sans-serif;
+  --gs-font-display: "Raleway", "Manrope", Arial, Helvetica, sans-serif;
+  --gs-text-sm: 0.9375rem;
+  --gs-text-md: 1rem;
+  --gs-text-lg: 1.125rem;
+  --gs-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --gs-h2: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem);
+  --gs-h1: clamp(2rem, 1.3rem + 3.2vw, 3.75rem);
+
+  /* Gradients */
+  --gs-grad-brand: linear-gradient(135deg, #0035b9 0%, #1d5cff 55%, #31b4dd 130%);
+  --gs-grad-night: linear-gradient(160deg, #021b40 0%, #102e55 55%, #0035b9 140%);
+  --gs-grad-tint: linear-gradient(180deg, #f0f6ff 0%, #ffffff 100%);
+  /* Ends on a deeper cyan than --gs-cyan: every point keeps at least 3:1 against white and the
+     tinted surface, the minimum for large text. */
+  --gs-grad-text: linear-gradient(100deg, #0035b9 0%, #1d5cff 55%, #1a8fc4 100%);
+
+  /* Glass */
+  --gs-glass-bg: rgb(255 255 255 / 0.72);
+  --gs-glass-bg-solid: rgb(255 255 255 / 0.96);
+  --gs-glass-bg-dark: rgb(255 255 255 / 0.08);
+  --gs-glass-line: rgb(255 255 255 / 0.5);
+  --gs-glass-blur: 14px;
+
+  /* Decoration */
+  --gs-grid-line: rgb(2 27 64 / 0.07);
+  --gs-grid-line-on-dark: rgb(255 255 255 / 0.08);
+  --gs-grid-size: 40px;
+  --gs-glow: rgb(0 53 185 / 0.18);
+  --gs-glow-cyan: rgb(49 180 221 / 0.22);
+
+  /* Motion */
+  --gs-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gs-dur-1: 0.15s;
+  --gs-dur-2: 0.3s;
+  --gs-dur-3: 0.6s;
+}

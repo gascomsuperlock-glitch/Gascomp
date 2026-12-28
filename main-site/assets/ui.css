@@ -1,0 +1,248 @@
+/*
+ * Shared primitives: page shell, headings, buttons, eyebrow pill, focus ring, containers.
+ *
+ * Everything sits in the `ui` layer, below `components` and `sections`, so a component rule can
+ * refine a primitive (for example the compact header buttons) without raising specificity.
+ */
+@layer ui {
+  /*
+   * Sticky header offset for in-page anchors and keyboard focus. The header grows to about 88px
+   * on desktop; the extra pixels keep the target from touching its edge.
+   */
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  .main-website {
+    color: var(--gs-text);
+    background: var(--gs-surface);
+    min-height: 100vh;
+    font-family: Manrope, sans-serif;
+  }
+
+  .main-skip {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .main-skip:focus {
+    left: 16px;
+    top: 16px;
+    background: var(--gs-surface);
+    padding: 16px;
+    z-index: 100;
+  }
+
+  /*
+   * Global keyboard focus ring. Two pixels with an offset stays visible on white and tinted
+   * surfaces; dark surfaces switch to the light ring because the brand blue vanishes on navy.
+   */
+  :focus-visible {
+    outline: 2px solid var(--gs-focus);
+    outline-offset: 3px;
+  }
+
+  .main-footer :focus-visible,
+  .main-landing-dark :focus-visible,
+  .main-landing-linkband :focus-visible,
+  .fx-on-dark :focus-visible,
+  .is-dark :focus-visible {
+    outline-color: var(--gs-focus-on-dark);
+  }
+
+  /* Small pill that introduces a heading. Sizes to its text; never stretches in grid or flex. */
+  .main-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    padding: 6px 14px;
+    border-radius: var(--gs-radius-pill);
+    background: var(--gs-brand-soft);
+    color: var(--gs-brand);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+
+  .main-website h1 {
+    font-size: clamp(30px, 4vw, 54px);
+    font-weight: 800;
+    line-height: 1.15;
+    max-width: 900px;
+    margin: 16px 0 24px;
+  }
+
+  .main-website h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 12px 0 28px;
+  }
+
+  /*
+   * Gradient text for one or two words of a heading. The solid brand colour is the fallback for
+   * engines without `background-clip: text` and for forced-colours mode.
+   */
+  .main-gradient-text {
+    color: var(--gs-brand);
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .main-gradient-text {
+      background-image: var(--gs-grad-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .main-gradient-text {
+      background: none;
+      color: CanvasText;
+    }
+  }
+
+  .main-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  /*
+   * Pill button. The primary variant shows the left half of a double-width brand gradient so white
+   * text keeps AA contrast; hover slides the gradient only as far as the still-dark part.
+   * Variants: `.secondary` (outline, for light surfaces) and `.light` (white, for dark surfaces).
+   * `<a>` and `<button>` both work; the 44px minimum height is the touch target.
+   */
+  .main-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 26px;
+    border: 1px solid transparent;
+    border-radius: var(--gs-radius-pill);
+    background-image: var(--gs-grad-brand);
+    background-size: 200% 100%;
+    background-position: 0 0;
+    color: var(--gs-on-dark);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    box-shadow: var(--gs-shadow-1);
+    cursor: pointer;
+    transition:
+      transform var(--gs-dur-2) var(--gs-ease),
+      box-shadow var(--gs-dur-2) var(--gs-ease),
+      background-position var(--gs-dur-3) var(--gs-ease),
+      background-color var(--gs-dur-1) var(--gs-ease);
+  }
+
+  .main-button:hover {
+    background-position: 30% 0;
+    box-shadow: var(--gs-shadow-3);
+    transform: translateY(-1px);
+  }
+
+  .main-button:active {
+    background-position: 0 0;
+    box-shadow: var(--gs-shadow-1);
+    transform: translateY(0);
+  }
+
+  .main-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .main-button.secondary {
+    background-image: none;
+    background-color: var(--gs-surface);
+    border-color: var(--gs-brand);
+    color: var(--gs-brand);
+    box-shadow: none;
+  }
+
+  .main-button.secondary:hover {
+    background-color: var(--gs-surface-tint);
+    box-shadow: var(--gs-shadow-2);
+  }
+
+  .main-button.light {
+    background-image: none;
+    background-color: var(--gs-surface);
+    color: var(--gs-navy);
+    box-shadow: none;
+  }
+
+  .main-button.light:hover {
+    background-color: var(--gs-brand-soft);
+    box-shadow: var(--gs-shadow-2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .main-button,
+    .main-button:hover,
+    .main-button:active {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Centred page wrapper for listings, articles and the product page. */
+  .main-section {
+    max-width: 1320px;
+    margin: auto;
+    padding: 48px 32px;
+  }
+
+  /* Token-driven width and side padding for new sections. */
+  .main-container {
+    width: 100%;
+    max-width: var(--gs-container);
+    margin-inline: auto;
+    padding-inline: var(--gs-gutter);
+  }
+
+  .main-lead {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--gs-text-muted);
+    max-width: 720px;
+  }
+
+  .main-empty {
+    padding: 32px 0;
+    color: var(--gs-text-muted);
+  }
+
+  .main-more {
+    margin-top: 24px;
+    font-weight: 700;
+    color: var(--gs-brand);
+  }
+
+  .main-website img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 680px) {
+    .main-section {
+      padding: 32px 16px;
+    }
+
+    .main-website h2 {
+      font-size: 25px;
+    }
+  }
+}

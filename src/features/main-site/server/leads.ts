@@ -1,8 +1,8 @@
 import "server-only";
 import { createAdminSupabaseClient } from "@/shared/integrations/supabase/server";
 import { getAdminSession } from "@/features/auth/server/session";
-import { validateLead } from "../model/lead.mjs";
-import { mainSiteEnabled, publicSiteOrigin } from "./release";
+import { honeypotTripped, validateLead } from "../model/lead.mjs";
+import { leadsEnabled, mainSiteEnabled, publicSiteOrigin } from "./lead-config";
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, {
@@ -14,6 +14,7 @@ const json = (body: unknown, status = 200) =>
   });
 export async function submitLead(request: Request) {
   if (!mainSiteEnabled()) return json({ error: "Unavailable" }, 404);
+  if (!leadsEnabled()) return json({ error: "Service unavailable" }, 503);
   const secret = process.env.GASCOMP_TURNSTILE_SECRET_KEY;
   const client = createAdminSupabaseClient((input, init) =>
     fetch(input, { ...init, signal: AbortSignal.timeout(10_000) }),
@@ -55,6 +56,9 @@ export async function submitLead(request: Request) {
     clearTimeout(timer);
     reader.releaseLock();
   }
+  // Same behaviour as the PHP handler: a bot gets a success answer and nothing is stored,
+  // verified or queued.
+  if (honeypotTripped(body)) return json({ id: null }, 201);
   let lead;
   try {
     lead = validateLead(body);

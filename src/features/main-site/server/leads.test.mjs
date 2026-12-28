@@ -3,6 +3,7 @@ import { registerHooks } from "node:module";
 import { test } from "node:test";
 const state = {
   session: null,
+  leads: true,
   saved: 0,
   verification: {
     success: true,
@@ -22,9 +23,9 @@ const hooks = registerHooks({
       return mock(
         "export const getAdminSession = async () => globalThis.mainSiteLeadsTest.session;",
       );
-    if (specifier === "./release")
+    if (specifier === "./lead-config")
       return mock(
-        "export const mainSiteEnabled = () => true; export const publicSiteOrigin = () => 'https://gascompsuperlock.com';",
+        "export const mainSiteEnabled = () => true; export const leadsEnabled = () => globalThis.mainSiteLeadsTest.leads !== false; export const publicSiteOrigin = () => 'https://gascompsuperlock.com';",
       );
     if (specifier === "@/shared/integrations/supabase/server")
       return mock(
@@ -93,5 +94,52 @@ test("lead intake validates origin, limits, CAPTCHA hostname/action and database
   } finally {
     globalThis.fetch = original;
     delete process.env.GASCOMP_TURNSTILE_SECRET_KEY;
+  }
+});
+
+test("lead intake fails closed when leads are disabled, before CAPTCHA or database", async () => {
+  const original = globalThis.fetch;
+  let fetched = 0;
+  process.env.GASCOMP_TURNSTILE_SECRET_KEY = "synthetic-test-secret";
+  globalThis.fetch = async () => {
+    fetched++;
+    return Response.json(state.verification);
+  };
+  state.leads = false;
+  const before = state.saved;
+  try {
+    assert.equal((await submitLead(request(valid))).status, 503);
+    assert.equal(fetched, 0);
+    assert.equal(state.saved, before);
+    assert.equal((await listLeads(request(valid))).status, 401);
+  } finally {
+    state.leads = true;
+    globalThis.fetch = original;
+    delete process.env.GASCOMP_TURNSTILE_SECRET_KEY;
+  }
+});
+
+test("a filled honeypot gets a success answer without verification or storage", async () => {
+  const original = globalThis.fetch;
+  process.env.GASCOMP_TURNSTILE_SECRET_KEY = "synthetic-test-secret";
+  let verified = 0;
+  globalThis.fetch = async () => {
+    verified++;
+    return Response.json({ success: true });
+  };
+  const before = globalThis.mainSiteLeadsTest.saved;
+  try {
+    const response = await submitLead(request({ ...valid, gst_ref: "https://spam.example" }));
+    assert.equal(response.status, 201);
+    assert.deepEqual(await response.json(), { id: null });
+    assert.equal(verified, 0);
+    assert.equal(globalThis.mainSiteLeadsTest.saved, before);
+    // The origin check still runs first, so the honeypot cannot be probed cross-site.
+    assert.equal(
+      (await submitLead(request({ ...valid, gst_ref: "x" }, "https://evil.test"))).status,
+      403,
+    );
+  } finally {
+    globalThis.fetch = original;
   }
 });

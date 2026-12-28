@@ -46,8 +46,8 @@ export function LeadsAdmin() {
   };
   return (
     <main className="max-w-5xl mx-auto p-5">
-      <Link href="/admin/main-site" className="underline">
-        {id ? "Kembali ke migrasi" : "Back to migration"}
+      <Link href="/admin" className="underline">
+        {id ? "Kembali ke dasbor" : "Back to dashboard"}
       </Link>
       <h1 className="text-3xl font-bold my-6">
         {id ? "Pesan situs utama" : "Main site messages"}

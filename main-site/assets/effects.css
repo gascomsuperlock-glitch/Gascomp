@@ -1,0 +1,268 @@
+/*
+ * Decorative effects, applied by adding a class to a section or card. CSS only: no script, and
+ * nothing here changes layout. The layer sits last, so these rules beat component rules; that is
+ * why no class below sets `position`, `display` or `overflow` except where noted.
+ *
+ * Pseudo-element budget: `.fx-grid` and `.fx-dots` use ::before, `.fx-glow` uses ::after,
+ * `.fx-lift` uses ::before. Combine a pattern with a glow, never two patterns, and never
+ * `.fx-lift` with a pattern on the same element.
+ */
+@layer fx {
+  /*
+   * Stage for background decoration (`.fx-grid`, `.fx-dots`, `.fx-glow`). Put it on the section
+   * itself. `isolation` keeps the z-index:-1 decoration above the section background but below its
+   * content; `overflow: clip` stops the glow from causing horizontal scroll at 390px. Do not use
+   * it on an element whose children must overflow (menus, shadows).
+   */
+  .fx-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  /*
+   * Line grid, faded out towards the edges. Needs `.fx-stage` (or the same three properties) on the
+   * element. Tune with `--fx-mask-x` / `--fx-mask-y` (centre of the visible area) and `--fx-line`.
+   */
+  .fx-grid::before,
+  .fx-dots::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(
+      ellipse 75% 70% at var(--fx-mask-x, 50%) var(--fx-mask-y, 0%),
+      #000 25%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 75% 70% at var(--fx-mask-x, 50%) var(--fx-mask-y, 0%),
+      #000 25%,
+      transparent 100%
+    );
+  }
+
+  .fx-grid::before {
+    background-image:
+      linear-gradient(to right, var(--fx-line, var(--gs-grid-line)) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--fx-line, var(--gs-grid-line)) 1px, transparent 1px);
+    background-size: var(--gs-grid-size) var(--gs-grid-size);
+  }
+
+  /* Dot matrix, same prerequisites and mask as `.fx-grid`. Tune the dot colour with `--fx-dot`. */
+  .fx-dots::before {
+    background-image: radial-gradient(
+      circle at center,
+      var(--fx-dot, color-mix(in srgb, var(--gs-navy-deep) 22%, transparent)) 1.2px,
+      transparent 1.6px
+    );
+    background-size: 22px 22px;
+  }
+
+  /*
+   * Soft radial light from a corner. Needs `.fx-stage`. Move it with `--fx-glow-x` / `--fx-glow-y`;
+   * the radius is capped at the viewport width so it never widens the page. No `filter: blur()`:
+   * a gradient is cheaper than blurring a large box.
+   */
+  .fx-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      min(600px, 100vw) circle at var(--fx-glow-x, 80%) var(--fx-glow-y, 10%),
+      var(--fx-glow-color, var(--gs-glow)),
+      transparent 60%
+    );
+  }
+
+  /* Cyan light instead of blue; pair with `.fx-glow`. */
+  .fx-glow-cyan {
+    --fx-glow-color: var(--gs-glow-cyan);
+  }
+
+  /*
+   * Dark-surface variant. Add next to `.fx-grid`, `.fx-dots`, `.fx-glow` or `.fx-glass` on a
+   * navy or gradient section: lines and dots turn light, glows turn brighter, glass turns smoky,
+   * and the focus ring (see ui.css) switches to the light colour.
+   */
+  .fx-on-dark {
+    --fx-line: var(--gs-grid-line-on-dark);
+    --fx-dot: color-mix(in srgb, #fff 24%, transparent);
+    --fx-glow-color: color-mix(in srgb, var(--gs-brand-bright) 40%, transparent);
+  }
+
+  .fx-on-dark.fx-glow-cyan {
+    --fx-glow-color: color-mix(in srgb, var(--gs-cyan) 30%, transparent);
+  }
+
+  /*
+   * Frosted glass. Only for the sticky header, the hero image frame, cards over a dark band and the
+   * contact cards: backdrop blur is expensive over many large boxes, so not for product grids.
+   * Needs something visible behind it to blur. Falls back to a near-opaque fill without support.
+   * This layer outranks `components` and `sections`, so a component cannot override `border` or
+   * `box-shadow` directly; it sets `--fx-glass-border` / `--fx-glass-shadow` instead.
+   */
+  .fx-glass {
+    border: var(--fx-glass-border, 1px solid var(--gs-glass-line));
+    background: var(--gs-glass-bg);
+    box-shadow: var(--fx-glass-shadow, var(--gs-shadow-1));
+    -webkit-backdrop-filter: saturate(160%) blur(var(--gs-glass-blur));
+    backdrop-filter: saturate(160%) blur(var(--gs-glass-blur));
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .fx-glass {
+      background: var(--gs-glass-bg-solid);
+    }
+  }
+
+  .fx-glass.fx-on-dark {
+    border-color: rgb(255 255 255 / 0.16);
+    background: var(--gs-glass-bg-dark);
+    box-shadow: var(--fx-glass-shadow, none);
+  }
+
+  /*
+   * Card that lifts and gets a gradient hairline border on hover or keyboard focus. Put it on the
+   * card element (it sets `position: relative` for the border layer, so do not use it on sticky or
+   * absolutely positioned elements). The card needs its own `border-radius`; the hairline follows
+   * it. Lift and border only run on devices that can hover; focus shows the border everywhere.
+   */
+  .fx-lift {
+    position: relative;
+    transition:
+      transform var(--gs-dur-2) var(--gs-ease),
+      box-shadow var(--gs-dur-2) var(--gs-ease);
+  }
+
+  /*
+   * The hairline needs mask-composite to hollow out the gradient. Without it the pseudo-element
+   * would be a solid gradient over the card, so it is only drawn where the mask works; other
+   * engines get a plain brand outline on hover and focus instead.
+   */
+  @supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+    .fx-lift:focus-visible,
+    .fx-lift:has(:focus-visible) {
+      border-color: var(--gs-brand);
+    }
+  }
+
+  @media (hover: hover) {
+    @supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+      .fx-lift:hover {
+        border-color: var(--gs-brand);
+      }
+    }
+  }
+
+  @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+    .fx-lift::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      padding: 1px;
+      border-radius: inherit;
+      background: var(--gs-grad-brand);
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--gs-dur-2) var(--gs-ease);
+    }
+
+    .fx-lift:focus-visible::before {
+      opacity: 1;
+    }
+
+    /* Separate rule: a browser without `:has()` would otherwise drop the line above too. */
+    .fx-lift:has(:focus-visible)::before {
+      opacity: 1;
+    }
+
+    @media (hover: hover) {
+      .fx-lift:hover::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .fx-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--gs-shadow-2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fx-lift,
+    .fx-lift::before {
+      transition: none;
+    }
+
+    .fx-lift:hover {
+      transform: none;
+    }
+  }
+
+  /*
+   * Reveal on scroll for list items (cards, tiles, feature cells), not for the h1 or hero image.
+   * The resting state is fully visible; opacity 0 exists only in the first keyframe, so browsers
+   * without scroll-driven animations or with reduced motion simply show the content.
+   */
+  @keyframes gs-rise {
+    /* `translate`, not `transform`: with fill `both` a transform here would pin the element and
+       defeat the hover lift of `.fx-lift`, which uses `transform`. */
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .fx-rise {
+        animation: gs-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  /* Paper and PDF output: no decoration, no motion, everything visible. */
+  @media print {
+    .fx-grid::before,
+    .fx-dots::before,
+    .fx-glow::after,
+    .fx-lift::before {
+      display: none;
+    }
+
+    .fx-rise,
+    .fx-lift {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .fx-glass {
+      background: var(--gs-surface);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}

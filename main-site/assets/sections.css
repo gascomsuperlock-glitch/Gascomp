@@ -1,0 +1,687 @@
+/*
+ * Landing sections (`main-landing-*`).
+ * Layout and surfaces only: patterns, glows, glass and lift come from the `fx-*` classes that the
+ * markup adds (effects.css), buttons and the eyebrow pill from ui.css. Header, footer, product
+ * cards and `main-channels` belong to other stylesheets and are not restyled here.
+ */
+@layer sections {
+  /* Content width that lines up with the header and footer containers (container minus gutters). */
+  :root {
+    --land-w: calc(var(--gs-container) - 2 * var(--gs-gutter));
+  }
+  .main-landing-section {
+    max-width: none;
+    margin: 0 auto;
+    padding: clamp(40px, 6vw, 72px) var(--gs-gutter);
+  }
+  .main-landing-section > * {
+    max-width: var(--land-w);
+    margin-inline: auto;
+  }
+  .main-website .main-landing-section > h2 {
+    margin-top: 0;
+    margin-bottom: var(--gs-space-6);
+    font-size: var(--gs-h2);
+    line-height: 1.2;
+    color: var(--gs-navy);
+  }
+  .main-landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .main-landing-actions.is-centered {
+    justify-content: center;
+  }
+
+  /* Hero: split panel over a tinted stage; copy left, framed picture right. */
+  .main-landing-hero {
+    background: var(--gs-grad-tint);
+    --fx-mask-y: 20%;
+    --fx-glow-x: 85%;
+    --fx-glow-y: 25%;
+  }
+  .main-landing-hero-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 64px);
+    padding-block: clamp(36px, 6vw, 88px);
+  }
+  .main-landing-hero-panel.has-image {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .main-website .main-landing-hero-copy h1 {
+    margin: 12px 0 20px;
+    font-family: var(--gs-font-display);
+    font-size: var(--gs-h1);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--gs-navy-deep);
+  }
+  .main-landing-hero-copy > p {
+    max-width: 620px;
+    margin: 0;
+    font-size: var(--gs-text-lg);
+    line-height: 1.75;
+    color: var(--gs-text-muted);
+  }
+  .main-landing-media {
+    width: 100%;
+    max-width: var(--landing-max, 100%);
+  }
+  /* The site-wide image rule sets an automatic height; the wrapper's aspect ratio decides here. */
+  .main-website .main-landing-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .main-landing-frame {
+    justify-self: center;
+    width: 100%;
+    max-width: 520px;
+    padding: 14px;
+    border-radius: var(--gs-radius-xl);
+    --fx-glass-shadow: var(--gs-shadow-3);
+  }
+  .main-landing-hero-art {
+    max-width: 100%;
+    border-radius: var(--gs-radius-lg);
+    background: var(--gs-surface);
+    overflow: hidden;
+  }
+  .main-landing-hero.is-dark {
+    background: var(--gs-grad-night);
+  }
+  .main-landing-hero.is-dark .main-landing-hero-copy {
+    max-width: 780px;
+  }
+  .main-website .main-landing-hero.is-dark h1,
+  .main-landing-hero.is-dark .main-breadcrumb,
+  .main-landing-hero.is-dark .main-breadcrumb a {
+    color: var(--gs-on-dark);
+  }
+  .main-landing-hero.is-dark .main-landing-hero-copy > p {
+    color: var(--gs-on-dark-muted);
+  }
+  /*
+   * Home hero with the wide banner photograph (hob on the right, empty wall on the left). The
+   * picture fills the whole section.
+   *
+   * Below 1200px it follows the copy, edge to edge, cropped around the hob.
+   *
+   * From 1200px on it is the background of the section and the copy sits over the wall, behind a
+   * warm dark scrim. The hob takes nearly the full height of the photograph, so the picture must
+   * never be cropped vertically: the section is 35vw high, which draws the picture 115vw wide,
+   * anchored left. That puts the hob between 46% and 93% of the viewport and leaves the container's
+   * left edge enough room for the copy. Height, anchor and copy width are tuned together.
+   */
+  .main-landing-banner {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    background: #bca08b;
+    overflow: hidden;
+  }
+  /* The site-wide image rule sets an automatic height; the box decides here. */
+  .main-website .main-landing-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 69% 50%;
+  }
+  @media (min-width: 680px) {
+    .main-landing-banner {
+      aspect-ratio: 2 / 1;
+    }
+    .main-website .main-landing-banner img {
+      object-position: 77% 50%;
+    }
+  }
+  @media (min-width: 900px) {
+    .main-landing-banner {
+      aspect-ratio: 5 / 2;
+    }
+    .main-website .main-landing-banner img {
+      object-position: 88% 50%;
+    }
+  }
+  @media (max-width: 1199px) {
+    .main-landing-hero.is-banner .main-landing-hero-panel {
+      padding-bottom: clamp(24px, 5vw, 40px);
+    }
+  }
+  @media (min-width: 1200px) {
+    .main-landing-hero.is-banner {
+      display: grid;
+      align-items: center;
+      min-height: clamp(430px, 35vw, 900px);
+      background: #3b2c21;
+    }
+    /* The grid and the glow of the stage would lie over the photograph. */
+    .main-landing-hero.is-banner::before,
+    .main-landing-hero.is-banner::after {
+      display: none;
+    }
+    .main-landing-hero.is-banner .main-landing-hero-panel {
+      padding-block: 48px;
+    }
+    .main-landing-banner {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      aspect-ratio: auto;
+    }
+    .main-website .main-landing-banner img {
+      object-position: 0% 50%;
+    }
+    .main-landing-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgb(33 22 14 / 0.82) 0%,
+        rgb(33 22 14 / 0.7) 32%,
+        rgb(33 22 14 / 0.34) 47%,
+        rgb(33 22 14 / 0) 60%
+      );
+      pointer-events: none;
+    }
+    .main-landing-hero.is-banner .main-landing-hero-copy {
+      max-width: min(440px, 34vw);
+      /*
+       * On very wide screens the section has reached its height limit, so the hob stops moving
+       * right (at 1185px, later at 40% of the viewport) while the centred container keeps going:
+       * pull the copy back so it still ends before the hob. Zero below about 2560px.
+       */
+      margin-left: min(0px, max(calc(1281px - 50vw), calc(96px - 10vw)));
+    }
+    .main-website .main-landing-hero.is-banner h1 {
+      margin-top: 0;
+      font-size: clamp(2.25rem, 3.1vw, 3rem);
+      color: var(--gs-on-dark);
+    }
+    .main-landing-hero.is-banner .main-landing-hero-copy > p {
+      font-size: var(--gs-text-md);
+      color: rgb(255 255 255 / 0.92);
+    }
+  }
+  .main-landing-crumbs {
+    margin-bottom: 8px;
+  }
+
+  /*
+   * Category tiles: a round picture with the name and count under it, four in a row (three on
+   * phones). Owner's decision of 19 November 2026: round instead of boxed cards, and no more than
+   * four across.
+   */
+  .main-landing-tiles {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+  .main-landing-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    padding: 6px;
+    border-radius: var(--gs-radius-lg);
+    text-align: center;
+  }
+  .main-landing-tile .main-landing-media,
+  .main-landing-tile-blank {
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: var(--gs-surface);
+    border: 1px solid var(--gs-line);
+    box-shadow: var(--gs-shadow-1);
+    overflow: hidden;
+    transition:
+      transform var(--gs-dur-2) var(--gs-ease),
+      box-shadow var(--gs-dur-2) var(--gs-ease),
+      border-color var(--gs-dur-2) var(--gs-ease);
+  }
+  /* The posters are square, so filling the circle only loses their corners. */
+  .main-landing-tile .main-landing-media img {
+    object-fit: cover;
+  }
+  .main-landing-tile-blank {
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--gs-brand);
+    background: var(--gs-surface-tint);
+  }
+  .main-landing-tile strong {
+    font-size: var(--gs-text-md);
+    line-height: 1.35;
+    color: var(--gs-navy);
+  }
+  .main-landing-tile small {
+    color: var(--gs-text-muted);
+    font-size: 13px;
+  }
+  .main-landing-tile:focus-visible .main-landing-media,
+  .main-landing-tile:focus-visible .main-landing-tile-blank {
+    border-color: var(--gs-brand);
+  }
+  @media (hover: hover) {
+    .main-landing-tile:hover .main-landing-media,
+    .main-landing-tile:hover .main-landing-tile-blank {
+      transform: translateY(-4px);
+      border-color: var(--gs-brand);
+      box-shadow: var(--gs-shadow-3);
+    }
+    .main-landing-tile:hover strong {
+      color: var(--gs-brand);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .main-landing-tile .main-landing-media,
+    .main-landing-tile-blank {
+      transition: none;
+    }
+    .main-landing-tile:hover .main-landing-media,
+    .main-landing-tile:hover .main-landing-tile-blank {
+      transform: none;
+    }
+  }
+
+  /* Split bands (featured, intro, difference). */
+  .main-landing-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 56px);
+  }
+  .main-landing-split.has-image {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .main-landing-split.is-flipped .main-landing-split-art {
+    order: -1;
+  }
+  .main-website .main-landing-split-copy h2 {
+    margin: 12px 0 16px;
+    font-size: var(--gs-h2);
+    line-height: 1.2;
+    color: var(--gs-navy);
+  }
+  .main-landing-split-copy > p:not(.main-landing-eyebrow) {
+    max-width: 600px;
+    margin: 0;
+    font-size: var(--gs-text-lg);
+    line-height: 1.8;
+    color: var(--gs-text-muted);
+  }
+  .main-landing-eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+  }
+  .main-landing-split-art {
+    justify-self: center;
+    max-width: min(480px, var(--landing-max, 480px));
+    border-radius: var(--gs-radius-xl);
+    overflow: hidden;
+  }
+
+  /* Featured product: the picture sits on a lit stage. */
+  .main-landing-featured .main-landing-split-art {
+    padding: 20px;
+    border: 1px solid var(--gs-line);
+    background:
+      radial-gradient(circle at 50% 42%, var(--gs-glow-cyan), transparent 62%),
+      var(--gs-surface);
+    box-shadow: var(--gs-shadow-3);
+  }
+  .main-website .main-landing-featured .main-landing-split-copy h2 {
+    font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3.125rem);
+    line-height: 1.1;
+    font-family: var(--gs-font-display);
+  }
+
+  /* Text-only bands: a centred card over a dot pattern. */
+  .main-landing-intro {
+    background: var(--gs-surface-sunken);
+    --fx-mask-y: 50%;
+  }
+  .main-landing-intro .main-landing-split {
+    justify-items: center;
+    max-width: 880px;
+    padding: clamp(32px, 5vw, 56px) clamp(20px, 5vw, 56px);
+    text-align: center;
+    border: 1px solid var(--gs-line);
+    border-radius: var(--gs-radius-xl);
+    background: var(--gs-surface);
+    box-shadow: var(--gs-shadow-2);
+  }
+  .main-landing-intro .main-landing-split-copy > p:not(.main-landing-eyebrow) {
+    margin-inline: auto;
+  }
+  .main-landing-intro .main-landing-actions {
+    justify-content: center;
+  }
+
+  /* "Rasakan Bedanya": night band, smoked-glass copy card, framed picture. */
+  .main-landing-dark {
+    background: var(--gs-grad-night);
+    padding: clamp(48px, 7vw, 96px) var(--gs-gutter);
+    --fx-mask-y: 50%;
+    --fx-glow-x: 15%;
+    --fx-glow-y: 90%;
+  }
+  .main-landing-dark .main-landing-split {
+    max-width: var(--land-w);
+    margin: auto;
+  }
+  .main-landing-dark .main-landing-split-copy {
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: var(--gs-radius-xl);
+  }
+  .main-website .main-landing-dark .main-landing-split-copy h2 {
+    color: var(--gs-on-dark);
+  }
+  .main-landing-dark .main-landing-split-copy > p {
+    color: var(--gs-on-dark-muted);
+  }
+  .main-landing-dark .main-landing-split-art {
+    max-width: min(460px, var(--landing-max, 460px));
+    padding: 12px;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  /* Benefits: checklist beside a framed picture. */
+  .main-landing-benefits {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 56px);
+    align-items: center;
+  }
+  .main-landing-benefits h2 {
+    color: var(--gs-navy);
+  }
+  .main-landing-benefits .main-landing-split-art {
+    padding: 12px;
+    border: 1px solid var(--gs-line);
+    background: var(--gs-surface-tint);
+    box-shadow: var(--gs-shadow-3);
+  }
+  .main-landing-checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+  }
+  .main-landing-checks li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--gs-text);
+  }
+  .main-landing-checks svg {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--gs-grad-brand);
+    box-shadow: var(--gs-shadow-1);
+  }
+  .main-landing-checks circle {
+    fill: none;
+  }
+  .main-landing-checks path {
+    fill: none;
+    stroke: var(--gs-on-dark);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Perks: hairline 3x2 grid, tinted icon box, hover sweep. */
+  .main-landing-perks {
+    list-style: none;
+    padding: 0;
+    margin: 32px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--gs-line);
+    border-radius: var(--gs-radius-xl);
+    background: var(--gs-line);
+    box-shadow: var(--gs-shadow-2);
+  }
+  .main-landing-perks li {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-height: 190px;
+    padding: 32px 28px;
+    background: var(--gs-surface);
+  }
+  /* The sweep is a tinted gradient fading in from below; opacity is the only thing animated. */
+  .main-landing-perks li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, var(--gs-brand-soft), transparent 80%);
+    opacity: 0;
+    transition: opacity var(--gs-dur-2) var(--gs-ease);
+  }
+  @media (hover: hover) {
+    .main-landing-perks li:hover::before {
+      opacity: 1;
+    }
+  }
+  .main-landing-perks svg {
+    width: 52px;
+    height: 52px;
+    padding: 13px;
+    border-radius: var(--gs-radius-md);
+    background: var(--gs-brand-soft);
+    fill: none;
+    stroke: var(--gs-brand);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .main-landing-perks strong {
+    font-size: var(--gs-h3);
+    line-height: 1.35;
+    color: var(--gs-navy);
+  }
+  .main-landing-section > .main-lead {
+    color: var(--gs-text-muted);
+    max-width: 720px;
+  }
+
+  /* Contact: glass cards over a tint with a dot pattern. */
+  .main-landing-contactband {
+    background: var(--gs-grad-tint);
+    --fx-mask-y: 30%;
+  }
+  .main-landing-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .main-landing-contact li {
+    padding: 28px;
+    border-radius: var(--gs-radius-xl);
+    --fx-glass-shadow: var(--gs-shadow-2);
+    overflow-wrap: anywhere;
+  }
+  .main-landing-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    border-radius: var(--gs-radius-md);
+    background: var(--gs-grad-brand);
+  }
+  .main-landing-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--gs-on-dark);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .main-website .main-landing-contact h2 {
+    font-size: var(--gs-h3);
+    margin: 0 0 12px;
+    color: var(--gs-navy);
+  }
+  .main-landing-contact p {
+    margin: 6px 0;
+    line-height: 1.7;
+    color: var(--gs-text-muted);
+  }
+  .main-landing-contact a {
+    color: var(--gs-brand);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Channels: a bordered panel; the channel rows themselves are styled in prose.css. */
+  /* The shared channels block draws its own bordered surface; the wrapper only keeps it inside the
+     content width so the two borders never stack. */
+  .main-landing-channels-panel {
+    border-radius: var(--gs-radius-xl);
+  }
+  .main-landing-channels .main-channels {
+    margin-top: 0;
+  }
+
+  /* Reseller call to action: a brand-gradient banner. */
+  .main-landing-linkband {
+    width: min(var(--land-w), 100% - 2 * var(--gs-gutter));
+    margin: 24px auto clamp(40px, 6vw, 72px);
+    padding: clamp(28px, 4vw, 44px) clamp(22px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    background: var(--gs-grad-brand);
+    border-radius: var(--gs-radius-xl);
+    box-shadow: var(--gs-shadow-3);
+  }
+  .main-website .main-landing-linkband h2 {
+    margin: 0;
+    max-width: 32ch;
+    font-size: var(--gs-h2);
+    line-height: 1.2;
+    color: var(--gs-on-dark);
+  }
+  .main-landing-linkband .main-landing-actions {
+    margin-top: 0;
+  }
+
+  /* Help: light tinted band with grid and glow, two centred buttons. */
+  .main-landing-help {
+    padding: clamp(48px, 7vw, 88px) var(--gs-gutter);
+    text-align: center;
+    background: var(--gs-grad-tint);
+    --fx-mask-y: 50%;
+    --fx-glow-x: 50%;
+    --fx-glow-y: 100%;
+  }
+  .main-website .main-landing-help h2 {
+    margin: 0;
+    font-size: var(--gs-h2);
+    color: var(--gs-navy);
+  }
+  .main-landing-help p {
+    margin: 12px auto 0;
+    max-width: 560px;
+    color: var(--gs-text-muted);
+  }
+
+  @media (max-width: 1080px) {
+    .main-landing-perks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .main-landing-contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .main-landing-hero-panel.has-image {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .main-landing-frame {
+      max-width: 440px;
+    }
+  }
+  @media (max-width: 680px) {
+    .main-landing-hero-copy > p {
+      font-size: var(--gs-text-md);
+    }
+    .main-landing-tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 10px;
+    }
+    .main-landing-tile {
+      padding: 2px;
+    }
+    .main-landing-tile .main-landing-media,
+    .main-landing-tile-blank {
+      margin-bottom: 8px;
+    }
+    .main-landing-tile strong {
+      font-size: var(--gs-text-sm);
+    }
+    .main-landing-split,
+    .main-landing-split.has-image,
+    .main-landing-benefits {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .main-landing-split.is-flipped .main-landing-split-art {
+      order: 0;
+    }
+    .main-landing-checks,
+    .main-landing-perks {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .main-landing-perks li {
+      min-height: 0;
+    }
+    .main-landing-actions .main-button {
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .main-landing-perks li::before {
+      transition: none;
+    }
+  }
+}

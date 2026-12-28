@@ -1,0 +1,1518 @@
+{
+  "version": 2,
+  "approved": true,
+  "source": "https://gascompsuperlock.com",
+  "builtAt": "2026-11-17T00:00:00.000Z",
+  "approval": {
+    "reviewDigest": "0000000000000000000000000000000000000000000000000000000000000001",
+    "approvedAt": "2026-11-17T00:00:00.000Z"
+  },
+  "records": [
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan halaman Beranda Contoh.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Tentang Beranda Contoh"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk Beranda Contoh. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [],
+      "id": 1,
+      "kind": "page",
+      "path": "/",
+      "title": "Beranda Contoh",
+      "slug": "beranda"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan halaman Tentang Kami Contoh.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Tentang Tentang Kami Contoh"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk Tentang Kami Contoh. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [],
+      "id": 2,
+      "kind": "page",
+      "path": "/about-us/",
+      "title": "Tentang Kami Contoh",
+      "slug": "about-us"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan halaman Kontak Contoh.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Tentang Kontak Contoh"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk Kontak Contoh. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [
+        {
+          "fields": [
+            {
+              "name": "nama",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "pesan",
+              "type": "textarea",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "removed": {},
+      "images": [],
+      "categories": [],
+      "id": 3,
+      "kind": "page",
+      "path": "/kontak/",
+      "title": "Kontak Contoh",
+      "slug": "kontak"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan halaman Gabung Reseller Contoh.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Tentang Gabung Reseller Contoh"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk Gabung Reseller Contoh. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [
+        {
+          "fields": [
+            {
+              "name": "nama",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "removed": {},
+      "images": [],
+      "categories": [],
+      "id": 4,
+      "kind": "page",
+      "path": "/join-reseller/",
+      "title": "Gabung Reseller Contoh",
+      "slug": "join-reseller"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan halaman Kebijakan Privasi Contoh.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Tentang Kebijakan Privasi Contoh"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk Kebijakan Privasi Contoh. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [],
+      "id": 5,
+      "kind": "page",
+      "path": "/privacy-policy-2/",
+      "title": "Kebijakan Privasi Contoh",
+      "slug": "privacy-policy-2"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan halaman Katalog Produk Contoh.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Tentang Katalog Produk Contoh"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk Katalog Produk Contoh. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [],
+      "id": 6,
+      "kind": "page",
+      "path": "/product/",
+      "title": "Katalog Produk Contoh",
+      "slug": "product"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan halaman Blog Contoh.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Tentang Blog Contoh"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk Blog Contoh. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [],
+      "id": 7,
+      "kind": "page",
+      "path": "/blog/",
+      "title": "Blog Contoh",
+      "slug": "blog"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan halaman Panduan Instalasi Contoh.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Tentang Panduan Instalasi Contoh"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk Panduan Instalasi Contoh. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [],
+      "id": 8,
+      "kind": "page",
+      "path": "/panduan-instalasi/",
+      "title": "Panduan Instalasi Contoh",
+      "slug": "panduan-instalasi"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 1.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 1"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 1. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [
+        {
+          "src": "https://gascompsuperlock.com/wp-content/uploads/fixture-image.png",
+          "alt": "Gambar contoh pengujian"
+        }
+      ],
+      "categories": [
+        {
+          "id": 11,
+          "name": "Kategori Regulator",
+          "path": "/product-category/regulator/"
+        }
+      ],
+      "id": 101,
+      "kind": "product",
+      "path": "/produk/produk-contoh-1/",
+      "title": "Produk Contoh 1",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 1."
+            }
+          ]
+        }
+      ],
+      "productType": "external",
+      "purchasable": true,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": "https://shopee.co.id/product/780929103/1000000001",
+      "slug": "produk-contoh-1"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 2.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 2"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 2. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [
+        {
+          "src": "https://gascompsuperlock.com/wp-content/uploads/fixture-image.png",
+          "alt": "Gambar contoh pengujian"
+        }
+      ],
+      "categories": [
+        {
+          "id": 11,
+          "name": "Kategori Regulator",
+          "path": "/product-category/regulator/"
+        }
+      ],
+      "id": 102,
+      "kind": "product",
+      "path": "/produk/produk-contoh-2/",
+      "title": "Produk Contoh 2",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 2."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": true,
+      "inStock": true,
+      "price": {
+        "amount": 150000,
+        "regular": 175000,
+        "currency": "IDR"
+      },
+      "purchaseUrl": null,
+      "slug": "produk-contoh-2"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 3.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 3"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 3. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 11,
+          "name": "Kategori Regulator",
+          "path": "/product-category/regulator/"
+        }
+      ],
+      "id": 103,
+      "kind": "product",
+      "path": "/produk/produk-contoh-3/",
+      "title": "Produk Contoh 3",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 3."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-3"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 4.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 4"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 4. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [
+        {
+          "src": "https://gascompsuperlock.com/wp-content/uploads/fixture-image.png",
+          "alt": "Gambar contoh pengujian"
+        }
+      ],
+      "categories": [
+        {
+          "id": 11,
+          "name": "Kategori Regulator",
+          "path": "/product-category/regulator/"
+        },
+        {
+          "id": 14,
+          "name": "Kategori Superlock",
+          "path": "/product-category/superlock/"
+        }
+      ],
+      "id": 104,
+      "kind": "product",
+      "path": "/produk/gascomp-regulator-gas-superlock-anti-bocor-grs-01-pro/",
+      "title": "Produk Contoh 4",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 4."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "gascomp-regulator-gas-superlock-anti-bocor-grs-01-pro"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 5.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 5"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 5. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 11,
+          "name": "Kategori Regulator",
+          "path": "/product-category/regulator/"
+        }
+      ],
+      "id": 105,
+      "kind": "product",
+      "path": "/produk/produk-contoh-5/",
+      "title": "Produk Contoh 5",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 5."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-5"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 6.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 6"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 6. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 11,
+          "name": "Kategori Regulator",
+          "path": "/product-category/regulator/"
+        }
+      ],
+      "id": 106,
+      "kind": "product",
+      "path": "/produk/produk-contoh-6/",
+      "title": "Produk Contoh 6",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 6."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-6"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 7.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 7"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 7. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 11,
+          "name": "Kategori Regulator",
+          "path": "/product-category/regulator/"
+        }
+      ],
+      "id": 107,
+      "kind": "product",
+      "path": "/produk/produk-contoh-7/",
+      "title": "Produk Contoh 7",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 7."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-7"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 8.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 8"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 8. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 11,
+          "name": "Kategori Regulator",
+          "path": "/product-category/regulator/"
+        }
+      ],
+      "id": 108,
+      "kind": "product",
+      "path": "/produk/produk-contoh-8/",
+      "title": "Produk Contoh 8",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 8."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-8"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 9.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 9"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 9. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 12,
+          "name": "Kategori Aksesoris",
+          "path": "/product-category/aksesoris/"
+        }
+      ],
+      "id": 109,
+      "kind": "product",
+      "path": "/produk/produk-contoh-9/",
+      "title": "Produk Contoh 9",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 9."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-9"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 10.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 10"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 10. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 12,
+          "name": "Kategori Aksesoris",
+          "path": "/product-category/aksesoris/"
+        }
+      ],
+      "id": 110,
+      "kind": "product",
+      "path": "/produk/produk-contoh-10/",
+      "title": "Produk Contoh 10",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 10."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-10"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 11.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 11"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 11. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 12,
+          "name": "Kategori Aksesoris",
+          "path": "/product-category/aksesoris/"
+        }
+      ],
+      "id": 111,
+      "kind": "product",
+      "path": "/produk/produk-contoh-11/",
+      "title": "Produk Contoh 11",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 11."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-11"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 12.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 12"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 12. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 12,
+          "name": "Kategori Aksesoris",
+          "path": "/product-category/aksesoris/"
+        },
+        {
+          "id": 13,
+          "name": "Kategori Selang",
+          "path": "/product-category/aksesoris/selang/"
+        }
+      ],
+      "id": 112,
+      "kind": "product",
+      "path": "/produk/produk-contoh-12/",
+      "title": "Produk Contoh 12",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 12."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-12"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 13.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 13"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 13. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 12,
+          "name": "Kategori Aksesoris",
+          "path": "/product-category/aksesoris/"
+        },
+        {
+          "id": 13,
+          "name": "Kategori Selang",
+          "path": "/product-category/aksesoris/selang/"
+        }
+      ],
+      "id": 113,
+      "kind": "product",
+      "path": "/produk/produk-contoh-13/",
+      "title": "Produk Contoh 13",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 13."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-13"
+    },
+    {
+      "date": null,
+      "modified": null,
+      "excerpt": "Ringkasan produk contoh nomor 14.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Spesifikasi produk 14"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk produk nomor 14. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 12,
+          "name": "Kategori Aksesoris",
+          "path": "/product-category/aksesoris/"
+        },
+        {
+          "id": 13,
+          "name": "Kategori Selang",
+          "path": "/product-category/aksesoris/selang/"
+        }
+      ],
+      "id": 114,
+      "kind": "product",
+      "path": "/produk/produk-contoh-14/",
+      "title": "Produk Contoh 14",
+      "shortNodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Deskripsi singkat produk contoh nomor 14."
+            }
+          ]
+        }
+      ],
+      "productType": "simple",
+      "purchasable": false,
+      "inStock": true,
+      "price": null,
+      "purchaseUrl": null,
+      "slug": "produk-contoh-14"
+    },
+    {
+      "date": "2026-03-01T08:00:00Z",
+      "modified": "2026-03-01T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 1.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 1. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 22,
+          "name": "Tips Contoh",
+          "path": "/category/tips-contoh/"
+        }
+      ],
+      "id": 201,
+      "kind": "post",
+      "path": "/artikel-contoh-1/",
+      "title": "Artikel Contoh 1",
+      "slug": "artikel-contoh-1"
+    },
+    {
+      "date": "2026-03-02T08:00:00Z",
+      "modified": "2026-03-02T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 2.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 2. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 21,
+          "name": "Kabar Contoh",
+          "path": "/category/kabar-contoh/"
+        }
+      ],
+      "id": 202,
+      "kind": "post",
+      "path": "/artikel-contoh-2/",
+      "title": "Artikel Contoh 2",
+      "slug": "artikel-contoh-2"
+    },
+    {
+      "date": "2026-03-03T08:00:00Z",
+      "modified": "2026-03-03T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 3.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 3. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 22,
+          "name": "Tips Contoh",
+          "path": "/category/tips-contoh/"
+        }
+      ],
+      "id": 203,
+      "kind": "post",
+      "path": "/artikel-contoh-3/",
+      "title": "Artikel Contoh 3",
+      "slug": "artikel-contoh-3"
+    },
+    {
+      "date": "2026-03-04T08:00:00Z",
+      "modified": "2026-03-04T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 4.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 4. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 21,
+          "name": "Kabar Contoh",
+          "path": "/category/kabar-contoh/"
+        }
+      ],
+      "id": 204,
+      "kind": "post",
+      "path": "/artikel-contoh-4/",
+      "title": "Artikel Contoh 4",
+      "slug": "artikel-contoh-4"
+    },
+    {
+      "date": "2026-03-05T08:00:00Z",
+      "modified": "2026-03-05T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 5.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 5. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 22,
+          "name": "Tips Contoh",
+          "path": "/category/tips-contoh/"
+        }
+      ],
+      "id": 205,
+      "kind": "post",
+      "path": "/artikel-contoh-5/",
+      "title": "Artikel Contoh 5",
+      "slug": "artikel-contoh-5"
+    },
+    {
+      "date": "2026-03-06T08:00:00Z",
+      "modified": "2026-03-06T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 6.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 6. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 21,
+          "name": "Kabar Contoh",
+          "path": "/category/kabar-contoh/"
+        }
+      ],
+      "id": 206,
+      "kind": "post",
+      "path": "/artikel-contoh-6/",
+      "title": "Artikel Contoh 6",
+      "slug": "artikel-contoh-6"
+    },
+    {
+      "date": "2026-03-07T08:00:00Z",
+      "modified": "2026-03-07T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 7.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 7. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 22,
+          "name": "Tips Contoh",
+          "path": "/category/tips-contoh/"
+        }
+      ],
+      "id": 207,
+      "kind": "post",
+      "path": "/artikel-contoh-7/",
+      "title": "Artikel Contoh 7",
+      "slug": "artikel-contoh-7"
+    },
+    {
+      "date": "2026-03-08T08:00:00Z",
+      "modified": "2026-03-08T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 8.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 8. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 21,
+          "name": "Kabar Contoh",
+          "path": "/category/kabar-contoh/"
+        }
+      ],
+      "id": 208,
+      "kind": "post",
+      "path": "/artikel-contoh-8/",
+      "title": "Artikel Contoh 8",
+      "slug": "artikel-contoh-8"
+    },
+    {
+      "date": "2026-03-09T08:00:00Z",
+      "modified": "2026-03-09T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 9.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 9. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 22,
+          "name": "Tips Contoh",
+          "path": "/category/tips-contoh/"
+        }
+      ],
+      "id": 209,
+      "kind": "post",
+      "path": "/artikel-contoh-9/",
+      "title": "Artikel Contoh 9",
+      "slug": "artikel-contoh-9"
+    },
+    {
+      "date": "2026-03-10T08:00:00Z",
+      "modified": "2026-03-10T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 10.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 10. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 21,
+          "name": "Kabar Contoh",
+          "path": "/category/kabar-contoh/"
+        }
+      ],
+      "id": 210,
+      "kind": "post",
+      "path": "/artikel-contoh-10/",
+      "title": "Artikel Contoh 10",
+      "slug": "artikel-contoh-10"
+    },
+    {
+      "date": "2026-03-11T08:00:00Z",
+      "modified": "2026-03-11T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 11.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 11. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 22,
+          "name": "Tips Contoh",
+          "path": "/category/tips-contoh/"
+        }
+      ],
+      "id": 211,
+      "kind": "post",
+      "path": "/artikel-contoh-11/",
+      "title": "Artikel Contoh 11",
+      "slug": "artikel-contoh-11"
+    },
+    {
+      "date": "2026-03-12T08:00:00Z",
+      "modified": "2026-03-12T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 12.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 12. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [],
+      "categories": [
+        {
+          "id": 21,
+          "name": "Kabar Contoh",
+          "path": "/category/kabar-contoh/"
+        }
+      ],
+      "id": 212,
+      "kind": "post",
+      "path": "/artikel-contoh-12/",
+      "title": "Artikel Contoh 12",
+      "slug": "artikel-contoh-12"
+    },
+    {
+      "date": "2026-03-13T08:00:00Z",
+      "modified": "2026-03-13T09:00:00Z",
+      "excerpt": "Ringkasan artikel contoh nomor 13.",
+      "nodes": [
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk artikel nomor 13. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [
+        {
+          "src": "https://gascompsuperlock.com/wp-content/uploads/fixture-image.png",
+          "alt": "Gambar contoh pengujian"
+        }
+      ],
+      "categories": [
+        {
+          "id": 22,
+          "name": "Tips Contoh",
+          "path": "/category/tips-contoh/"
+        }
+      ],
+      "id": 213,
+      "kind": "post",
+      "path": "/artikel-contoh-13/",
+      "title": "Artikel Contoh 13",
+      "slug": "artikel-contoh-13"
+    },
+    {
+      "date": "2026-02-01T08:00:00Z",
+      "modified": "2026-02-01T09:00:00Z",
+      "excerpt": "Langkah pemasangan contoh.",
+      "nodes": [
+        {
+          "tag": "h2",
+          "children": [
+            {
+              "text": "Langkah pemasangan"
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "children": [
+            {
+              "text": "Ini adalah contoh teks untuk panduan pemasangan. Isi ini dibuat khusus untuk pengujian dan tidak berasal dari situs asli."
+            }
+          ]
+        }
+      ],
+      "forms": [],
+      "removed": {},
+      "images": [
+        {
+          "src": "https://gascompsuperlock.com/wp-content/uploads/fixture-image.png",
+          "alt": "Gambar contoh pengujian"
+        }
+      ],
+      "categories": [],
+      "id": 301,
+      "kind": "guide",
+      "path": "/panduan/panduan-contoh/",
+      "title": "Panduan Contoh Pemasangan",
+      "slug": "panduan-contoh"
+    }
+  ],
+  "retired": [
+    "/spam-contoh/"
+  ],
+  "redirects": {
+    "/artikel-lama/": "/artikel-contoh-1/"
+  },
+  "media": {
+    "https://gascompsuperlock.com/wp-content/uploads/fixture-image.png": "/main-media/2c5bf3c6ac6c71ecdc495ae0ada4134b856c74ab88861950d8be270f53655c35.webp",
+    "https://gascompsuperlock.com/wp-content/uploads/2025/09/Object-Hero-Section.png": "/main-media/2c5bf3c6ac6c71ecdc495ae0ada4134b856c74ab88861950d8be270f53655c35.webp",
+    "https://gascompsuperlock.com/wp-content/uploads/2023/08/04-750.webp": "/main-media/2c5bf3c6ac6c71ecdc495ae0ada4134b856c74ab88861950d8be270f53655c35.webp",
+    "https://gascompsuperlock.com/wp-content/uploads/2025/09/image-71.png": "/main-media/2c5bf3c6ac6c71ecdc495ae0ada4134b856c74ab88861950d8be270f53655c35.webp"
+  }
+}

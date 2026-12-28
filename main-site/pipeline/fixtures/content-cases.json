@@ -1,0 +1,1596 @@
+{
+ "html": [
+  {
+   "name": "wp-paragraph-entities",
+   "input": "<p>Regulator &amp; selang &nbsp;aman &lt;SNI&gt; &copy; 2026 &#8211; harga &#x27;terbaik&#x27;</p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Regulator & selang  aman <SNI> © 2026 – harga 'terbaik'"
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "wp-heading-list",
+   "input": "<h2 class=\"wp-block-heading\">Judul</h2>\n<ul class=\"wp-block-list\"><li>Satu</li><li><strong>Dua</strong> <em>tebal</em></li></ul>\n<ol><li>A</li></ol>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "h2",
+      "children": [
+       {
+        "text": "Judul"
+       }
+      ]
+     },
+     {
+      "text": "\n"
+     },
+     {
+      "tag": "ul",
+      "children": [
+       {
+        "tag": "li",
+        "children": [
+         {
+          "text": "Satu"
+         }
+        ]
+       },
+       {
+        "tag": "li",
+        "children": [
+         {
+          "tag": "strong",
+          "children": [
+           {
+            "text": "Dua"
+           }
+          ]
+         },
+         {
+          "text": " "
+         },
+         {
+          "tag": "em",
+          "children": [
+           {
+            "text": "tebal"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "text": "\n"
+     },
+     {
+      "tag": "ol",
+      "children": [
+       {
+        "tag": "li",
+        "children": [
+         {
+          "text": "A"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "wp-blocks-comments",
+   "input": "<!-- wp:paragraph --><p>Isi</p><!-- /wp:paragraph --><!-- wp:image --><figure class=\"wp-block-image\"><img src=\"https://gascompsuperlock.com/wp-content/uploads/2024/05/regulator.jpg\" alt=\"Regulator &quot;Pro&quot;\" width=\"10\"/></figure><!-- /wp:image -->",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Isi"
+       }
+      ]
+     },
+     {
+      "tag": "img",
+      "src": "https://gascompsuperlock.com/wp-content/uploads/2024/05/regulator.jpg",
+      "alt": "Regulator \"Pro\"",
+      "children": []
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "figure-caption-unknown-tags",
+   "input": "<figure><figcaption>Keterangan</figcaption></figure><div><span>Dalam <u>garis</u> bawah</span></div><section><article><p>Nest</p></article></section>",
+   "expected": {
+    "nodes": [
+     {
+      "text": "Keterangan"
+     },
+     {
+      "text": "Dalam "
+     },
+     {
+      "text": "garis"
+     },
+     {
+      "text": " bawah"
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Nest"
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "table-full",
+   "input": "<table><thead><tr><th>Kolom</th></tr></thead><tbody><tr><td>Nilai 1</td><td>2</td></tr></tbody></table>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "table",
+      "children": [
+       {
+        "tag": "thead",
+        "children": [
+         {
+          "tag": "tr",
+          "children": [
+           {
+            "tag": "th",
+            "children": [
+             {
+              "text": "Kolom"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "tbody",
+        "children": [
+         {
+          "tag": "tr",
+          "children": [
+           {
+            "tag": "td",
+            "children": [
+             {
+              "text": "Nilai 1"
+             }
+            ]
+           },
+           {
+            "tag": "td",
+            "children": [
+             {
+              "text": "2"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "table-misnested",
+   "input": "<tr><td>sel tanpa tabel</td></tr><td>lepas</td>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "tr",
+      "children": [
+       {
+        "tag": "td",
+        "children": [
+         {
+          "text": "sel tanpa tabel"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "tr",
+      "children": [
+       {
+        "tag": "td",
+        "children": [
+         {
+          "text": "lepas"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "table-in-p-misnest",
+   "input": "<p>Awal<table><tr><td>x</td></tr></table>Akhir<p>Dua",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Awal"
+       }
+      ]
+     },
+     {
+      "tag": "table",
+      "children": [
+       {
+        "tag": "tbody",
+        "children": [
+         {
+          "tag": "tr",
+          "children": [
+           {
+            "tag": "td",
+            "children": [
+             {
+              "text": "x"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "text": "Akhir"
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Dua"
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "unclosed-formatting",
+   "input": "<p><b>tebal <i>miring</p><p>baru</b> lagi</i>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "tag": "b",
+        "children": [
+         {
+          "text": "tebal "
+         },
+         {
+          "tag": "i",
+          "children": [
+           {
+            "text": "miring"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "tag": "b",
+        "children": [
+         {
+          "tag": "i",
+          "children": [
+           {
+            "text": "baru"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "tag": "i",
+        "children": [
+         {
+          "text": " lagi"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "links-mixed",
+   "input": "<a href=\"https://www.youtube.com/watch?v=abc\">YT</a> <a href=\"https://wa.me/6281234\">WA</a> <a href=\"/produk/\">Produk</a> <a href=\"https://evil.example/x\">Jahat</a> <a href=\"mailto:a@b.c\">Mail</a> <a>Tanpa href</a> <a href=\"https://gascompsuperlock.com/wp-admin/x\">Admin</a> <a href=\"https://gascompsuperlock.com/a.php\">Php</a> <a href=\"https://gascompsuperlock.com:8443/x\">Port</a>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "a",
+      "href": "https://www.youtube.com/watch?v=abc",
+      "children": [
+       {
+        "text": "YT"
+       }
+      ]
+     },
+     {
+      "text": " "
+     },
+     {
+      "tag": "a",
+      "href": "https://wa.me/6281234",
+      "children": [
+       {
+        "text": "WA"
+       }
+      ]
+     },
+     {
+      "text": " "
+     },
+     {
+      "tag": "a",
+      "href": "https://gascompsuperlock.com/produk/",
+      "children": [
+       {
+        "text": "Produk"
+       }
+      ]
+     },
+     {
+      "text": " "
+     },
+     {
+      "text": "Jahat"
+     },
+     {
+      "text": " "
+     },
+     {
+      "text": "Mail"
+     },
+     {
+      "text": " "
+     },
+     {
+      "text": "Tanpa href"
+     },
+     {
+      "text": " "
+     },
+     {
+      "text": "Admin"
+     },
+     {
+      "text": " "
+     },
+     {
+      "text": "Php"
+     },
+     {
+      "text": " "
+     },
+     {
+      "text": "Port"
+     }
+    ],
+    "removed": {
+     "link-url": 6
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "links-weird",
+   "input": "<a href=\" /spasi/\">Spasi</a><a href=\"HTTPS://GASCOMPSUPERLOCK.COM/Huruf/Besar?x=1#h\">Besar</a><a href=\"//gascompsuperlock.com/protocol-relative/\">PR</a><a href=\"https://shopee.co.id/x-i.1.2?a=1&amp;b=2\">Shopee</a>",
+   "expected": {
+    "nodes": [
+     {
+      "text": "Spasi"
+     },
+     {
+      "tag": "a",
+      "href": "https://gascompsuperlock.com/Huruf/Besar?x=1#h",
+      "children": [
+       {
+        "text": "Besar"
+       }
+      ]
+     },
+     {
+      "tag": "a",
+      "href": "https://gascompsuperlock.com/protocol-relative/",
+      "children": [
+       {
+        "text": "PR"
+       }
+      ]
+     },
+     {
+      "tag": "a",
+      "href": "https://shopee.co.id/x-i.1.2?a=1&b=2",
+      "children": [
+       {
+        "text": "Shopee"
+       }
+      ]
+     }
+    ],
+    "removed": {
+     "link-url": 1
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "script-style-iframe",
+   "input": "<p>Atas</p><script>alert(1)</script><style>p{color:red}</style><iframe src=\"https://evil.example\"></iframe><noscript><img src=\"https://gascompsuperlock.com/wp-content/uploads/a.png\"></noscript><p>Bawah</p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Atas"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Bawah"
+       }
+      ]
+     }
+    ],
+    "removed": {
+     "script": 1,
+     "style": 1,
+     "iframe": 1,
+     "noscript": 1
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "svg-math-video",
+   "input": "<svg><a href=\"/x\">x</a><text>t</text></svg><math><mi>x</mi></math><video src=\"v.mp4\"><source></video><audio controls></audio><object data=\"x\"></object><embed src=\"y\">",
+   "expected": {
+    "nodes": [],
+    "removed": {
+     "svg": 1,
+     "math": 1,
+     "video": 1,
+     "audio": 1,
+     "object": 1,
+     "embed": 1
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "form-fields",
+   "input": "<form action=\"/post\" method=\"post\"><input type=\"text\" name=\"nama\" required><input type=\"hidden\" name=\"nonce\" value=\"abc\"><textarea name=\"pesan\"></textarea><select name=\"pilih\"><option>1</option></select><input type=\"HIDDEN\" name=\"besar\"><input name=\"\"><button>Kirim</button><div><input type=\"email\" name=\"email\" value=\"secret\"></div></form><p>Setelah</p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Setelah"
+       }
+      ]
+     }
+    ],
+    "removed": {
+     "form": 1
+    },
+    "forms": [
+     {
+      "fields": [
+       {
+        "name": "nama",
+        "type": "text",
+        "required": true
+       },
+       {
+        "name": "pesan",
+        "type": "textarea",
+        "required": false
+       },
+       {
+        "name": "pilih",
+        "type": "select",
+        "required": false
+       },
+       {
+        "name": "besar",
+        "type": "HIDDEN",
+        "required": false
+       },
+       {
+        "name": "",
+        "type": "input",
+        "required": false
+       },
+       {
+        "name": "email",
+        "type": "email",
+        "required": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "form-nested-two",
+   "input": "<form><input name=\"a\"></form><p>x</p><form><input name=\"b\" type=\"checkbox\" required></form>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "removed": {
+     "form": 2
+    },
+    "forms": [
+     {
+      "fields": [
+       {
+        "name": "a",
+        "type": "input",
+        "required": false
+       }
+      ]
+     },
+     {
+      "fields": [
+       {
+        "name": "b",
+        "type": "checkbox",
+        "required": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "img-lazy-srcset",
+   "input": "<img src=\"data:image/gif;base64,R0lGOD\" data-src=\"/wp-content/uploads/2024/01/a.webp\" alt=\"Lazy\"><img srcset=\"/wp-content/uploads/2024/01/b-300x200.jpg 300w, /wp-content/uploads/2024/01/b.jpg 600w\"><img data-lazy-src=\"https://www.gascompsuperlock.com/wp-content/uploads/c.PNG?x=1\"><img src=\"/wp-content/uploads/logo.svg\"><img src=\"https://cdn.other.test/p.jpg\"><img src=\"https://cdn.other.test:8443/p.jpg\"><img>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "img",
+      "src": "https://gascompsuperlock.com/wp-content/uploads/2024/01/a.webp",
+      "alt": "Lazy",
+      "children": []
+     },
+     {
+      "tag": "img",
+      "src": "https://gascompsuperlock.com/wp-content/uploads/2024/01/b-300x200.jpg",
+      "alt": "",
+      "children": []
+     },
+     {
+      "tag": "img",
+      "src": "https://gascompsuperlock.com/wp-content/uploads/c.PNG",
+      "alt": "",
+      "children": []
+     }
+    ],
+    "removed": {
+     "image-url": 4,
+     "image-host:https://gascompsuperlock.com": 1,
+     "image-host:https://cdn.other.test": 1,
+     "image-host:https://cdn.other.test:8443": 1,
+     "image-host:invalid": 1
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "img-bad-forms",
+   "input": "<img src=\"http://[invalid\"><img src=\"javascript:alert(1)\"><img src=\"https://gascompsuperlock.com:443/wp-content/uploads/a.png\"><img src=\"//evil.test/a.png\">",
+   "expected": {
+    "nodes": [],
+    "removed": {
+     "image-url": 4,
+     "image-host:invalid": 1,
+     "image-host:javascript://": 1,
+     "image-host:https://gascompsuperlock.com": 1,
+     "image-host:https://evil.test": 1
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "hidden-injection-variants",
+   "input": "<p>A</p><div class=\"so-news-block foo\"><p>spam</p></div><span data-batch=\"1\">x</span><p style=\"left:-9999px\">y</p><p>B</p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "A"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "B"
+       }
+      ]
+     }
+    ],
+    "removed": {
+     "hidden-injection": 3
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "hidden-style-variants",
+   "input": "<div style=\"display:none\"><p>kolaps</p></div><p style=\"/* c */ visibility:hidden\">v</p><p style=\"font-size:0\">f</p><p style=\"position:absolute; left:-5000px\">o</p><p style=\"height:0;overflow:hidden\">h</p><p style=\"top:-1px;position:absolute\">kecil</p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "kolaps"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "v"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "f"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "o"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "h"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "kecil"
+       }
+      ]
+     }
+    ],
+    "removed": {
+     "hidden-style": 5
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "unicode-text",
+   "input": "<p>Ünïcödé — “kutipan” 日本語 😀 emoji ﬁ</p><p>spasi&#160;keras&emsp;lebar</p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Ünïcödé — “kutipan” 日本語 😀 emoji ﬁ"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "spasi keras lebar"
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "br-blockquote",
+   "input": "<blockquote><p>Kutipan<br>baris dua<br/>tiga</p></blockquote>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "blockquote",
+      "children": [
+       {
+        "tag": "p",
+        "children": [
+         {
+          "text": "Kutipan"
+         },
+         {
+          "tag": "br",
+          "children": []
+         },
+         {
+          "text": "baris dua"
+         },
+         {
+          "tag": "br",
+          "children": []
+         },
+         {
+          "text": "tiga"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "entities-edge",
+   "input": "<p>&amp;amp; &notanentity; &#0; &#xD800; &#128512; &lt;b&gt;bukan tag&lt;/b&gt;</p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "&amp; ¬anentity; � � 😀 <b>bukan tag</b>"
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "plain-text-root",
+   "input": "Teks lepas tanpa tag <b>tebal</b> dan <3 &",
+   "expected": {
+    "nodes": [
+     {
+      "text": "Teks lepas tanpa tag "
+     },
+     {
+      "tag": "b",
+      "children": [
+       {
+        "text": "tebal"
+       }
+      ]
+     },
+     {
+      "text": " dan <3 &"
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "empty-and-whitespace",
+   "input": "   \n  ",
+   "expected": {
+    "nodes": [
+     {
+      "text": "   \n  "
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "deep-inline",
+   "input": "<p><strong><em><b><i>dalam</i></b></em></strong></p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "tag": "strong",
+        "children": [
+         {
+          "tag": "em",
+          "children": [
+           {
+            "tag": "b",
+            "children": [
+             {
+              "tag": "i",
+              "children": [
+               {
+                "text": "dalam"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  },
+  {
+   "name": "template-details-dl",
+   "input": "<template><p>tmpl</p></template><details><summary>S</summary><p>D</p></details><dl><dt>T</dt><dd>D</dd></dl><pre>kode  spasi\n</pre>",
+   "expected": {
+    "nodes": [
+     {
+      "text": "S"
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "D"
+       }
+      ]
+     },
+     {
+      "text": "T"
+     },
+     {
+      "text": "D"
+     },
+     {
+      "text": "kode  spasi\n"
+     }
+    ],
+    "removed": {
+     "template": 1
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "select-option-textarea-raw",
+   "input": "<textarea><p>mentah</p></textarea><p>setelah &amp; ok</p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "setelah & ok"
+       }
+      ]
+     }
+    ],
+    "removed": {
+     "textarea": 1
+    },
+    "forms": []
+   }
+  },
+  {
+   "name": "nested-forms-anchor",
+   "input": "<a href=\"/a/\"><a href=\"/b/\">dalam</a></a><p><p>kosong</p></p>",
+   "expected": {
+    "nodes": [
+     {
+      "tag": "a",
+      "href": "https://gascompsuperlock.com/a/",
+      "children": []
+     },
+     {
+      "tag": "a",
+      "href": "https://gascompsuperlock.com/b/",
+      "children": [
+       {
+        "text": "dalam"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": []
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "kosong"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": []
+     }
+    ],
+    "removed": {},
+    "forms": []
+   }
+  }
+ ],
+ "records": [
+  {
+   "name": "page-basic",
+   "kind": "page",
+   "input": {
+    "id": 7,
+    "slug": "about-us",
+    "link": "https://gascompsuperlock.com/about-us/",
+    "title": {
+     "rendered": "Tentang &amp; Kami"
+    },
+    "content": {
+     "rendered": "<h2>Hai</h2><p>Isi</p>"
+    },
+    "excerpt": {
+     "rendered": ""
+    },
+    "date_gmt": "2026-01-02T03:04:05",
+    "modified_gmt": "2026-02-03T04:05:06"
+   },
+   "categories": [
+    [
+     3,
+     {
+      "id": 3,
+      "name": "Kategori & Satu",
+      "path": "/category/satu/"
+     }
+    ]
+   ],
+   "expected": {
+    "id": 7,
+    "kind": "page",
+    "path": "/about-us/",
+    "slug": "about-us",
+    "title": "Tentang & Kami",
+    "date": "2026-01-02T03:04:05.000Z",
+    "modified": "2026-02-03T04:05:06.000Z",
+    "excerpt": "Hai Isi",
+    "nodes": [
+     {
+      "tag": "h2",
+      "children": [
+       {
+        "text": "Hai"
+       }
+      ]
+     },
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Isi"
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": [],
+    "images": [],
+    "categories": []
+   }
+  },
+  {
+   "name": "post-categories-featured",
+   "kind": "post",
+   "input": {
+    "id": 9,
+    "slug": "artikel-satu",
+    "link": "/2026/01/artikel-satu/",
+    "title": {
+     "rendered": "Artikel"
+    },
+    "content": {
+     "rendered": "<p>kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata </p>"
+    },
+    "excerpt": {
+     "rendered": "<p>Ringkas <b>sekali</b></p>"
+    },
+    "date_gmt": "2026-03-04T05:06:07",
+    "modified_gmt": "2026-02-30T00:00:00",
+    "categories": [
+     3,
+     99
+    ],
+    "_embedded": {
+     "wp:featuredmedia": [
+      {
+       "source_url": "http://www.gascompsuperlock.com/wp-content/uploads/f.jpg?x=1",
+       "alt_text": "Sampul &amp; foto"
+      }
+     ]
+    }
+   },
+   "categories": [
+    [
+     3,
+     {
+      "id": 3,
+      "name": "Kategori & Satu",
+      "path": "/category/satu/"
+     }
+    ]
+   ],
+   "expected": {
+    "id": 9,
+    "kind": "post",
+    "path": "/2026/01/artikel-satu/",
+    "slug": "artikel-satu",
+    "title": "Artikel",
+    "date": "2026-03-04T05:06:07.000Z",
+    "modified": null,
+    "excerpt": "Ringkas sekali",
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata kata "
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": [],
+    "images": [
+     {
+      "src": "https://gascompsuperlock.com/wp-content/uploads/f.jpg",
+      "alt": "Sampul & foto"
+     }
+    ],
+    "categories": [
+     {
+      "id": 3,
+      "name": "Kategori & Satu",
+      "path": "/category/satu/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post-no-excerpt-long",
+   "kind": "post",
+   "input": {
+    "id": 10,
+    "slug": "panjang",
+    "link": "/panjang/",
+    "title": {
+     "rendered": "Panjang"
+    },
+    "content": {
+     "rendered": "<p>satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga </p>"
+    },
+    "excerpt": {
+     "rendered": ""
+    },
+    "date_gmt": "2026-03-04T24:00:00",
+    "categories": []
+   },
+   "categories": [
+    [
+     3,
+     {
+      "id": 3,
+      "name": "Kategori & Satu",
+      "path": "/category/satu/"
+     }
+    ]
+   ],
+   "expected": {
+    "id": 10,
+    "kind": "post",
+    "path": "/panjang/",
+    "slug": "panjang",
+    "title": "Panjang",
+    "date": null,
+    "modified": null,
+    "excerpt": "satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua…",
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga satu dua tiga "
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": [],
+    "images": [],
+    "categories": []
+   }
+  },
+  {
+   "name": "guide-basic",
+   "kind": "guide",
+   "input": {
+    "id": 11,
+    "slug": "panduan-satu",
+    "link": "/panduan/panduan-satu/",
+    "title": {
+     "rendered": "Panduan"
+    },
+    "content": {
+     "rendered": "<p>Langkah</p><img src=\"https://evil.test/x.png\">"
+    },
+    "excerpt": {
+     "rendered": "<p>Ringkas</p>"
+    }
+   },
+   "categories": [
+    [
+     3,
+     {
+      "id": 3,
+      "name": "Kategori & Satu",
+      "path": "/category/satu/"
+     }
+    ]
+   ],
+   "expected": {
+    "id": 11,
+    "kind": "guide",
+    "path": "/panduan/panduan-satu/",
+    "slug": "panduan-satu",
+    "title": "Panduan",
+    "date": null,
+    "modified": null,
+    "excerpt": "Ringkas",
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Langkah"
+       }
+      ]
+     }
+    ],
+    "removed": {
+     "image-url": 1,
+     "image-host:https://evil.test": 1
+    },
+    "forms": [],
+    "images": [],
+    "categories": []
+   }
+  },
+  {
+   "name": "product-simple",
+   "kind": "product",
+   "input": {
+    "id": 12,
+    "slug": "regulator",
+    "permalink": "https://gascompsuperlock.com/produk/regulator/",
+    "name": "Regulator &amp; Selang",
+    "description": "<p>Deskripsi</p>",
+    "short_description": "<p>Singkat</p><form><input name=\"q\"></form>",
+    "type": "simple",
+    "is_purchasable": true,
+    "is_in_stock": true,
+    "prices": {
+     "price": "12500000",
+     "regular_price": "15000000",
+     "currency_code": "IDR",
+     "currency_minor_unit": 2
+    },
+    "images": [
+     {
+      "src": "/wp-content/uploads/a.webp",
+      "alt": ""
+     },
+     {
+      "src": "https://evil.test/a.png",
+      "alt": "x"
+     }
+    ],
+    "categories": [
+     {
+      "id": 4,
+      "name": "Regulator",
+      "link": "/product-category/regulator/"
+     }
+    ]
+   },
+   "categories": [
+    [
+     3,
+     {
+      "id": 3,
+      "name": "Kategori & Satu",
+      "path": "/category/satu/"
+     }
+    ]
+   ],
+   "expected": {
+    "id": 12,
+    "kind": "product",
+    "path": "/produk/regulator/",
+    "slug": "regulator",
+    "title": "Regulator & Selang",
+    "date": null,
+    "modified": null,
+    "excerpt": "Singkat",
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Deskripsi"
+       }
+      ]
+     }
+    ],
+    "removed": {
+     "form": 1
+    },
+    "forms": [
+     {
+      "fields": [
+       {
+        "name": "q",
+        "type": "input",
+        "required": false
+       }
+      ]
+     }
+    ],
+    "productType": "simple",
+    "purchasable": true,
+    "inStock": true,
+    "price": {
+     "amount": 125000,
+     "regular": 150000,
+     "currency": "IDR"
+    },
+    "shortNodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "Singkat"
+       }
+      ]
+     }
+    ],
+    "images": [
+     {
+      "src": "https://gascompsuperlock.com/wp-content/uploads/a.webp",
+      "alt": "Regulator & Selang"
+     }
+    ],
+    "categories": [
+     {
+      "id": 4,
+      "name": "Regulator",
+      "path": "/product-category/regulator/"
+     }
+    ]
+   }
+  },
+  {
+   "name": "product-external",
+   "kind": "product",
+   "input": {
+    "id": 13,
+    "slug": "ext",
+    "permalink": "/produk/ext/",
+    "name": "Eksternal",
+    "description": "",
+    "short_description": "",
+    "type": "external",
+    "add_to_cart": {
+     "url": "https://shopee.co.id/Gascomp-i.780929103.28525083410?a=1&#038;b=2"
+    },
+    "prices": {
+     "price": "100",
+     "currency_code": "USD",
+     "currency_minor_unit": 0
+    },
+    "images": [],
+    "categories": []
+   },
+   "categories": [
+    [
+     3,
+     {
+      "id": 3,
+      "name": "Kategori & Satu",
+      "path": "/category/satu/"
+     }
+    ]
+   ],
+   "expected": {
+    "id": 13,
+    "kind": "product",
+    "path": "/produk/ext/",
+    "slug": "ext",
+    "title": "Eksternal",
+    "date": null,
+    "modified": null,
+    "excerpt": "",
+    "nodes": [],
+    "removed": {},
+    "forms": [],
+    "productType": "external",
+    "purchasable": false,
+    "inStock": false,
+    "price": null,
+    "purchaseUrl": "https://shopee.co.id/Gascomp-i.780929103.28525083410?a=1&b=2",
+    "images": [],
+    "categories": []
+   }
+  },
+  {
+   "name": "product-bad-url",
+   "kind": "product",
+   "input": {
+    "id": 14,
+    "slug": "ext2",
+    "permalink": "/produk/ext2/",
+    "name": "Eks 2",
+    "description": "<p>x</p>",
+    "type": "external",
+    "add_to_cart": {
+     "url": "https://evil.test/x"
+    },
+    "prices": {
+     "price": "1000",
+     "regular_price": "900",
+     "currency_code": "IDR",
+     "currency_minor_unit": 0
+    },
+    "is_purchasable": false
+   },
+   "categories": [
+    [
+     3,
+     {
+      "id": 3,
+      "name": "Kategori & Satu",
+      "path": "/category/satu/"
+     }
+    ]
+   ],
+   "expected": {
+    "id": 14,
+    "kind": "product",
+    "path": "/produk/ext2/",
+    "slug": "ext2",
+    "title": "Eks 2",
+    "date": null,
+    "modified": null,
+    "excerpt": "x",
+    "nodes": [
+     {
+      "tag": "p",
+      "children": [
+       {
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "removed": {},
+    "forms": [],
+    "productType": "external",
+    "purchasable": false,
+    "inStock": false,
+    "price": {
+     "amount": 1000,
+     "regular": null,
+     "currency": "IDR"
+    },
+    "purchaseUrl": null,
+    "images": [],
+    "categories": []
+   }
+  }
+ ],
+ "urls": [
+  {
+   "input": "https://gascompsuperlock.com/a/",
+   "link": "https://gascompsuperlock.com/a/",
+   "image": null
+  },
+  {
+   "input": "http://gascompsuperlock.com/a/",
+   "link": null,
+   "image": null
+  },
+  {
+   "input": "/rel/",
+   "link": "https://gascompsuperlock.com/rel/",
+   "image": null
+  },
+  {
+   "input": "https://www.youtube.com/x",
+   "link": "https://www.youtube.com/x",
+   "image": null
+  },
+  {
+   "input": "https://GASCOMPSUPERLOCK.com/Mixed?Q=1#f",
+   "link": "https://gascompsuperlock.com/Mixed?Q=1#f",
+   "image": null
+  },
+  {
+   "input": "https://wa.me/1",
+   "link": "https://wa.me/1",
+   "image": null
+  },
+  {
+   "input": "https://gascompsuperlock.com/wp-json/x",
+   "link": null,
+   "image": null
+  },
+  {
+   "input": "https://gascompsuperlock.com/a.PHP",
+   "link": null,
+   "image": null
+  },
+  {
+   "input": "https://gascompsuperlock.com/x.php/y",
+   "link": null,
+   "image": null
+  },
+  {
+   "input": "https://gascompsuperlock.com/%7Euser/a%20b/",
+   "link": "https://gascompsuperlock.com/%7Euser/a%20b/",
+   "image": null
+  },
+  {
+   "input": "https://gascompsuperlock.com/ünï/",
+   "link": "https://gascompsuperlock.com/%C3%BCn%C3%AF/",
+   "image": null
+  },
+  {
+   "input": "javascript:alert(1)",
+   "link": null,
+   "image": null
+  },
+  {
+   "input": "",
+   "link": "https://gascompsuperlock.com/",
+   "image": null
+  },
+  {
+   "input": " /x",
+   "link": null,
+   "image": null
+  },
+  {
+   "input": "https://shopee.co.id/p",
+   "link": "https://shopee.co.id/p",
+   "image": null
+  },
+  {
+   "input": "https://gascompsuperlock.com/wp-content/uploads/a.PNG?x=1#y",
+   "link": null,
+   "image": "https://gascompsuperlock.com/wp-content/uploads/a.PNG"
+  },
+  {
+   "input": "http://www.gascompsuperlock.com/wp-content/uploads/a/b.avif",
+   "link": null,
+   "image": "https://gascompsuperlock.com/wp-content/uploads/a/b.avif"
+  },
+  {
+   "input": "https://gascompsuperlock.com:443/wp-content/uploads/a.png",
+   "link": null,
+   "image": null
+  },
+  {
+   "input": "//gascompsuperlock.com/wp-content/uploads/a.jpg",
+   "link": null,
+   "image": "https://gascompsuperlock.com/wp-content/uploads/a.jpg"
+  },
+  {
+   "input": "/wp-content/uploads/a%20b.jpeg",
+   "link": null,
+   "image": "https://gascompsuperlock.com/wp-content/uploads/a%20b.jpeg"
+  },
+  {
+   "input": "/wp-content/uploads/a.txt",
+   "link": null,
+   "image": null
+  },
+  {
+   "input": "/wp-content/uploads/../x/a.png",
+   "link": null,
+   "image": null
+  }
+ ]
+}

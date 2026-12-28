@@ -1,0 +1,454 @@
+{
+ "home": {
+  "hero": {
+   "title": {
+    "text": "Pilihan Tepat untuk Peralatan Gas Bersertifikat",
+    "source": [
+     "/",
+     9
+    ]
+   },
+   "body": {
+    "text": "Dukung aktivitas rumah tangga dan bisnis Anda dengan produk gas terpercaya, bersertifikat SNI, dan layanan purna jual terbaik.",
+    "source": [
+     "/",
+     15
+    ]
+   },
+   "image": {
+    "src": "https://gascompsuperlock.com/wp-content/uploads/2025/09/Object-Hero-Section.png",
+    "alt": "Regulator gas Gascomp Superlock GRS-01 Pro dengan meteran tekanan",
+    "width": 505,
+    "height": 411
+   }
+  },
+  "about": {
+   "title": {
+    "text": "Membawa Revolusi dalam Regulator Gas untuk Anda",
+    "source": [
+     "/about-us/",
+     7
+    ]
+   },
+   "body": {
+    "text": "Kami dengan bangga memperkenalkan GASCOMP SUPERLOCK, produk regulator gas revolusioner yang telah hadir untuk memberikan solusi terbaik bagi Anda.",
+    "source": [
+     "/about-us/",
+     13
+    ]
+   }
+  },
+  "featured": {
+   "productPath": "/produk/gascomp-regulator-gas-superlock-anti-bocor-grs-01-pro/",
+   "name": [
+    {
+     "text": "Gascomp",
+     "source": [
+      "/",
+      215
+     ]
+    },
+    {
+     "text": "Superlock",
+     "source": [
+      "/",
+      221
+     ]
+    },
+    {
+     "text": "GRS-01 Pro",
+     "source": [
+      "/",
+      227
+     ]
+    }
+   ],
+   "body": {
+    "text": "Hadapi Masa Depan dengan GRS-01 PRO: Regulator Gas Terbaru dengan Fitur Adjuster Tekanan Gas yang Revolusioner!",
+    "source": [
+     "/",
+     233
+    ]
+   }
+  },
+  "difference": {
+   "title": {
+    "text": "Rasakan Bedanya!",
+    "source": [
+     "/",
+     282
+    ]
+   },
+   "body": {
+    "text": "Dengan fitur adjuster tekanan gas yang revolusioner, Anda memiliki kendali penuh atas aliran gas sesuai kebutuhan Anda. Ditenagai oleh teknologi terbaru dan diuji sesuai standar ketat, regulator gas ini memberikan keamanan dan performa tanpa kompromi. Tambahkan GRS-01 PRO ke dalam lingkungan Anda dan rasakan perbedaan yang sesungguhnya dalam pengaturan gas.",
+    "source": [
+     "/",
+     288
+    ]
+   },
+   "image": {
+    "src": "https://gascompsuperlock.com/wp-content/uploads/2023/08/04-750.webp",
+    "alt": "Pelanggan membaca ulasan regulator Gascomp di ponsel",
+    "width": 750,
+    "height": 750
+   }
+  }
+ },
+ "about": {
+  "hero": {
+   "title": {
+    "text": "Membawa Revolusi dalam Regulator Gas untuk Anda",
+    "source": [
+     "/about-us/",
+     7
+    ]
+   },
+   "body": {
+    "text": "Kami dengan bangga memperkenalkan GASCOMP SUPERLOCK, produk regulator gas revolusioner yang telah hadir untuk memberikan solusi terbaik bagi Anda.",
+    "source": [
+     "/about-us/",
+     13
+    ]
+   }
+  },
+  "service": {
+   "title": {
+    "text": "Services Center",
+    "source": [
+     "/about-us/",
+     107
+    ]
+   },
+   "body": {
+    "text": "Temukan service center kami di kota-kota berikut ini",
+    "source": [
+     "/about-us/",
+     108
+    ]
+   }
+  },
+  "difference": {
+   "title": {
+    "text": "Rasakan Bedanya!",
+    "source": [
+     "/about-us/",
+     288
+    ]
+   },
+   "body": {
+    "text": "Dengan fitur adjuster tekanan gas yang revolusioner, Anda memiliki kendali penuh atas aliran gas sesuai kebutuhan Anda. Ditenagai oleh teknologi terbaru dan diuji sesuai standar ketat, regulator gas ini memberikan keamanan dan performa tanpa kompromi. Tambahkan GRS-01 PRO ke dalam lingkungan Anda dan rasakan perbedaan yang sesungguhnya dalam pengaturan gas.",
+    "source": [
+     "/about-us/",
+     294
+    ]
+   },
+   "image": {
+    "src": "https://gascompsuperlock.com/wp-content/uploads/2023/08/04-750.webp",
+    "alt": "Pelanggan membaca ulasan regulator Gascomp di ponsel",
+    "width": 750,
+    "height": 750
+   }
+  }
+ },
+ "reseller": {
+  "hero": {
+   "title": {
+    "text": "Dibantu Sampai Laku",
+    "source": [
+     "/join-reseller/",
+     9
+    ]
+   },
+   "body": {
+    "text": "Bergabunglah dengan jaringan reseller dan distributor kami untuk regulator gas LPG terbaik di pasaran.",
+    "source": [
+     "/join-reseller/",
+     15
+    ]
+   },
+   "image": {
+    "src": "https://gascompsuperlock.com/wp-content/uploads/2023/08/04-750.webp",
+    "alt": "Pelanggan membaca ulasan regulator Gascomp di ponsel",
+    "width": 750,
+    "height": 750
+   }
+  },
+  "benefits": {
+   "title": {
+    "text": "Sekarang Waktu yang Tepat Jadi Juragan GASCOMP!",
+    "source": [
+     "/join-reseller/",
+     75
+    ]
+   },
+   "items": [
+    {
+     "text": "Modal Ringan",
+     "source": [
+      "/join-reseller/",
+      83
+     ]
+    },
+    {
+     "text": "Banyak Bonus Reward",
+     "source": [
+      "/join-reseller/",
+      83
+     ]
+    },
+    {
+     "text": "Brand Regulator Gascomp terus bertumbuh",
+     "source": [
+      "/join-reseller/",
+      83
+     ]
+    },
+    {
+     "text": "Berjualan sambil menebar manfaat",
+     "source": [
+      "/join-reseller/",
+      83
+     ]
+    },
+    {
+     "text": "Menjadi SOLUSI bagi banyak orang",
+     "source": [
+      "/join-reseller/",
+      83
+     ]
+    },
+    {
+     "text": "Jaminan Langsung Bisa Berjualan",
+     "source": [
+      "/join-reseller/",
+      83
+     ]
+    },
+    {
+     "text": "Dibimbing Hingga Mahir Berjualan",
+     "source": [
+      "/join-reseller/",
+      83
+     ]
+    },
+    {
+     "text": "Memperluas Jaringan dan Relasi",
+     "source": [
+      "/join-reseller/",
+      91
+     ]
+    },
+    {
+     "text": "Bersosialisasi Lebih Mudah",
+     "source": [
+      "/join-reseller/",
+      91
+     ]
+    },
+    {
+     "text": "Layanan Service Center Tersedia di Seluruh Indonesia",
+     "source": [
+      "/join-reseller/",
+      91
+     ]
+    },
+    {
+     "text": "Inovasi Produk dengan Kualitas Terbaik",
+     "source": [
+      "/join-reseller/",
+      91
+     ]
+    },
+    {
+     "text": "Garansi Produk 12 Bulan",
+     "source": [
+      "/join-reseller/",
+      91
+     ]
+    },
+    {
+     "text": "Produk Terbaik untuk Memulai Bisnis",
+     "source": [
+      "/join-reseller/",
+      91
+     ]
+    },
+    {
+     "text": "Dijamin Lebih Menguntungkan",
+     "source": [
+      "/join-reseller/",
+      91
+     ]
+    }
+   ],
+   "image": {
+    "src": "https://gascompsuperlock.com/wp-content/uploads/2025/09/image-69.png",
+    "alt": "Reseller memeriksa pesanan Gascomp di ponsel",
+    "width": 247,
+    "height": 351
+   }
+  },
+  "perks": {
+   "title": [
+    {
+     "text": "Jadi Reseller",
+     "source": [
+      "/join-reseller/",
+      288
+     ]
+    },
+    {
+     "text": "Sekarang dan Nikmati Keuntungan Menarik",
+     "source": [
+      "/join-reseller/",
+      300
+     ]
+    }
+   ],
+   "body": {
+    "text": "Dapatkan berbagai fasilitas seperti diskon besar, garansi produk 1 tahun, hingga mentoring tiap pekan—semuanya untuk mendukung perjalanan bisnis Anda!",
+    "source": [
+     "/join-reseller/",
+     308
+    ]
+   },
+   "items": [
+    {
+     "text": "Diskon",
+     "source": [
+      "/join-reseller/",
+      317
+     ]
+    },
+    {
+     "text": "Min Order 15 Koli",
+     "source": [
+      "/join-reseller/",
+      325
+     ]
+    },
+    {
+     "text": "Marketing Kit",
+     "source": [
+      "/join-reseller/",
+      333
+     ]
+    },
+    {
+     "text": "Garansi 1 Tahun",
+     "source": [
+      "/join-reseller/",
+      341
+     ]
+    },
+    {
+     "text": "Mentoring Pekan",
+     "source": [
+      "/join-reseller/",
+      349
+     ]
+    },
+    {
+     "text": "Cashback",
+     "source": [
+      "/join-reseller/",
+      357
+     ]
+    }
+   ]
+  }
+ },
+ "contact": {
+  "hero": {
+   "title": {
+    "text": "Ayo Terhubung dengan Kami",
+    "source": [
+     "/kontak/",
+     7
+    ]
+   },
+   "body": {
+    "text": "Jangan ragu untuk menghubungi kami kapan saja. Kami senang mendengar dari Anda!",
+    "source": [
+     "/kontak/",
+     13
+    ]
+   },
+   "image": {
+    "src": "https://gascompsuperlock.com/wp-content/uploads/2025/09/image-71.png",
+    "alt": "Petugas layanan pelanggan dengan headset",
+    "width": 307,
+    "height": 368
+   }
+  },
+  "address": {
+   "text": "Jl. Parang Tritis Raya No. 1-AF, Ancol, Pademangan, Jakarta Utara, DKI Jakarta, 14430",
+   "source": [
+    "/kontak/",
+    61
+   ]
+  },
+  "emails": [
+   {
+    "text": "contact@gascompsuperlock.com",
+    "source": [
+     "/kontak/",
+     70
+    ]
+   },
+   {
+    "text": "marketing@gascompsuperlock.com",
+    "source": [
+     "/kontak/",
+     76
+    ]
+   }
+  ],
+  "phone": {
+   "text": "+6285283841315",
+   "source": [
+    "/kontak/",
+    84
+   ]
+  }
+ },
+ "catalog": {
+  "hero": {
+   "title": {
+    "text": "Temukan Regulator & Aksesoris Gas Terbaik dari Gascomp",
+    "source": [
+     "/product/",
+     8
+    ]
+   },
+   "body": {
+    "text": "Berbagai kategori produk untuk kebutuhan rumah tangga & bisnis",
+    "source": [
+     "/product/",
+     14
+    ]
+   },
+   "image": {
+    "src": "https://gascompsuperlock.com/wp-content/uploads/2025/09/Object-Hero-Section.png",
+    "alt": "Regulator gas Gascomp Superlock GRS-01 Pro dengan meteran tekanan",
+    "width": 505,
+    "height": 411
+   }
+  },
+  "reseller": {
+   "title": {
+    "text": "Ingin Menjadi Reseller Gascomp?",
+    "source": [
+     "/product/",
+     22
+    ]
+   }
+  }
+ },
+ "footer": {
+  "tagline": {
+   "text": "Regulator gas revolusioner dengan teknologi terkini untuk keamanan, keandalan, dan kenyamanan maksimal.",
+   "source": "layout"
+  }
+ }
+}

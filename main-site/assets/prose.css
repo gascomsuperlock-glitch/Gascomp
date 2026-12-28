@@ -1,0 +1,427 @@
+/*
+ * Articles, guides, info pages, imported `.migration-content`, contact channels and the 404 page.
+ * `.migration-content` markup comes from the WordPress import and cannot change, so every rule
+ * here targets plain elements inside it. The layers and tokens are defined in tokens.css and ui.css.
+ */
+@layer components {
+  /* ---- Article and info page shell -------------------------------------------------------- */
+
+  /* The legacy `.main-section` wrapper is 1320px with padding; these pages manage their own bands. */
+  .main-article,
+  .main-info {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .main-article-head {
+    background: var(--gs-grad-tint);
+    border-bottom: 1px solid var(--gs-line);
+    padding-block: clamp(28px, 5vw, 64px) clamp(56px, 8vw, 104px);
+    --fx-mask-y: 20%;
+  }
+
+  .main-article-head-inner,
+  .main-article-body {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--gs-gutter);
+  }
+
+  .main-article-head-inner {
+    max-width: calc(860px + 2 * var(--gs-gutter));
+  }
+
+  .main-article-body {
+    max-width: calc(960px + 2 * var(--gs-gutter));
+    padding-top: var(--gs-space-8);
+    padding-bottom: clamp(40px, 7vw, 88px);
+  }
+
+  .main-article-head .main-breadcrumb {
+    margin-bottom: var(--gs-space-4);
+  }
+
+  .main-article-head .main-breadcrumb a {
+    color: var(--gs-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .main-article-head h1 {
+    max-width: none;
+    margin: 0 0 var(--gs-space-6);
+    font-family: var(--gs-font-display);
+    font-size: clamp(1.875rem, 1.2rem + 2.8vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--gs-navy-deep);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .main-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gs-space-2) var(--gs-space-3);
+    margin: 0;
+    font-size: var(--gs-text-sm);
+    color: var(--gs-text-muted);
+  }
+
+  .main-meta time,
+  .main-meta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--gs-space-4);
+    border-radius: var(--gs-radius-pill);
+    font-weight: 700;
+  }
+
+  .main-meta time {
+    background: var(--gs-surface);
+    border: 1px solid var(--gs-line);
+  }
+
+  .main-meta a {
+    background: var(--gs-brand-soft);
+    color: var(--gs-brand);
+    text-decoration: none;
+    transition: background-color var(--gs-dur-1) var(--gs-ease);
+  }
+
+  .main-meta a:hover {
+    background: color-mix(in srgb, var(--gs-brand-soft) 70%, var(--gs-brand) 30%);
+  }
+
+  /* Pulled up over the header band; the soft frame keeps contained images from looking cut off. */
+  .main-featured {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 520px;
+    margin: calc(-1 * (clamp(32px, 6vw, 72px) + var(--gs-space-8))) auto var(--gs-space-8);
+    object-fit: contain;
+    background: var(--gs-surface);
+    border: 1px solid var(--gs-line);
+    border-radius: var(--gs-radius-xl);
+    box-shadow: var(--gs-shadow-3);
+    position: relative;
+  }
+
+  /* ---- Imported prose --------------------------------------------------------------------- */
+
+  .main-website .migration-content {
+    max-width: 44rem;
+    margin-inline: auto;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--gs-text);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 900px) {
+    .main-website .migration-content {
+      font-size: 1.125rem;
+    }
+  }
+
+  .main-website .migration-content > :first-child {
+    margin-top: 0;
+  }
+
+  .main-website .migration-content p {
+    margin: 0 0 1.25em;
+  }
+
+  .main-website .migration-content h2,
+  .main-website .migration-content h3,
+  .main-website .migration-content h4,
+  .main-website .migration-content h5 {
+    font-family: var(--gs-font);
+    color: var(--gs-navy-deep);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .main-website .migration-content h2 {
+    margin: 2.2em 0 0.7em;
+    padding-bottom: 0.4em;
+    border-bottom: 2px solid var(--gs-line);
+    font-size: var(--gs-h2);
+    font-weight: 800;
+  }
+
+  .main-website .migration-content h3 {
+    margin: 1.9em 0 0.6em;
+    font-size: var(--gs-h3);
+    font-weight: 800;
+  }
+
+  .main-website .migration-content h4,
+  .main-website .migration-content h5 {
+    margin: 1.6em 0 0.5em;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--gs-brand);
+  }
+
+  .main-website .migration-content a {
+    color: var(--gs-brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color var(--gs-dur-1) var(--gs-ease);
+  }
+
+  .main-website .migration-content a:hover {
+    color: var(--gs-brand-strong);
+    text-decoration-thickness: 2px;
+  }
+
+  .main-website .migration-content ul,
+  .main-website .migration-content ol {
+    list-style: revert;
+    margin: 0 0 1.25em;
+    padding-left: 1.5em;
+  }
+
+  .main-website .migration-content li {
+    margin: 0.4em 0;
+    padding-left: 0.25em;
+  }
+
+  .main-website .migration-content li::marker {
+    color: var(--gs-brand);
+    font-weight: 800;
+  }
+
+  .main-website .migration-content li > ul,
+  .main-website .migration-content li > ol {
+    margin: 0.4em 0;
+  }
+
+  .main-website .migration-content blockquote {
+    margin: 1.8em 0;
+    padding: 1em 1.4em;
+    border-left: 4px solid;
+    border-image: linear-gradient(180deg, var(--gs-brand), var(--gs-cyan)) 1;
+    background: var(--gs-surface-tint);
+    color: var(--gs-navy);
+    font-size: 1.05em;
+  }
+
+  .main-website .migration-content blockquote > :last-child {
+    margin-bottom: 0;
+  }
+
+  .main-website .migration-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.6em auto;
+    border-radius: var(--gs-radius-md);
+    box-shadow: var(--gs-shadow-2);
+  }
+
+  /* Inline images (emoji, icons inside a line of text) must not become block cards. */
+  .main-website .migration-content p img[width="20"],
+  .main-website .migration-content p img[width="16"],
+  .main-website .migration-content img.emoji {
+    display: inline;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .main-website .migration-content figure {
+    margin: 1.8em 0;
+    max-width: 100%;
+  }
+
+  .main-website .migration-content figure img {
+    margin: 0 auto;
+  }
+
+  .main-website .migration-content figcaption {
+    margin-top: 0.7em;
+    font-size: var(--gs-text-sm);
+    line-height: 1.5;
+    text-align: center;
+    color: var(--gs-text-muted);
+  }
+
+  /* Table scrolls sideways inside its own box so a wide table never widens the page. */
+  .main-website table {
+    display: block;
+    overflow: auto;
+    max-width: 100%;
+    margin: 1.8em 0;
+    border: 1px solid var(--gs-line);
+    border-radius: var(--gs-radius-md);
+    border-collapse: collapse;
+    font-size: var(--gs-text-sm);
+    line-height: 1.6;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .main-website .migration-content th,
+  .main-website .migration-content td {
+    min-width: 8rem;
+    padding: 0.7em 1em;
+    overflow-wrap: normal;
+    border-bottom: 1px solid var(--gs-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .main-website .migration-content th {
+    background: var(--gs-surface-tint);
+    color: var(--gs-navy-deep);
+    font-weight: 800;
+  }
+
+  .main-website .migration-content tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .main-website .migration-content iframe,
+  .main-website .migration-content video,
+  .main-website .migration-content embed,
+  .main-website .migration-content object {
+    display: block;
+    max-width: 100%;
+    margin: 1.6em auto;
+    border: 0;
+    border-radius: var(--gs-radius-md);
+  }
+
+  .main-website .migration-content iframe[src*="youtube"],
+  .main-website .migration-content iframe[src*="vimeo"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .main-website .migration-content pre {
+    max-width: 100%;
+    overflow: auto;
+    padding: 1em 1.2em;
+    border-radius: var(--gs-radius-md);
+    background: var(--gs-surface-sunken);
+    font-size: 0.9em;
+  }
+
+  .main-website .migration-content hr {
+    margin: 2.4em 0;
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gs-line-strong), transparent);
+  }
+
+  /* WordPress alignment classes would float images beside narrow phone text. */
+  .main-website .migration-content .alignleft,
+  .main-website .migration-content .alignright {
+    float: none;
+    margin-inline: auto;
+  }
+
+  /* ---- Contact channels ------------------------------------------------------------------- */
+
+  .main-channels {
+    margin-top: var(--gs-space-12);
+    padding: var(--gs-space-8);
+    background: var(--gs-grad-tint);
+    border: 1px solid var(--gs-line);
+    border-radius: var(--gs-radius-lg);
+    box-shadow: var(--gs-shadow-1);
+  }
+
+  .main-channels h2 {
+    margin: 0 0 var(--gs-space-4);
+    font-size: var(--gs-h3);
+    color: var(--gs-navy-deep);
+  }
+
+  .main-channels ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gs-space-3);
+  }
+
+  /* ---- 404 -------------------------------------------------------------------------------- */
+
+  .main-not-found {
+    max-width: none;
+    margin: 0;
+    padding: clamp(56px, 10vw, 128px) var(--gs-gutter);
+    text-align: center;
+    background: var(--gs-grad-tint);
+  }
+
+  .main-not-found .main-lead,
+  .main-not-found h1 {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .main-not-found h1 {
+    font-family: var(--gs-font-display);
+    text-wrap: balance;
+  }
+
+  .main-not-found .main-actions {
+    justify-content: center;
+  }
+
+  /* The existing "404" pill becomes the large decorative number; the text stays the same. */
+  .main-not-found .main-eyebrow {
+    display: block;
+    width: auto;
+    padding: 0;
+    background: none;
+    font-family: var(--gs-font-display);
+    font-size: clamp(5rem, 24vw, 10rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--gs-brand);
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .main-not-found .main-eyebrow {
+      background-image: var(--gs-grad-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .main-not-found .main-eyebrow {
+      background: none;
+      color: CanvasText;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .main-channels {
+      padding: var(--gs-space-6) var(--gs-space-4);
+    }
+
+    .main-channels li,
+    .main-channels .main-button {
+      width: 100%;
+    }
+
+    .main-article-head .main-meta {
+      gap: var(--gs-space-2);
+    }
+  }
+}
