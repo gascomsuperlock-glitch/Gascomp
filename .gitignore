@@ -69,3 +69,6 @@ __pycache__/
 .claude.json
 
 /.codex/config.toml
+
+# Local agent tool state
+/.claude-flow/

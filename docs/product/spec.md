@@ -10,7 +10,7 @@ Spesifikasi dikelompokkan berdasarkan topik untuk menjaga setiap konteks kerja t
 | --- | --- | --- | --- |
 | Tinjauan produk dan cakupan | [ikhtisar](overview.md) | Tujuan, pengguna, cakupan awal, indikator keberhasilan, keputusan terbuka | [README](../../README.md) |
 | Katalog produk dan bantuan | [katalog](features/catalog.md) | Pencarian, halaman produk, masalah, FAQ, video tutorial | [katalog](../../src/features/catalog/) |
-| Migrasi situs utama WordPress | [Situs utama](features/main-site.md) | Migrasi PHP ke JavaScript, inventaris konten, pratinjau privat | [fitur](../../src/features/main-site/), [ekspor](../../scripts/main-site/) |
+| Migrasi situs utama WordPress | [Situs utama](features/main-site.md) | Situs statis pengganti WordPress, inventaris konten, pratinjau lokal | [alat situs](../../main-site/), [lead](../../src/features/main-site/), [notifikasi](../../scripts/main-site/) |
 | Panel admin | [admin](features/admin.md) | Otentikasi, CRUD, draf/penerbitan, gambar, dashboard | [admin](../../src/features/admin/), [auth](../../src/features/auth/), [katalog](../../src/features/catalog/) |
 | Kode QR produk dan URL | [QR](features/qr.md) | QR per-SKU, URL stabil, retensi panduan arsip | [komponen QR](../../src/features/catalog/components/qr-code-card.tsx), [rute](../../src/app/) |
 | Saluran dukungan pelanggan | [dukungan](features/support.md) | WhatsApp, Gascomp Care, Pusat Layanan | [katalog](../../src/features/catalog/), [service center](../../src/features/service-center/) |
@@ -21,6 +21,7 @@ Spesifikasi dikelompokkan berdasarkan topik untuk menjaga setiap konteks kerja t
 | Keanggotaan GascompCare | [GascompCare](features/gascomp-care.md) | Akun anggota, login, kartu virtual, perpanjangan garansi berbayar yang direncanakan | [GascompCare](../../src/features/gascomp-care/) |
 | Sinkronisasi katalog Duoke | [katalog Duoke](integrations/duoke-catalog.md) | Pengumpulan data, kolom sumber, impor idempoten, jaringan catatan produk Obsidian | [pengambilan data](../../scraping/duoke/catalog/), [skrip](../../scripts/duoke/) |
 | Penyimpanan Supabase | [Supabase](integrations/supabase.md) | Database bersama, Supabase Storage, aturan akses, migrasi | [klien](../../src/shared/integrations/supabase/), [migrasi](../../supabase/migrations/) |
+| Migrasi data website ke Odoo | [Odoo](integrations/odoo.md) | Rencana pindah dari Supabase ke Odoo Community terpisah, pemetaan data, tahapan | [klien Supabase saat ini](../../src/shared/integrations/supabase/), [migrasi](../../supabase/migrations/) |
 | Impor SKU gudang | [gudang](integrations/warehouse.md) | Normalisasi XLSX, pencocokan SKU, gambar, hasil impor | [normalisasi](../../scraping/warehouse/), [impor](../../scripts/warehouse/) |
 | Pengetahuan Duoke dan balasan | [dukungan Duoke](integrations/duoke-support.md) | Percakapan historis, ulasan, persetujuan, pengambilan, pelari, audit, kontrol henti | [pengetahuan](../../scraping/duoke/knowledge/), [pelaksana balasan](../../scraping/duoke/reply/), [ekspor](../../scripts/duoke/export-duoke-knowledge.mjs) |
 | Identitas merek dan desain publik | [merek](design/brand.md) | Referensi Gascomp, logo, warna, tipografi, desain mobile | [komponen bersama](../../src/shared/components/), [rute dan gaya](../../src/app/), [aset](../../public/) |

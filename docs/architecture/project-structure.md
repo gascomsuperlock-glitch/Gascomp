@@ -16,6 +16,7 @@ src/
     service-center/               # Lokasi Indonesia, peta publik, dan administrasi lokasi
     ai-assistance/                # Percakapan pelanggan berbasis sumber, kontrak pekerja, kontrol runtime
     admin/                        # Dashboard, navigasi, ringkasan lintas fitur
+    main-site/                    # Hanya lead situs utama (API, model) dan komponen inbox admin
   shared/
     components/                   # Merek, header, dan UI yang dapat digunakan kembali
     media/                        # Validasi video, persiapan browser dan decoder server bersama
@@ -33,8 +34,12 @@ scripts/
   duoke/                          # Impor Supabase dan ekspor pengetahuan
   warehouse/                      # Pratinjau dan impor gudang
   supabase/                       # Pemeriksaan koneksi
+  main-site/                      # Pekerja notifikasi lead (send-notifications.mjs); pipeline situs utama ada di main-site/
   shared/                         # Path, lingkungan, dan klien skrip
-  scratch/                        # Percobaan manual; bukan titik masuk aplikasi
+main-site/                        # Alat Bun 1.5: pembangkit statis situs utama, pipeline rilis, dan pemeriksa; punya tsconfig.json sendiri
+tests/                            # Tes browser aplikasi support (Playwright)
+tests-main-site/                  # Tes browser situs utama (Playwright)
+masalah/                          # Kotak masuk laporan dari pemilik; tidak disunting agen
 data/{catalog,knowledge,reports}/
 docs/{architecture,product,reference,setup,brand,work}/
 public/                           # Aset URL publik; lokasi tetap
@@ -44,6 +49,7 @@ supabase/migrations/              # Migrasi database berurutan; lokasi tetap
 <a id="placement-and-dependency-rules"></a>
 ## Aturan penempatan dan ketergantungan
 
+- Situs utama `gascompsuperlock.com` tidak lagi memiliki rute di `src/app`; keluarannya dibangkitkan oleh [`main-site/`](../../main-site/CONTEXT.md), yang tidak mengimpor dari `src/` dan tidak diimpor oleh `src/`. Hanya `src/app/api/main-site/leads` dan `src/app/admin/(protected)/main-site/inbox` (serta `src/app/admin/main-site/leads`) yang tersisa untuk bagian lead.
 - `app` menyusun fitur dan memiliki kontrak rute Next.js. Logika bisnis dan Server Actions milik fitur pemiliknya.
 - `admin` dapat menyusun modul katalog, garansi, Resolution, GascompCare, pusat layanan, dan autentikasi. Fitur tidak boleh mengimpor `app` atau `admin`.
 - `shared` tidak boleh mengimpor fitur atau rute. ESLint menegakkan batas ketergantungan alias utama.
@@ -87,7 +93,11 @@ npm run typecheck
 npm run test
 npm run duoke:test
 npm run build
+npx playwright test                 # tests/, starts the support app on port 3100
+npm run main-site:test:browser      # tests-main-site/, needs a served build
 ```
+
+Tes browser situs utama membutuhkan keluaran yang sudah dibangun dan dilayani; ikuti [konteks alatnya](../../main-site/CONTEXT.md#outputs-and-verification).
 
 Model uji coba Node berjalan di samping modulnya sebagai `*.test.mjs`. Uji coba Python menggunakan lingkungan virtual proyek. Penutupan browser mencakup katalog, detail produk, login/logout, editor, QR, pengajuan garansi, status tiket, dan akses bukti pribadi.
 
@@ -100,10 +110,10 @@ Akar [CONTEXT.md](../../CONTEXT.md) memetakan tanggung jawab ke konteks folder.
 Sebelum bekerja di area yang dipilih, muat konteksnya secara eksplisit melalui peta tersebut.
 Sebuah konteks memiliki tujuan area, referensi input, tabel tugas/proses/output yang didukung, batas, dan verifikasi. Akar AGENTS.md tetap pemilik aturan global; spesifikasi produk tetap pemilik perilaku. Konteks menghubungkan sumber-sumber tersebut dan harus diperbarui bersama perubahan tanggung jawab atau penempatan.
 
-Rute aplikasi, infrastruktur bersama, setiap fitur, skrip, scraping, Supabase, dan dokumentasi memiliki file `CONTEXT.md` lokal. Turunan teknis mereka mewarisi konteks tersebut; skrip, scraping, dan dokumentasi termasuk baris dispatch untuk folder anak. Tambahkan konteks yang lebih spesifik hanya ketika anak itu membutuhkan panduan yang berbeda, dan hubungkan dari induknya atau peta ruang kerja. Tidak diasumsikan penemuan otomatis editor `CONTEXT.md`.
+Rute aplikasi, infrastruktur bersama, setiap fitur, `main-site/`, skrip, scraping, Supabase, dan dokumentasi memiliki file `CONTEXT.md` lokal. Turunan teknis mereka mewarisi konteks tersebut; skrip, scraping, dan dokumentasi termasuk baris dispatch untuk folder anak. Tambahkan konteks yang lebih spesifik hanya ketika anak itu membutuhkan panduan yang berbeda, dan hubungkan dari induknya atau peta ruang kerja. Tidak diasumsikan penemuan otomatis editor `CONTEXT.md`.
 
-Konteks Data, Obsidian, dan aset publik hidup di `docs/architecture/folder-contexts/`
-untuk menghindari menyisipkan instruksi agen ke dalam data yang dihasilkan, asupan pengetahuan, atau aset yang diserve secara publik. Folder ketergantungan, cache, keadaan runtime pribadi, dan repositori referensi pihak ketiga tidak menerima kerangka konteks proyek.
+Konteks Data, Obsidian, aset publik, dan `masalah/` hidup di `docs/architecture/folder-contexts/`
+untuk menghindari menyisipkan instruksi agen ke dalam data yang dihasilkan, asupan pengetahuan, aset yang diserve secara publik, atau tulisan pemilik. Folder ketergantungan, cache, keadaan runtime pribadi, dan repositori referensi pihak ketiga tidak menerima kerangka konteks proyek.
 
 Pertahankan nama file konteks tetap stabil. Konvensi penamaan status dan versi catatan serah terima tidak berlaku untuk kontrak folder yang persisten. Tabel Tugas sebuah konteks menjelaskan pekerjaan yang dapat diminta; hanya pekerjaan yang benar-benar diminta yang termasuk dalam catatan serah terima bertanggal.
 
@@ -111,7 +121,8 @@ Pertahankan nama file konteks tetap stabil. Konvensi penamaan status dan versi c
 ## Dokumen kelanjutan kerja
 
 `docs/work/workflow.md` berisi prosedur memulai dan menyerahkan pekerjaan.
-`docs/work/README.md` mengindeks catatan berfokus di `docs/work/handoffs/`.
+`docs/work/README.md` mengindeks catatan berfokus di `docs/work/handoffs/`; catatan yang digantikan ada di `docs/work/handoffs/_archive/`.
+`docs/work/changelog.md` menyimpan log perubahan lengkap, sedangkan `CONTEXT.md` akar hanya sepuluh entri terbaru.
 Buat satu catatan per alur kerja aktual ketika keberlanjutan diperlukan; jangan buat kerangka catatan kosong untuk setiap fitur. Catatan serah terima mencatat pengamatan bertanggal dan langkah selanjutnya, bukan persyaratan produk atau pengetahuan pelanggan. Gunakan [alur kerja](../work/workflow.md) untuk aturan kepemilikan, pemeliharaan, dan verifikasi. Artefak serah terima menggunakan `handoff-<topic>-<status>-v<version>.md`; alur kerja tersebut memiliki pemetaan status dan prosedur penamaan. File instruksi yang stabil dan spesifikasi topik mempertahankan nama yang ada.
 
 <a id="reusable-work-procedures"></a>

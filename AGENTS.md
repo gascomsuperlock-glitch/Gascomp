@@ -1,6 +1,12 @@
+## Router
+
+Ikuti Model Router dari @/Users/surya/Documents/modelAI/AGENTS.md
+(baca juga /Users/surya/Documents/modelAI/router.json).
+Folder kerja adalah folder ini, bukan modelAI. Aturan proyek di bawah tetap berlaku untuk setiap agen.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -61,6 +67,7 @@ Bertindak sebagai agen pengodean untuk `douke-web`. Implementasikan fitur, perba
 
 - Untuk perubahan implementasi TypeScript atau JavaScript, jalankan `npm run lint`, `npm run typecheck`, dan `npm run test`.
 - Untuk perubahan scraping Python atau alur pengetahuan, jalankan `npm run duoke:test` dengan lingkungan virtual repo.
+- Untuk perubahan di `main-site/` (alat situs utama, Bun 1.5), jalankan juga `npm run main-site:test` (awali dengan `export PATH="$HOME/.bun/bin:$PATH"` bila `bun` tidak ditemukan). Untuk perubahan yang memengaruhi keluaran situs, bangun dengan `npm run main-site:site -- build`, layani dengan `npm run main-site:site -- serve`, lalu jalankan `main-site:parity`, `main-site:hardening`, dan `main-site:test:browser`. Lihat [konteks folder](main-site/CONTEXT.md).
 - Untuk perubahan yang memengaruhi rute aplikasi, rendering, dependensi, atau konfigurasi build, jalankan juga `npm run build`.
 - Untuk perubahan UI yang terlihat, periksa alur terkait di browser bila tersedia, termasuk tata letak ponsel serta keadaan memuat, kosong, dan galat yang relevan.
 - Tambahkan pengujian regresi yang bermakna untuk perilaku yang berubah bila sesuai. Perubahan dokumentasi saja memerlukan pemeriksaan tautan dan diff, bukan pengujian aplikasi.
