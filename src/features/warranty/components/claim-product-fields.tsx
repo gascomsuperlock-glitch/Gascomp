@@ -44,7 +44,7 @@ export function ClaimProductFields({ defaultProduct, defaultSku, pending, fieldE
       const error = invalid && !selected ? copy.chooseProduct : localizeMessage(fieldErrors?.[formName], language);
       const fieldId = `${id}-${field}`;
       return <div key={field} className="min-w-0" onInvalid={() => setInvalid(true)}>
-        <label htmlFor={fieldId} className="text-[11px] font-extrabold text-[#4f5b62]">{label}</label>
+        <label htmlFor={fieldId} className="text-[11px] font-extrabold text-gs-text">{label}</label>
         <Combobox.Root<ClaimProduct>
           items={products}
           value={selected}
@@ -72,17 +72,17 @@ export function ClaimProductFields({ defaultProduct, defaultSku, pending, fieldE
             <Combobox.Input id={fieldId} placeholder={field === "name" ? copy.searchProductName : copy.searchProductSku}
               className={`${inputClass} pr-12 disabled:opacity-60`}
               aria-invalid={Boolean(error)} aria-describedby={`${id}-hint${error ? ` ${fieldId}-error` : ""}`} />
-            <Combobox.Trigger aria-label={label} className="absolute right-1 bottom-1 grid size-10 place-items-center rounded-lg text-[#53657c] disabled:opacity-40">
+            <Combobox.Trigger aria-label={label} className="absolute right-1 bottom-1 grid size-10 place-items-center rounded-lg text-gs-muted disabled:opacity-40">
               <ChevronDown aria-hidden="true" className="size-4" />
             </Combobox.Trigger>
           </div>
           <Combobox.Portal>
             <Combobox.Positioner sideOffset={6} className="z-50">
-              <Combobox.Popup className="w-[var(--anchor-width)] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-[#2c3038]/10 bg-white shadow-xl">
-                <Combobox.Empty className="p-4 text-xs leading-5 text-[#69747b] empty:p-0">{products.length ? copy.noProductMatches : copy.noPublishedProducts}</Combobox.Empty>
+              <Combobox.Popup className="w-[var(--anchor-width)] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[var(--gs-radius-md)] border border-gs-line bg-white shadow-[var(--gs-shadow-3)]">
+                <Combobox.Empty className="p-4 text-xs leading-5 text-gs-muted empty:p-0">{products.length ? copy.noProductMatches : copy.noPublishedProducts}</Combobox.Empty>
                 <Combobox.List className="max-h-[min(16rem,var(--available-height))] overflow-y-auto overscroll-contain p-1 empty:p-0">
-                  {(product: ClaimProduct) => <Combobox.Item key={product.id} value={product} className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm outline-none data-[highlighted]:bg-[#edf4ff] data-[selected]:text-[#0035b9]">
-                    <span className="min-w-0 flex-1"><span translate="no" className="block break-words font-semibold">{product.name}</span><span translate="no" className="mt-1 block break-all text-xs text-[#69747b]">{product.sku}</span></span>
+                  {(product: ClaimProduct) => <Combobox.Item key={product.id} value={product} className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm outline-none data-[highlighted]:bg-gs-brand-soft data-[selected]:text-gs-brand">
+                    <span className="min-w-0 flex-1"><span translate="no" className="block break-words font-semibold">{product.name}</span><span translate="no" className="mt-1 block break-all text-xs text-gs-muted">{product.sku}</span></span>
                     <Combobox.ItemIndicator><Check aria-hidden="true" className="size-4" /></Combobox.ItemIndicator>
                   </Combobox.Item>}
                 </Combobox.List>
@@ -90,10 +90,10 @@ export function ClaimProductFields({ defaultProduct, defaultSku, pending, fieldE
             </Combobox.Positioner>
           </Combobox.Portal>
         </Combobox.Root>
-        {error && <p id={`${fieldId}-error`} role="alert" className="mt-1.5 text-[10px] font-semibold text-[#b33b31]">{error}</p>}
+        {error && <p id={`${fieldId}-error`} role="alert" className="mt-1.5 text-[10px] font-semibold text-[var(--gs-danger)]">{error}</p>}
       </div>;
     })}
-    <p id={`${id}-hint`} role="status" className="-mt-2 text-xs leading-5 text-[#69747b] sm:col-span-2">
+    <p id={`${id}-hint`} role="status" className="-mt-2 text-xs leading-5 text-gs-muted sm:col-span-2">
       {!hydrated ? copy.loadingProducts : hasUnavailableDefault ? copy.unavailableProduct : products.length ? copy.productSearchHint : copy.noPublishedProducts}
     </p>
   </>;

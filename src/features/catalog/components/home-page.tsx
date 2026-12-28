@@ -43,9 +43,9 @@ export function HomePage() {
 
   const supportUrl = getWhatsappUrl(content.whatsappNumber, undefined, undefined, language);
   const helpSteps = [
-    { icon: Play, title: copy.helpStepOneTitle, copy: copy.helpStepOneCopy, color: "#c9edfa" },
-    { icon: BookOpenCheck, title: copy.helpStepTwoTitle, copy: copy.helpStepTwoCopy, color: "#daef69" },
-    { icon: MessageCircle, title: copy.helpStepThreeTitle, copy: copy.helpStepThreeCopy, color: "#ffb39d" },
+    { icon: Play, title: copy.helpStepOneTitle, copy: copy.helpStepOneCopy },
+    { icon: BookOpenCheck, title: copy.helpStepTwoTitle, copy: copy.helpStepTwoCopy },
+    { icon: MessageCircle, title: copy.helpStepThreeTitle, copy: copy.helpStepThreeCopy },
   ];
 
   function clearSearch() {
@@ -84,8 +84,8 @@ export function HomePage() {
             </div>
             <div className={styles.products} aria-busy={!hydrated}>
               {hydrated && visibleProducts.map((product) => (
-                <Link key={product.id} href={`/produk/${product.slug}`} className={styles.productCard}>
-                  <div className={styles.productImage}><ProductVisual tone={product.tone} image={getPrimaryProductImage(product)} alt={product.name} className="h-60 rounded-2xl" /><span className={styles.productBadge}>{copy.productGuide}</span></div>
+                <Link key={product.id} href={`/produk/${product.slug}`} className={`${styles.productCard} gs-fx-lift gs-fx-rise`}>
+                  <div className={styles.productImage}><ProductVisual variant="public" tone={product.tone} image={getPrimaryProductImage(product)} alt={product.name} className="h-60 rounded-[var(--gs-radius-md)]" /><span className={styles.productBadge}>{copy.productGuide}</span></div>
                   <div className={styles.productCopy}>
                     <p translate="no">{product.sku} · {product.model}</p>
                     <h3 translate="no">{product.name}</h3>
@@ -113,17 +113,17 @@ export function HomePage() {
         <section id="bantuan" className={styles.help} aria-labelledby="help-title">
           <div className={styles.container}>
             <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>{copy.helpEyebrow}</p><h2 id="help-title">{copy.helpTitleStart}<br />{copy.helpTitleEnd}</h2></div><p>{copy.helpDescription}</p></div>
-            <div className={styles.helpCards}>{helpSteps.map(({ icon: Icon, title, copy, color }, index) => <div key={title} className={styles.helpCard} style={{ backgroundColor: color }}>
+            <div className={styles.helpCards}>{helpSteps.map(({ icon: Icon, title, copy }, index) => <div key={title} className={`${styles.helpCard} gs-fx-rise`}>
               <div><span className={styles.helpIcon}><Icon aria-hidden="true" size={25} /></span><span className={styles.stepNumber}>0{index + 1}</span></div>
               <h3>{title}</h3><p>{copy}</p>
             </div>)}</div>
           </div>
         </section>
 
-        <section id="hubungi" className={styles.contact} aria-labelledby="contact-title">
-          <div className={styles.contactInner}>
+        <section id="hubungi" className={`${styles.contact} gs-fx-grid gs-fx-glow gs-on-dark`} aria-labelledby="contact-title">
+          <div className={`${styles.contactInner} gs-fx-glass gs-fx-glass--dark`}>
             <div><p className={styles.eyebrow}>{copy.contactEyebrow}</p><h2 id="contact-title">{copy.contactTitleStart}<br /><span>{copy.contactTitleEnd}</span></h2><p className={styles.hours}><Clock3 aria-hidden="true" size={17} /> {content.supportHours}</p></div>
-            <a href={supportUrl} target="_blank" rel="noreferrer" className={styles.contactAction}><MessageCircle aria-hidden="true" size={21} /> {copy.chatWhatsapp} <ArrowRight aria-hidden="true" size={20} /></a>
+            <a href={supportUrl} target="_blank" rel="noreferrer" className={`${styles.contactAction} gs-button gs-button--lime`}><MessageCircle aria-hidden="true" size={21} /> {copy.chatWhatsapp} <ArrowRight aria-hidden="true" size={20} /></a>
           </div>
         </section>
       </main>

@@ -16,10 +16,10 @@ function Player({ url, title, language, poster }: { url: string; title: string; 
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   return (
-    <div className="overflow-hidden rounded-xl bg-[#2c3038] text-white">
+    <div className="overflow-hidden rounded-[var(--gs-radius-md)] bg-gs-navy-deep text-white shadow-[var(--gs-shadow-2)]">
       <div className="relative aspect-video">
         {source && source.kind !== "link" && !failed ? <>
-          {!loaded && <div role="status" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 bg-[#2c3038]/70 text-xs"><LoaderCircle className="size-5 animate-spin" /> {copy.loading}</div>}
+          {!loaded && <div role="status" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 bg-gs-navy-deep/70 text-xs"><LoaderCircle className="size-5 animate-spin" /> {copy.loading}</div>}
           {source.kind === "video" ? (
             <video src={source.playbackUrl} poster={poster} aria-label={title} controls playsInline preload="metadata" className="size-full" onLoadedMetadata={() => setLoaded(true)} onError={() => setFailed(true)} />
           ) : (
@@ -30,7 +30,7 @@ function Player({ url, title, language, poster }: { url: string; title: string; 
           <p className="text-xs">{failed ? copy.failed : source?.kind === "link" ? copy.tiktok : copy.unsupported}</p>
         </div>}
       </div>
-      {source && <a href={source.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 border-t border-white/10 px-3 py-2 text-xs font-semibold text-white/80 hover:text-white"><ExternalLink className="size-3" /> {copy.openOriginal}</a>}
+      {source && <a href={source.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 border-t border-white/10 px-3 py-2 text-xs font-semibold text-white/80 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--gs-focus-on-dark)]"><ExternalLink className="size-3" /> {copy.openOriginal}</a>}
     </div>
   );
 }

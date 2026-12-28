@@ -20,7 +20,7 @@ export function FloatingWhatsappButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={dictionaries[language].whatsapp.floatingLabel}
-      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-[60] grid size-14 place-items-center rounded-full border border-white/70 bg-[#25d366] text-white shadow-[0_12px_30px_rgba(18,140,73,0.38)] transition duration-200 hover:scale-105 hover:bg-[#20bd5a] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#128c49] active:scale-95 sm:bottom-6 sm:right-6 sm:size-16"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-[60] grid size-14 place-items-center rounded-full border-2 border-white bg-[#25d366] text-white shadow-[0_12px_30px_rgba(18,140,73,0.38),0_0_0_1px_rgba(2,27,64,0.08)] transition duration-200 hover:scale-105 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--gs-focus)] active:scale-95 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 sm:bottom-6 sm:right-6 sm:size-16"
     >
       <svg
         viewBox="0 0 16 16"

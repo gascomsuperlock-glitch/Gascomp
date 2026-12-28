@@ -4,7 +4,7 @@ import { cn } from "@/shared/lib/utils";
 
 export function Brand({ inverse = false, compact = false }: { inverse?: boolean; compact?: boolean }) {
   return (
-    <Link href="/" className="inline-flex shrink-0 items-center" aria-label="Gascomp home">
+    <Link href="/" className="inline-flex shrink-0 items-center rounded-lg" aria-label="Gascomp home">
       <Image
         src="/gascomp-logo.png"
         alt="Gascomp"

@@ -27,6 +27,19 @@ Redesain tanggal 14 September 2026 mencakup halaman depan dan header publik yang
 - Susun konten secara vertikal di mobile. Pertahankan fokus keyboard yang terlihat, tautan lompat, aksi ramah sentuhan, kontras yang dapat dibaca, dan dukungan gerak berkurang. Kartu produk menggunakan visibilitas konten untuk membatasi pekerjaan rendering untuk katalog besar.
 - Dashboard admin mempertahankan sistem desainnya sendiri. Formulir bantuan produk dan garansi publik mempertahankan tata letak yang ada.
 
+<a id="design-system-2026-11-18"></a>
+## Sistem desain bersama (18 November 2026)
+
+Sumber: permintaan pemilik pada 18 November 2026, "Saya ingin kamu cari desain dari https://21st.dev/ untuk desain UI/UX Web ini", dengan pilihan: diterapkan ke situs utama dan support, semua halaman sekaligus, gaya "modern dengan efek", langsung dieksekusi. Status: diverifikasi lokal, belum dilihat pemilik secara utuh dan belum dirilis; hasil pelaksanaan ada di [serah terima Rust](../../work/handoffs/handoff-rust-rewrite-active-v2.md).
+
+- Rujukan: pola visual dari komponen komunitas 21st.dev (navigasi bergaris bawah, hero terbelah, pola grid, kisi fitur dengan efek hover, kartu ajakan, footer berkolom). Komponen di sana dibuat dengan React dan Tailwind; tidak ada kodenya yang disalin. Daftar rujukan dan lisensinya ada di [CREDITS.md](../../../main-site/assets/CREDITS.md). Dari komponen yang lisensinya tidak tertulis hanya gagasan tata letak umum yang diambil.
+- Token: satu sumber di [tokens.css](../../../main-site/assets/tokens.css) (awalan `--gs-`) untuk warna, radius, bayangan, tipografi, gradasi, dan kaca. Aplikasi support menyalin nilainya ke `src/app/globals.css`; kedua salinan harus diubah bersamaan.
+- Palet tetap mengikuti panduan merek: biru `#0035B9`, biru laut `#021B40`, sian `#31B4DD` sebagai pasangan gradasi, dan lime `#DAEF69` untuk sorotan kecil. Merah muda `#FFB39D` dan off-white `#FFFDF7` tidak lagi dipakai pada halaman yang dirancang ulang.
+- Efek hanya CSS: pola grid atau titik, cahaya radial, permukaan kaca pada header lengket dan kartu di atas pita gelap, kartu terangkat saat hover, dan butir yang muncul saat digulir. Animasi hanya berjalan bila pengguna tidak meminta gerak dikurangi dan browser mendukungnya; tanpa itu isi tampil langsung. Tidak ada JavaScript baru.
+- Perubahan dari desain 14 September 2026 pada beranda support: ilustrasi panduan kini tegak dalam bingkai kaca (tidak miring), kartu bantuan menjadi kisi bergaris rambut satu warna (tidak berwarna-warni), dan header menjadi kaca yang lengket.
+- Tetap berlaku: logo resmi, judul hero Raleway dengan teks pendukung Open Sans, jangkar `#produk`, `#bantuan`, `#hubungi`, pencarian katalog berlabel, navigasi satu baris dengan tombol `Menu` di bawah 1280 piksel, pemilih bahasa yang terlihat, dan tata letak halaman bantuan produk serta formulir garansi (keduanya hanya diperhalus warna, radius, bayangan, dan fokusnya). Dashboard admin tidak ikut dirancang ulang.
+- Situs utama memakai token dan efek yang sama lewat `main-site/assets/*.css`; isi, URL, dan metadata halamannya tidak berubah.
+
 <a id="responsive-public-navigation"></a>
 ## Navigasi publik responsif
 

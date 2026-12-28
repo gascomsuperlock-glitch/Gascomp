@@ -2,9 +2,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid #dce3ea;
-  border-radius: 1rem;
-  background: #f1f5f9;
+  border: 1px solid var(--gs-line);
+  border-radius: var(--gs-radius-lg);
+  background: var(--gs-surface-sunken);
+  box-shadow: var(--gs-shadow-2);
 }
 
 .map {
@@ -12,7 +13,7 @@
   width: 100%;
   height: 420px;
   min-height: 320px;
-  background: #e6edf1;
+  background: var(--gs-surface-tint);
   font-family: inherit;
 }
 
@@ -21,7 +22,7 @@
   place-items: center;
   border: 3px solid white;
   border-radius: 50%;
-  background: #155ab6;
+  background: var(--gs-brand);
   box-shadow: 0 2px 7px #0f172a55;
 }
 
@@ -38,7 +39,7 @@
 }
 
 .marker:focus-visible {
-  outline: 4px solid #111827;
+  outline: 4px solid var(--gs-navy-deep);
   outline-offset: 3px;
 }
 
@@ -46,8 +47,8 @@
 .hint {
   margin: 0;
   padding: 0.7rem 1rem;
-  color: #334155;
-  background: #fff;
+  color: var(--gs-text-muted);
+  background: var(--gs-surface);
   font-size: 0.875rem;
   line-height: 1.5;
 }

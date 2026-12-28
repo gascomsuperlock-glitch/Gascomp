@@ -9,23 +9,27 @@ const tones: Record<ProductTone, { bg: string; shell: string; glow: string }> = 
   green: { bg: "bg-[#dfe9df]", shell: "bg-[#4f745e]", glow: "bg-[#a9c3af]" },
 };
 
-export function ProductVisual({ tone, image, alt = "Gascomp product photo", className, compact = false }: { tone: ProductTone; image?: ProductImage; alt?: string; className?: string; compact?: boolean }) {
-  const palette = tones[tone];
+// The default look is what the admin screens use. The public pages opt in to the design-system look with variant="public".
+const publicOrange = { bg: "bg-[var(--gs-brand-soft)]", shell: "bg-[var(--gs-brand)]", glow: "bg-gs-cyan/30" };
+
+export function ProductVisual({ tone, image, alt = "Gascomp product photo", className, compact = false, variant = "default" }: { tone: ProductTone; image?: ProductImage; alt?: string; className?: string; compact?: boolean; variant?: "default" | "public" }) {
+  const isPublic = variant === "public";
+  const palette = isPublic && tone === "orange" ? publicOrange : tones[tone];
   const Icon = tone === "orange" ? Gauge : tone === "navy" ? LockKeyhole : Flame;
 
   if (image) {
     const source = getProductImageSource(image);
     return (
-      <div className={cn("relative isolate overflow-hidden bg-[#f4f5f7]", className)}>
+      <div className={cn("relative isolate overflow-hidden", isPublic ? "bg-[var(--gs-surface-sunken)]" : "bg-[#f4f5f7]", className)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={source} alt={image.alt || alt} width={640} height={480} loading="lazy" className={cn("size-full object-contain", compact ? "p-1" : "p-3")} />
-        {!compact && image.isPrimary && <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[8px] font-extrabold tracking-[0.12em] text-[#0035b9] shadow-sm">PRIMARY PHOTO</span>}
+        {!compact && image.isPrimary && <span className={cn("absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 font-extrabold tracking-[0.12em] shadow-sm", isPublic ? "text-[10px] text-[var(--gs-brand)]" : "text-[8px] text-[#0035b9]")}>PRIMARY PHOTO</span>}
       </div>
     );
   }
 
   if (compact) {
-    return <div aria-hidden="true" className={cn("grid place-items-center text-[#0035b9]", palette.bg, className)}><Icon className="size-5" /></div>;
+    return <div aria-hidden="true" className={cn("grid place-items-center", isPublic ? "text-[var(--gs-brand)]" : "text-[#0035b9]", palette.bg, className)}><Icon className="size-5" /></div>;
   }
 
   return (
