@@ -6,7 +6,7 @@
 <a id="customer-experience"></a>
 ## Pengalaman pelanggan
 
-Ayu adalah panel teks percakapan publik opsional. Asisten memperkenalkan diri sebagai Ayu; Aya adalah rekan manusia yang menerima serah terima. Asisten tidak boleh mengaku sebagai Aya maupun mengklaim Aya sudah dihubungi atau sudah membalas. Flag sisi server `GASCOMP_AI_ASSISTANCE_ENABLED=true` menggantikan tombol WhatsApp melayang; defaultnya mempertahankan tombol yang ada. Kedua kontrol disembunyikan pada rute admin. Tujuan WhatsApp garansi dan pesan klaim yang ada tidak berubah.
+Siska adalah panel teks percakapan publik opsional. Asisten memperkenalkan diri sebagai Siska; Aya adalah rekan manusia yang menerima serah terima. Asisten tidak boleh mengaku sebagai Aya maupun mengklaim Aya sudah dihubungi atau sudah membalas. Flag sisi server `GASCOMP_AI_ASSISTANCE_ENABLED=true` menggantikan tombol WhatsApp melayang; defaultnya mempertahankan tombol yang ada. Kedua kontrol disembunyikan pada rute admin. Tujuan WhatsApp garansi dan pesan klaim yang ada tidak berubah.
 
 Pelanggan tidak perlu memiliki akun. Cookie pribadi mengidentifikasi percakapan mereka lintas navigasi halaman dan reload di browser yang sama. Panel mengikuti pilihan Bahasa Inggris/Indonesia situs web dan menampilkan status loading, pending, offline, dan error. Tidak ada aksi WhatsApp permanen di bawah komposer.
 
@@ -268,3 +268,9 @@ Pengakuan juga diperbaiki. Sebelumnya penyangkalan apa pun dijawab dengan kalima
 Prompt sistem mewajibkan model membaca riwayat lebih dahulu dan tidak menanyakan ulang apa pun yang sudah dijawab meskipun kata-katanya berbeda. Pertanyaan bau atau desisan hanya boleh diajukan sekali per percakapan dan hanya untuk peralatan gas yang belum menjawabnya; bila semua pertanyaan berguna sudah terjawab, model memberi langkah lanjutan yang berdasar, bukan bertanya lagi.
 
 Seluruh 209 uji Python dan 262 uji Node lulus bersama lint dan pengecekan tipe, termasuk regresi baru untuk lima bentuk penyangkalan dan untuk bahaya nyata yang tetap harus diserahkan.
+
+## Nama Siska — koreksi 22 Oktober 2026
+
+Sumber: pemilik meminta “Ganti nama admin jangan AYU, ganti nama jadi Siska” setelah memeriksa halaman web. Identitas asisten website berubah dari Ayu menjadi **Siska** pada tombol chat, judul panel, label pesan, aksesibilitas, status layanan, panel admin, prompt model, dan sapaan antarmuka Indonesia/Inggris. Ini menggantikan nama Ayu dalam keputusan website sebelumnya. Nama rekan manusia Aya dan identitas otomasi Duoke yang terpisah tidak termasuk perubahan ini. Alasan tambahan tidak disebutkan.
+
+Template sapaan diterbitkan dari vault antarmuka privat, sehingga rilis harus menyelaraskan template itu bersama kode website dan pekerja. Riwayat percakapan dan jawaban sumber produk tidak ditulis ulang. Penerimaan: percakapan baru memperkenalkan Siska dan seluruh label website memakai Siska dalam kedua bahasa. Bukti dan status aktivasi dicatat pada [serah terima](../../work/handoffs/handoff-assistant-siska-review-v1.md).

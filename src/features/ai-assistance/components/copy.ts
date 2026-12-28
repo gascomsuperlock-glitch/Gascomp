@@ -1,8 +1,8 @@
 export const assistantCopy = {
   en: {
-    open: "Open chat with Ayu", close: "Close chat", loading: "Loading your conversation…",
-    ready: "Ready to help", offline: "Ayu is offline. You can reach Aya below.",
-    paused: "Ayu is paused. You can reach Aya below.", unavailable: "Ayu is unavailable. You can reach Aya below.",
+    open: "Open chat with Siska", close: "Close chat", loading: "Loading your conversation…",
+    ready: "Ready to help", offline: "Siska is offline. You can reach Aya below.",
+    paused: "Siska is paused. You can reach Aya below.", unavailable: "Siska is unavailable. You can reach Aya below.",
     waiting: "Waiting for a reply…", sending: "Sending…", message: "Your message", placeholder: "Ask about your Gascomp product…",
     send: "Send", retry: "Retry", error: "We could not update your conversation. Retry or reach Aya.",
     sendError: "We could not confirm your message. Retry the same message to check it safely.",
@@ -13,9 +13,9 @@ export const assistantCopy = {
     noContact: "Aya's contact is not configured. Please use the website contact section.",
   },
   id: {
-    open: "Buka chat dengan Ayu", close: "Tutup chat", loading: "Memuat percakapan Anda…",
-    ready: "Siap membantu", offline: "Ayu sedang offline. Anda dapat menghubungi Aya di bawah.",
-    paused: "Ayu sedang dijeda. Anda dapat menghubungi Aya di bawah.", unavailable: "Ayu belum tersedia. Anda dapat menghubungi Aya di bawah.",
+    open: "Buka chat dengan Siska", close: "Tutup chat", loading: "Memuat percakapan Anda…",
+    ready: "Siap membantu", offline: "Siska sedang offline. Anda dapat menghubungi Aya di bawah.",
+    paused: "Siska sedang dijeda. Anda dapat menghubungi Aya di bawah.", unavailable: "Siska belum tersedia. Anda dapat menghubungi Aya di bawah.",
     waiting: "Menunggu jawaban…", sending: "Mengirim…", message: "Pesan Anda", placeholder: "Tanyakan tentang produk Gascomp Anda…",
     send: "Kirim", retry: "Coba lagi", error: "Percakapan tidak dapat diperbarui. Coba lagi atau hubungi Aya.",
     sendError: "Pesan Anda belum dapat dikonfirmasi. Coba kirim ulang pesan yang sama untuk memeriksanya dengan aman.",
