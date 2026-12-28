@@ -1,5 +1,5 @@
 import { getAdminSession } from "@/features/auth/server/session";
-import { dateRangeBounds, ticketCsv, jakartaDate } from "@/features/warranty/model/ticket-export";
+import { dateRangeBounds, exportFileName, isExportDateBasis, ticketCsv, jakartaDate } from "@/features/warranty/model/ticket-export";
 import { listWarrantyTicketsForRange } from "@/features/warranty/server/ticket-service";
 
 export async function GET(request: Request) {
@@ -8,6 +8,9 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const start = params.get("start") ?? "";
   const end = params.get("end") ?? "";
+  // Links without a basis keep exporting by claim submission date.
+  const basis = params.get("basis") ?? "submitted";
+  if (!isExportDateBasis(basis)) return Response.json({ error: "Choose a valid date type for the export." }, { status: 400, headers });
   let bounds;
   try {
     bounds = dateRangeBounds(start, end);
@@ -16,11 +19,11 @@ export async function GET(request: Request) {
     return Response.json({ error: "Select valid dates, with the end on or after the start and no later than today." }, { status: 400, headers });
   }
   try {
-    const tickets = await listWarrantyTicketsForRange(bounds);
+    const tickets = await listWarrantyTicketsForRange(bounds, basis);
     return new Response(ticketCsv(tickets), { headers: {
       ...headers,
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="warranty-tickets-${start}-to-${end}.csv"`,
+      "Content-Disposition": `attachment; filename="${exportFileName(start, end, basis)}"`,
       "X-Ticket-Count": String(tickets.length),
     } });
   } catch {

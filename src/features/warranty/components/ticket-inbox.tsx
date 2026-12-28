@@ -142,7 +142,9 @@ export function TicketInbox({ tickets, setTickets, onTicketUpdated, focus }: { f
     try {
       const result = await updateWarrantyTicketStatusAction(ticket.ticketId, solution, done);
       if (result.success) {
-        const updatedTicket: WarrantyTicket = { ...ticket, ...(solution === undefined ? {} : { solution }), status: done ? "closed" : ticket.status, updatedAt: result.updatedAt };
+        // The server moves the solution time only when the solution itself changes.
+        const solutionChanged = solution !== undefined && solution !== ticket.solution;
+        const updatedTicket: WarrantyTicket = { ...ticket, ...(solution === undefined ? {} : { solution }), ...(solutionChanged ? { solutionAt: result.updatedAt } : {}), status: done ? "closed" : ticket.status, updatedAt: result.updatedAt };
         setTickets((current) => current.map((item) => item.ticketId === ticket.ticketId ? updatedTicket : item));
         onTicketUpdated?.(updatedTicket);
         setNotice(done ? "Ticket marked Done." : "Solution saved.");

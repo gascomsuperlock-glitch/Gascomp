@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 import { isSupabaseConfigured } from "@/shared/integrations/supabase/server";
 import type { WarrantyTicketInput } from "../model/input";
 import type { WarrantyTicketStatus, WarrantySolution } from "../model/types";
+import { ticketExportDate, type ExportDateBasis } from "../model/ticket-export";
 import { deleteLocalTicket, saveLocalTicket, listLocalTickets, updateLocalTicketStatus, readLocalEvidence } from "./local-ticket-store";
 import { deleteSupabaseTicket, saveSupabaseTicket, listSupabaseTickets, updateSupabaseTicketStatus, readSupabaseEvidence } from "./supabase-ticket-store";
 import { supabaseEvidenceResponse } from "./supabase-evidence";
@@ -47,8 +48,14 @@ export async function deleteWarrantyTicket(ticketId: string) {
   return isSupabaseConfigured() ? deleteSupabaseTicket(ticketId) : deleteLocalTicket(ticketId);
 }
 
-export async function listWarrantyTicketsForRange(bounds: { start: string; end: string }) {
-  const tickets = isSupabaseConfigured() ? await listSupabaseTickets(bounds) : await listLocalTickets();
-  return tickets.filter(ticket => Date.parse(ticket.submittedAt) >= Date.parse(bounds.start) && Date.parse(ticket.submittedAt) < Date.parse(bounds.end))
-    .sort((a, b) => a.submittedAt.localeCompare(b.submittedAt) || a.ticketId.localeCompare(b.ticketId));
+export async function listWarrantyTicketsForRange(bounds: { start: string; end: string }, basis: ExportDateBasis = "submitted") {
+  const tickets = isSupabaseConfigured() ? await listSupabaseTickets(bounds, basis) : await listLocalTickets();
+  const start = Date.parse(bounds.start);
+  const end = Date.parse(bounds.end);
+  // Tickets without the chosen date, such as unsolved tickets in solution mode, are left out.
+  return tickets.flatMap(ticket => {
+    const value = ticketExportDate(ticket, basis);
+    const time = value ? Date.parse(value) : NaN;
+    return time >= start && time < end ? [{ ticket, time }] : [];
+  }).sort((a, b) => a.time - b.time || a.ticket.ticketId.localeCompare(b.ticket.ticketId)).map(item => item.ticket);
 }

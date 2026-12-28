@@ -11,6 +11,7 @@ src/
     catalog/                      # Katalog publik, bantuan produk, editor, QR, konten
     care-direct/                  # Laporan kendala, video privat dan tindak lanjut admin
     warranty/                     # Klaim, tiket, status, dan bukti
+    resolution/                   # Catatan Resolution input admin, rute JSON admin, dan ekspor CSV
     gascomp-care/                 # Akun anggota, sesi, dan kartu virtual
     service-center/               # Lokasi Indonesia, peta publik, dan administrasi lokasi
     ai-assistance/                # Percakapan pelanggan berbasis sumber, kontrak pekerja, kontrol runtime
@@ -44,7 +45,7 @@ supabase/migrations/              # Migrasi database berurutan; lokasi tetap
 ## Aturan penempatan dan ketergantungan
 
 - `app` menyusun fitur dan memiliki kontrak rute Next.js. Logika bisnis dan Server Actions milik fitur pemiliknya.
-- `admin` dapat menyusun modul katalog, garansi, GascompCare, pusat layanan, dan autentikasi. Fitur tidak boleh mengimpor `app` atau `admin`.
+- `admin` dapat menyusun modul katalog, garansi, Resolution, GascompCare, pusat layanan, dan autentikasi. Fitur tidak boleh mengimpor `app` atau `admin`.
 - `shared` tidak boleh mengimpor fitur atau rute. ESLint menegakkan batas ketergantungan alias utama.
 - Fitur dapat menggunakan `components`, `hooks`, `model`, dan `server` ketika folder tersebut berisi modul nyata. Jangan buat folder konvensi kosong.
 - Impor modul klien dan server secara langsung. Jangan gabungkan mereka dalam ekspor barrel. Modul database dan filesystem menggunakan `server-only`; Server Actions menggunakan `use server`.
@@ -60,6 +61,7 @@ supabase/migrations/              # Migrasi database berurutan; lokasi tetap
 | `data/knowledge` | Pengetahuan runtime, entri yang ditinjau, pesan bot |
 | `data/reports` | Sinkronisasi, impor, dan laporan pratinjau |
 | `.data/warranty-tickets` | Tiket lokal dan bukti; diabaikan oleh Git |
+| `.data/resolution-records` | Cadangan lokal catatan Resolution (non-produksi tanpa Supabase); diabaikan oleh Git |
 | `scraping/.private` | Sesi browser, tangkapan, audit, keadaan, penanda berhenti |
 | `douke-chat/knowledge/approved/Douke Knowledge Base` | Vault catatan produk dan pengetahuan di luar repositori; ditimpa oleh `DOUKE_VAULT_DIR` |
 

@@ -59,6 +59,10 @@ export async function updateLocalTicketStatus(ticketId: string, status: Warranty
   const updatedAt = new Date().toISOString();
   if (value.deletedAt) throw new Error("Ticket is deleted.");
   if (status) value.status = status;
+  // The solution time moves only when the solution itself changes, matching the database trigger.
+  if (solution !== undefined && solution !== value.solution) value.solutionAt = updatedAt;
+  // Pin older records to their last update before it moves.
+  else if (value.solution && !value.solutionAt) value.solutionAt = value.updatedAt ?? value.submittedAt;
   if (solution !== undefined) value.solution = solution;
   value.updatedAt = updatedAt;
   await writeFile(ticketPath, JSON.stringify(value, null, 2), "utf8");

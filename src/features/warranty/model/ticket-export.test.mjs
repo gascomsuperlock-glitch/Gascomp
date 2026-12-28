@@ -5,7 +5,7 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier.startsWith('.') && !/\.[a-z]+$/.test(specifier)) return next(specifier + '.ts', context);
   return next(specifier, context);
 } });
-const { dateRangeBounds, availableTicketDates, ticketCsv } = await import('./ticket-export.ts');
+const { dateRangeBounds, availableTicketDates, exportFileName, isExportDateBasis, ticketCsv } = await import('./ticket-export.ts');
 const { isWarrantySolution } = await import('./types.ts');
 const { normalizeLocalTicket } = await import('./ticket-mappers.ts');
 hooks.deregister();
@@ -18,6 +18,29 @@ test('date ranges include both days in Jakarta across leap years and year change
 test('available dates follow the full dataset using Jakarta dates and handle no data', () => {
   assert.equal(availableTicketDates([]), null);
   assert.deepEqual(availableTicketDates([{ submittedAt: '2026-09-14T17:00:00Z' }, { submittedAt: '2026-08-31T16:59:59Z' }]), { start: '2026-08-31', end: '2026-09-15' });
+});
+test('solution-date exports use the saved solution time and ignore tickets without one', () => {
+  const tickets = [
+    { submittedAt: '2026-10-05T03:00:00Z', solutionAt: '2026-11-02T17:00:00Z' },
+    { submittedAt: '2026-10-20T03:00:00Z', solutionAt: null },
+    { submittedAt: '2026-11-01T03:00:00Z' },
+  ];
+  assert.deepEqual(availableTicketDates(tickets), { start: '2026-10-05', end: '2026-11-01' });
+  assert.deepEqual(availableTicketDates(tickets, 'solution'), { start: '2026-11-03', end: '2026-11-03' });
+  assert.equal(availableTicketDates(tickets.slice(1), 'solution'), null);
+  assert.equal(isExportDateBasis('solution'), true);
+  for (const value of ['', 'updated', 'toString', null, undefined]) assert.equal(isExportDateBasis(value), false);
+  assert.equal(exportFileName('2026-11-01', '2026-11-30', 'submitted'), 'warranty-tickets-2026-11-01-to-2026-11-30.csv');
+  assert.equal(exportFileName('2026-11-01', '2026-11-30', 'solution'), 'warranty-tickets-by-solution-date-2026-11-01-to-2026-11-30.csv');
+  // Older local records fall back to their last update; unsolved tickets have no solution time.
+  const legacy = normalizeLocalTicket({ ticketId: 'GWC-20261005-AAAAAA', solution: 'spare_part', submittedAt: '2026-10-05T03:00:00Z', updatedAt: '2026-11-02T17:00:00Z' });
+  assert.equal(legacy.solutionAt, '2026-11-02T17:00:00Z');
+  assert.equal(normalizeLocalTicket({ ...legacy, solutionAt: '2026-10-09T00:00:00Z' }).solutionAt, '2026-10-09T00:00:00Z');
+  assert.equal(normalizeLocalTicket({ ...legacy, solution: undefined }).solutionAt, null);
+  const rows = ticketCsv([legacy, normalizeLocalTicket({ ...legacy, solution: undefined })]).trimEnd().split('\r\n');
+  assert.ok(rows[0].endsWith('"Updated at (Jakarta)","Solution saved at (Jakarta)"'));
+  assert.ok(rows[1].endsWith('"03/11/2026, 00:00:00","03/11/2026, 00:00:00"'));
+  assert.ok(rows[2].endsWith('"03/11/2026, 00:00:00",""'));
 });
 test('CSV preserves delimiters and newlines and neutralizes formulas', () => {
   const csv = ticketCsv([{ ticketId: 'GWC-20260915-AAAAAA', status: 'closed', solution: 'partial_refund',

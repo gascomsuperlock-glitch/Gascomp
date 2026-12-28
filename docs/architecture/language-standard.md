@@ -21,6 +21,7 @@ Gunakan bahasa Indonesia untuk pembaruan, pertanyaan, dan laporan akhir kepada p
 
 - Pilihan solusi garansi tetap `Klaim Garansi`, `Kirim Barang Kurang`, `Kirim Barang Salah`, `Retur/Refund`, `Kirim sparepart`, `Refund dana sebagian`, `Edukasi cara pemakaian/kendala`, dan `klaim garansi tukar tambah`, termasuk nilai pada spreadsheet.
 - Kolom nomor pesanan tetap `order number/No.Resi/No Pesanan` dalam kedua bahasa antarmuka.
+- Menu admin Resolution (13 November 2026) memakai tiga label jenis persis `Kirim sparepart`, `Kirim Barang Kurang`, dan `Kirim Barang Salah`, serta label `order number/No.Resi/No Pesanan`; label antarmuka lain di menu itu berbahasa Inggris. Lihat [Resolution](../product/features/resolution.md).
 
 ## Nilai kompatibilitas
 

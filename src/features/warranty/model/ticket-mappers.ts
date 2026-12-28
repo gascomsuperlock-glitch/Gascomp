@@ -15,12 +15,16 @@ export function normalizeLocalTicket(value: Record<string, unknown>): WarrantyTi
       return [{ id, kind: id === "damageVideo" ? "video" : "invoice", originalName: String(file.originalName ?? "evidence"), storedName: String(file.storedName ?? ""), mimeType: String(file.mimeType ?? "application/octet-stream"), size: Number(file.size ?? 0) } as WarrantyEvidence];
     });
   }
+  const solution = isWarrantySolution(value.solution) ? value.solution : null;
+  const updatedAt = typeof value.updatedAt === "string" ? value.updatedAt : value.submittedAt;
   return {
     ticketId: value.ticketId,
     status: (value.status ?? "new") as WarrantyTicketStatus,
-    solution: isWarrantySolution(value.solution) ? value.solution : null,
+    solution,
+    // Records saved before solution times existed fall back to their last update, like the database backfill.
+    solutionAt: solution ? (typeof value.solutionAt === "string" ? value.solutionAt : updatedAt) : null,
     submittedAt: value.submittedAt,
-    updatedAt: typeof value.updatedAt === "string" ? value.updatedAt : value.submittedAt,
+    updatedAt,
     customer: { name: String(customer?.name ?? ""), email: String(customer?.email ?? ""), whatsapp: String(customer?.whatsapp ?? "") },
     product: { name: String(product?.name ?? ""), sku: String(product?.sku ?? "") },
     purchase: { store: String(purchase?.store ?? ""), date: String(purchase?.date ?? ""), orderNumber: String(purchase?.orderNumber ?? "-"), price: Number(purchase?.price ?? 0) },

@@ -19,8 +19,26 @@ export function jakartaDate(date = new Date()) {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
-export function availableTicketDates(tickets: Pick<WarrantyTicket, "submittedAt">[]) {
-  const dates = tickets.map(ticket => jakartaDate(new Date(ticket.submittedAt))).sort();
+// Which ticket date an export range applies to: claim submission or the saved solution.
+export const EXPORT_DATE_BASES = ["submitted", "solution"] as const;
+export type ExportDateBasis = (typeof EXPORT_DATE_BASES)[number];
+export function isExportDateBasis(value: unknown): value is ExportDateBasis {
+  return EXPORT_DATE_BASES.includes(value as ExportDateBasis);
+}
+
+export function exportFileName(startDate: string, endDate: string, basis: ExportDateBasis) {
+  return `warranty-tickets${basis === "solution" ? "-by-solution-date" : ""}-${startDate}-to-${endDate}.csv`;
+}
+
+export function ticketExportDate(ticket: Pick<WarrantyTicket, "submittedAt" | "solutionAt">, basis: ExportDateBasis) {
+  return basis === "solution" ? ticket.solutionAt ?? null : ticket.submittedAt;
+}
+
+export function availableTicketDates(tickets: Pick<WarrantyTicket, "submittedAt" | "solutionAt">[], basis: ExportDateBasis = "submitted") {
+  const dates = tickets.flatMap(ticket => {
+    const value = ticketExportDate(ticket, basis);
+    return value ? [jakartaDate(new Date(value))] : [];
+  }).sort();
   return dates.length ? { start: dates[0], end: dates[dates.length - 1] } : null;
 }
 
@@ -32,7 +50,7 @@ function cell(value: string | number) {
 }
 
 export function ticketCsv(tickets: WarrantyTicket[]) {
-  const rows: (string | number)[][] = [["Date", "Name", "Phone", "Order / Tracking number", "Issue", "Product", "Status", "Solution", "Ticket number", "SKU", "Email", "Store", "Purchase date", "Purchase price (IDR)", "Updated at (Jakarta)"]];
+  const rows: (string | number)[][] = [["Date", "Name", "Phone", "Order / Tracking number", "Issue", "Product", "Status", "Solution", "Ticket number", "SKU", "Email", "Store", "Purchase date", "Purchase price (IDR)", "Updated at (Jakarta)", "Solution saved at (Jakarta)"]];
   const date = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", dateStyle: "short" });
   const time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", dateStyle: "short", timeStyle: "medium" });
   for (const ticket of tickets) rows.push([
@@ -40,6 +58,7 @@ export function ticketCsv(tickets: WarrantyTicket[]) {
     ticket.purchase.orderNumber, ticket.problem, ticket.product.name, ticketStatusLabel(ticket.status),
     ticket.solution ? WARRANTY_SOLUTIONS[ticket.solution] : "", ticket.ticketId, ticket.product.sku,
     ticket.customer.email, ticket.purchase.store, ticket.purchase.date, ticket.purchase.price, time.format(new Date(ticket.updatedAt)),
+    ticket.solutionAt ? time.format(new Date(ticket.solutionAt)) : "",
   ]);
   return "\uFEFF" + rows.map(row => row.map(cell).join(",")).join("\r\n") + "\r\n";
 }
