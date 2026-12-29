@@ -65,7 +65,7 @@ Lokal, macOS, 28 Desember 2026, pohon kerja tanpa commit di atas `e491fe2`. Semu
 Atas perintah pemilik "oke gabungkan main terbaru, lalu commit", `origin/main` sampai `70593b1` digabungkan. Bentrok di `next.config.ts`, `package.json`, dan `product-help-page.tsx` diselesaikan dengan mempertahankan kedua sisi. Diuji di salinan kerja terpisah:
 
 - Lint, typecheck, dan build lulus. `npm run test`: 446 tes, 438 lulus, 0 gagal, 8 dilewati; kedelapannya lulus ketika `WARRANTY_PGLITE_MODULE` dan `CARE_PGLITE_MODULE` menunjuk PGlite. Tes alat situs utama: 0 gagal.
-- `npx playwright test`: 16 lulus dan 6 gagal, karena daftar produk kosong tanpa Supabase; kegagalan yang sama sudah dicatat pada `main`. Keenamnya lulus ketika `NEXT_PUBLIC_SUPABASE_URL` diarahkan ke port lokal yang mati dengan kunci palsu, sehingga katalog bawaan dipakai. Konfigurasi tes belum diubah.
+- `npx playwright test`: 16 lulus dan 6 gagal, karena daftar produk kosong tanpa Supabase; kegagalan yang sama sudah dicatat pada `main`. Keenamnya lulus ketika `NEXT_PUBLIC_SUPABASE_URL` diarahkan ke port lokal yang mati dengan kunci palsu, sehingga katalog bawaan dipakai. Setelah penggabungan, `playwright.config.ts` dibetulkan: tes memakai `tests/refusing-database.mjs`, server lokal di port 3101 yang langsung menolak setiap permintaan Supabase, sehingga aplikasi memakai katalog bawaan dan tidak pernah menyentuh proyek asli dari `.env.local`. Port mati tidak dipakai karena klien Supabase mengulang koneksi selama sekitar 7 detik per halaman dan membuat tes navigasi gagal. Hasil dengan `CI=1`: 22 lulus dari 22, sekitar 20 detik.
 - Tidak dijalankan: `npm run test:mysql` terhadap MariaDB, karena tidak ada di mesin ini. GitHub Actions menjalankannya pada pull request.
 
 ## Tindakan selanjutnya

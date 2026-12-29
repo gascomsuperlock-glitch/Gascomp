@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const baseURL = "http://127.0.0.1:3100";
+const databaseURL = "http://127.0.0.1:3101";
 
 export default defineConfig({
   testDir: "./tests",
@@ -14,11 +15,27 @@ export default defineConfig({
     { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile-chromium", use: { ...devices["Pixel 5"] } },
   ],
-  webServer: {
-    command: "npm run dev -- --hostname 127.0.0.1 --port 3100",
-    url: baseURL,
-    timeout: 120_000,
-    reuseExistingServer: !process.env.CI,
-    env: { GASCOMP_AI_ASSISTANCE_ENABLED: "false", GASCOMP_DATA_SERVICE: "supabase" },
-  },
+  webServer: [
+    {
+      command: "node tests/refusing-database.mjs",
+      url: databaseURL,
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: "npm run dev -- --hostname 127.0.0.1 --port 3100",
+      url: baseURL,
+      timeout: 120_000,
+      reuseExistingServer: !process.env.CI,
+      // Every feature is open, but the database refuses all requests. The app then uses its bundled
+      // catalog, so the claim form has products. These values win over .env.local, so no test can
+      // reach a real project.
+      env: {
+        GASCOMP_AI_ASSISTANCE_ENABLED: "false",
+        GASCOMP_DATA_SERVICE: "supabase",
+        SUPABASE_URL: databaseURL,
+        SUPABASE_PUBLISHABLE_KEY: "test-only",
+        SUPABASE_SECRET_KEY: "test-only",
+      },
+    },
+  ],
 });

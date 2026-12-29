@@ -93,7 +93,7 @@ npm run typecheck
 npm run test
 npm run duoke:test
 npm run build
-npx playwright test                 # tests/, starts the support app on port 3100
+npx playwright test                 # tests/, starts the support app on port 3100 and a stand-in database on 3101
 npm run main-site:test:browser      # tests-main-site/, needs a served build
 ```
 
