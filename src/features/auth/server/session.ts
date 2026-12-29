@@ -1,5 +1,6 @@
 import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { isDataServiceOnline, type MysqlFeature } from "@/shared/lib/data-service";
 
 export const ADMIN_SESSION_COOKIE = "gascomp_admin_session";
 const SESSION_DURATION_SECONDS = 60 * 60 * 8;
@@ -81,7 +82,11 @@ export function verifySessionToken(token?: string) {
   }
 }
 
-export async function getAdminSession() {
+// Every admin page, route and Server Action checks this session. While the database is offline
+// there is no admin session, so none of them can fall back to writing local files. On MySQL only
+// callers that name a moved feature get a session; the others stay closed for the same reason.
+export async function getAdminSession(feature?: MysqlFeature) {
+  if (!isDataServiceOnline(feature)) return null;
   const cookieStore = await cookies();
   return verifySessionToken(cookieStore.get(ADMIN_SESSION_COOKIE)?.value);
 }

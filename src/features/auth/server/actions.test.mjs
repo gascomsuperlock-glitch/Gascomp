@@ -4,6 +4,7 @@ import { beforeEach, test } from 'node:test';
 
 const state = { cookie: undefined, writes: [] };
 globalThis.adminActionTest = { state };
+process.env.GASCOMP_DATA_SERVICE = 'supabase';
 process.env.GASCOMP_ADMIN_USERNAME = 'local-admin';
 process.env.GASCOMP_ADMIN_PASSWORD = 'local-test-password';
 process.env.GASCOMP_AUTH_SECRET = 'local-test-secret-0123456789abcdef';

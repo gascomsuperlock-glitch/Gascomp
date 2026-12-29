@@ -20,6 +20,15 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: disposable-test-only
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s --health-timeout 5s --health-retries 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +47,11 @@ jobs:
           CARE_PGLITE_MODULE: ${{ runner.temp }}/gascomp-sql-tests/node_modules/@electric-sql/pglite/dist/index.js
           WARRANTY_PGLITE_MODULE: ${{ runner.temp }}/gascomp-sql-tests/node_modules/@electric-sql/pglite/dist/index.js
         run: npm run test
+      - name: Run the MySQL stores against MariaDB
+        env:
+          GASCOMP_MYSQL_TEST_USER: root
+          GASCOMP_MYSQL_TEST_PASSWORD: disposable-test-only
+        run: npm run test:mysql
       - run: npm run build
 
   release:

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { mkdtemp, rm, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-const hooks=registerHooks({resolve(s,c,n){if(s==='./video-response')return n('./video-response.ts',c);if(s==='server-only')return {url:'data:text/javascript,export {};',shortCircuit:true};if(s==='@/shared/integrations/supabase/server')return {url:'data:text/javascript,export function createAdminSupabaseClient(){return null}',shortCircuit:true};return n(s,c);}});
+const hooks=registerHooks({resolve(s,c,n){if(s.startsWith('.')&&!s.endsWith('.ts')&&!c.parentURL?.includes('/node_modules/'))return n(s+'.ts',c);if(s.startsWith('@/shared/')&&!s.includes('/supabase/'))return n(new URL('../../../'+s.slice(2)+'.ts',import.meta.url).href,c);if(s==='server-only')return {url:'data:text/javascript,export {};',shortCircuit:true};if(s==='@/shared/integrations/supabase/server')return {url:'data:text/javascript,export function createAdminSupabaseClient(){return null}',shortCircuit:true};return n(s,c);}});
 const {deleteCareDirectReport,saveCareDirectReport,listCareDirectReports,updateCareDirectStatus,streamCareDirectVideo,SubmissionConflict}=await import('./report-store.ts');hooks.deregister();
 test('concurrent identical submissions commit once, retry preserves status, conflicts cannot overwrite evidence',async()=>{
  const dir=await mkdtemp(path.join(tmpdir(),'care-store-')); const cwd=process.cwd();process.chdir(dir);

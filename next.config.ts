@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  serverExternalPackages: ["@ffmpeg/core"],
+  serverExternalPackages: ["@ffmpeg/core", "mysql2"],
   outputFileTracingIncludes: {
     "/admin/tiket/*/lampiran/*": [
       "./src/features/warranty/server/video-preview-worker.mjs",

@@ -1,8 +1,10 @@
 import "server-only";
 import { isDeepStrictEqual } from "node:util";
+import snapshot from "@/features/catalog/data/catalog-snapshot.json" with { type: "json" };
 import { DEFAULT_CONTENT } from "@/features/catalog/model/default-content";
 import type { Product, SiteContent } from "@/features/catalog/model/types";
 import { createAdminSupabaseClient, createPublicSupabaseClient, isSupabaseConfigured } from "@/shared/integrations/supabase/server";
+import { isDataServiceOnline, isMysqlService } from "@/shared/lib/data-service";
 import { jsonArray, type Row, text, statusFromProduct, mapProduct } from "@/features/catalog/model/product-mappers";
 
 import { videoRecords } from "@/features/catalog/model/video-records";
@@ -78,17 +80,22 @@ export async function loadFromSupabase(includeDrafts: boolean): Promise<SiteCont
   }, includeDrafts);
 }
 
+const CATALOG_SNAPSHOT = snapshot as SiteContent;
+
 export async function loadPublicSiteContent(): Promise<LoadedSiteContent> {
+  if (!isDataServiceOnline()) return { content: CATALOG_SNAPSHOT, storageMode: "static" };
   if (!isSupabaseConfigured()) return { content: DEFAULT_CONTENT, storageMode: "local" };
   try {
     return { content: await loadFromSupabase(false), storageMode: "static" };
   } catch (error) {
     console.error("Supabase public content load failed", error);
-    return { content: DEFAULT_CONTENT, storageMode: "local", error: "Supabase is unavailable; the website is using local data." };
+    return { content: CATALOG_SNAPSHOT, storageMode: "static", error: "Supabase is unavailable; the website is using the saved catalog." };
   }
 }
 
 export async function loadAdminSiteContent(): Promise<LoadedSiteContent> {
+  // The catalog has not moved to MySQL yet, so the admin panel shows it without editing.
+  if (isMysqlService()) return { content: CATALOG_SNAPSHOT, storageMode: "static" };
   if (!isSupabaseConfigured()) return { content: DEFAULT_CONTENT, storageMode: "local" };
   try {
     return { content: await loadFromSupabase(true), storageMode: "supabase" };

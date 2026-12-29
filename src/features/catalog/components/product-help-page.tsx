@@ -98,7 +98,7 @@ export function ProductHelpPage({ slug }: { slug: string }) {
               </div>
               <div className="min-w-0 px-3 pb-5 md:px-6 md:pb-0">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf4ed] px-3 py-1.5 text-[10px] font-extrabold tracking-wide text-[#417a56]"><ShieldCheck className="size-3" /> {copy.officialGuide}</span>
-                <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.14em] text-gs-brand">{product.sku} · {product.model}</p>
+                <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.14em] text-gs-brand">{[product.sku, product.model].filter(Boolean).join(" · ")}</p>
                 <h1 className="mt-2 break-words text-[1.8rem] font-extrabold leading-tight tracking-[-0.045em] text-gs-navy-deep sm:text-4xl">{product.name}</h1>
                 <p className="mt-4 max-w-xl text-sm leading-6 text-gs-muted">{product.description}</p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">

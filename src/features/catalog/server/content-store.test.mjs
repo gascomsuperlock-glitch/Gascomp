@@ -100,6 +100,7 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
     export const isSupabaseConfigured = () => true;
   `);
   if (specifier.endsWith("/model/default-content")) return mock('export const DEFAULT_CONTENT = {products:[],whatsappNumber:"",supportHours:""};');
+  if (specifier.endsWith(".json")) return { url: pathToFileURL(resolve("src", specifier.slice(2))).href, format: "json", shortCircuit: true };
   if (specifier.startsWith("@/")) return { url: pathToFileURL(resolve("src", specifier.slice(2) + ".ts")).href, shortCircuit: true };
   if (specifier.startsWith(".") && !/\.[a-z]+$/.test(specifier)) return next(specifier + ".ts", context);
   return next(specifier, context);

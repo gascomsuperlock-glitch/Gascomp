@@ -11,7 +11,7 @@ import { useLanguage } from "@/shared/i18n/language-context";
 import { ClaimHomeLink } from "./claim-home-link";
 import { installClaimHomeNavigation } from "@/features/warranty/model/claim-home-navigation";
 
-export function WarrantyClaimPage({ defaultProduct, defaultSku }: { defaultProduct: string; defaultSku: string }) {
+export function WarrantyClaimPage({ defaultProduct, defaultSku, uploadInParts }: { defaultProduct: string; defaultSku: string; uploadInParts?: boolean }) {
   useEffect(() => installClaimHomeNavigation(window), []);
   const { language } = useLanguage();
   const copy = dictionaries[language].warranty;
@@ -52,7 +52,7 @@ export function WarrantyClaimPage({ defaultProduct, defaultSku }: { defaultProdu
             </div>
           </aside>
 
-          <WarrantyClaimForm defaultProduct={defaultProduct} defaultSku={defaultSku} />
+          <WarrantyClaimForm defaultProduct={defaultProduct} defaultSku={defaultSku} uploadInParts={uploadInParts} />
         </div>
       </main>
     </div>

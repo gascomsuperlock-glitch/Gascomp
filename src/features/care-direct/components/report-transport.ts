@@ -1,9 +1,17 @@
+import { submitInParts } from "../../../shared/uploads/part-uploader";
+
 export type ReportResult = { success?: boolean; reportId?: string; error?: string; fieldErrors?: Record<string, string> };
 export type ReportProgress = { phase: "uploading" | "processing"; percent: number };
 export const REPORT_CONNECTION_ERROR = "Report confirmation was interrupted. Your details and video are still available. Please try again.";
 export const REPORT_TIMEOUT_ERROR = "Report confirmation timed out. Your details and video are still available. Please try again.";
 
-export function submitReport(data: FormData, onProgress: (value: ReportProgress) => void, signal: AbortSignal): Promise<ReportResult> {
+export function submitReport(data: FormData, onProgress: (value: ReportProgress) => void, signal: AbortSignal, inParts = false): Promise<ReportResult> {
+  return inParts
+    ? submitInParts(data, onProgress, (form, report) => sendReport(form, report, signal), signal)
+    : sendReport(data, onProgress, signal);
+}
+
+function sendReport(data: FormData, onProgress: (value: ReportProgress) => void, signal: AbortSignal): Promise<ReportResult> {
   return new Promise((resolve) => {
     const xhr = new XMLHttpRequest();
     let settled = false;

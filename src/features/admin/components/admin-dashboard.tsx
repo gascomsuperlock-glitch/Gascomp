@@ -33,11 +33,15 @@ import { IssuesEditor } from "@/features/catalog/components/issues-editor";
 import { SettingsEditor } from "@/features/catalog/components/settings-editor";
 import { ContentEditorNavigation } from "@/features/admin/components/content-editor-navigation";
 
+// Shown while the catalog comes from the bundled snapshot: it cannot be saved, and the other sections have no database yet.
+const SNAPSHOT_VIEWS: readonly MainView[] = ["tickets", "care-direct"];
+
 export function AdminDashboard({ initialTicketId, initialTickets = [], backendError, ticketError, publicBaseUrl }: { initialTicketId?: string; initialTickets?: WarrantyTicket[]; backendError?: string; ticketError?: string; publicBaseUrl?: string }) {
   const { content, updateContent, saveContent, cancelContent, resetContent, storageMode, saveState, hasUnsavedChanges, saveError } = useContent();
+  const catalogLocked = storageMode === "static";
   const router = useRouter();
   const [tickets, setTickets] = useState(initialTickets);
-  const [view, setViewState] = useState<MainView>(initialTicketId ? "tickets" : "overview");
+  const [view, setViewState] = useState<MainView>(initialTicketId || catalogLocked ? "tickets" : "overview");
   const [careDirectVisited, setCareDirectVisited] = useState(false);
   const [resolutionVisited, setResolutionVisited] = useState(false);
   const [serviceCentersVisited, setServiceCentersVisited] = useState(false);
@@ -52,7 +56,7 @@ export function AdminDashboard({ initialTicketId, initialTickets = [], backendEr
     setViewState(nextView);
   }
   const compactTicketHeader = view === "tickets" && !hasUnsavedChanges && saveState !== "saving" && saveState !== "error";
-  const hideCatalogControls = (view === "care-direct" || view === "resolution" || view === "care" || view === "service-centers" || view === "ai-assistance") && !hasUnsavedChanges && saveState !== "saving" && saveState !== "error" && !saveError;
+  const hideCatalogControls = catalogLocked || (view === "care-direct" || view === "resolution" || view === "care" || view === "service-centers" || view === "ai-assistance") && !hasUnsavedChanges && saveState !== "saving" && saveState !== "error" && !saveError;
   const [editorTab, setEditorTab] = useState<EditorTab>("details");
   const [selectedId, setSelectedId] = useState(content.products[0]?.id ?? "");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -147,7 +151,7 @@ export function AdminDashboard({ initialTicketId, initialTickets = [], backendEr
 
   return (
     <div className="min-h-screen bg-[#f4f3ef] text-[#2c3038]">
-      <AdminSidebar view={view} setView={setView} open={sidebarOpen} close={() => setSidebarOpen(false)} />
+      <AdminSidebar view={view} views={catalogLocked ? SNAPSHOT_VIEWS : undefined} setView={setView} open={sidebarOpen} close={() => setSidebarOpen(false)} />
 
       <div className="lg:pl-[244px]">
         <header className="sticky top-0 z-30 flex min-h-[68px] flex-wrap items-center justify-between gap-3 border-b border-[#2c3038]/8 bg-white/95 px-4 py-3 backdrop-blur-xl sm:h-[68px] sm:flex-nowrap sm:px-7 sm:py-0">

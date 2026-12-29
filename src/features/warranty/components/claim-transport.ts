@@ -1,11 +1,16 @@
 import type { WarrantyClaimState } from "../server/claim-actions";
+import { submitInParts } from "../../../shared/uploads/part-uploader";
 
 export type ClaimProgress = { phase: "uploading" | "processing"; percent: number };
 export const CLAIM_CONNECTION_ERROR = "The connection was interrupted before confirmation arrived. Your details and files are still here. Contact support to check whether your claim was received before trying again.";
 export const CLAIM_TIMEOUT_ERROR = "Confirmation is taking too long. Your details and files are still here. Contact support to check whether your claim was received before trying again.";
 
 // Upload progress measures transport only; 100% is not a saved-ticket confirmation.
-export function submitClaim(formData: FormData, onProgress: (progress: ClaimProgress) => void): Promise<WarrantyClaimState> {
+export function submitClaim(formData: FormData, onProgress: (progress: ClaimProgress) => void, inParts = false): Promise<WarrantyClaimState> {
+  return inParts ? submitInParts(formData, onProgress, sendClaim) : sendClaim(formData, onProgress);
+}
+
+function sendClaim(formData: FormData, onProgress: (progress: ClaimProgress) => void): Promise<WarrantyClaimState> {
   return new Promise((resolve) => {
     const xhr = new XMLHttpRequest();
     let settled = false;

@@ -55,3 +55,11 @@ test("manual uploads enforce MIME types, nonempty files and the inclusive 50 MB 
   }
   for (const file of [{ type: "video/mp4", size: 0 }, { type: "video/mp4", size: MAX_VIDEO_BYTES + 1 }, { type: "video/quicktime", size: 100 }, { type: "text/html", size: 100 }, { type: "video/mp4", size: "100" }, { type: "video/mp4", size: NaN }]) assert.ok(videoFileError(file));
 });
+
+test("accepts bundled catalog videos but no other relative path", () => {
+  const url = "/catalog-media/product-videos/products/warehouse-1/15f86993-5173.mp4";
+  assert.deepEqual(parseVideoSource(url), { provider: "file", kind: "video", url, playbackUrl: url });
+  for (const value of ["/other/video.mp4", "/catalog-media/product-videos/../secret.mp4", "/catalog-media/product-images/a.webp", "//evil.example/catalog-media/product-videos/a.mp4"]) {
+    assert.equal(parseVideoSource(value), null, value);
+  }
+});

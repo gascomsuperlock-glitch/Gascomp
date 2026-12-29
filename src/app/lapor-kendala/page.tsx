@@ -1,6 +1,11 @@
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { CareDirectForm } from "@/features/care-direct/components/care-direct-form";
 import { requestLanguage } from "@/shared/i18n/request-language";
+import { DataServiceUnavailable } from "@/features/catalog/components/data-service-unavailable";
+import { isMysqlService } from "@/shared/lib/data-service";
+import { isPublicIntakeOpen } from "@/shared/storage/public-intake";
+import { startUploadCleanup } from "@/shared/uploads/server/part-store";
 
 export async function generateMetadata(): Promise<Metadata> {
   const language = await requestLanguage();
@@ -12,6 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function CareDirectPage() {
-  return <CareDirectForm />;
+export default async function CareDirectPage() {
+  await connection();
+  if (!(await isPublicIntakeOpen("care-direct"))) return <DataServiceUnavailable />;
+  const uploadInParts = isMysqlService();
+  if (uploadInParts) startUploadCleanup();
+  return <CareDirectForm uploadInParts={uploadInParts} />;
 }

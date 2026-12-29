@@ -6,9 +6,11 @@ import { createReadStream } from "node:fs";
 import { Readable } from "node:stream";
 import { byteRange, evidenceHeaders } from "./video-response";
 import { createAdminSupabaseClient } from "@/shared/integrations/supabase/server";
+import { isMysqlService } from "@/shared/lib/data-service";
+import { deleteMysqlReport, insertMysqlReport, listMysqlReports, readMysqlReport, readMysqlVideo, updateMysqlReport } from "./mysql-report-store";
 import type { CareDirectReport, CareDirectStatus } from "../model/types";
 
-type StoredReport = CareDirectReport & { submissionId: string; fingerprint: string; storagePath: string };
+export type StoredReport = CareDirectReport & { submissionId: string; fingerprint: string; storagePath: string };
 const directory = () => path.join(process.cwd(), ".data", "care-direct");
 const bucket = "care-direct-evidence";
 const validId = (id: string) => /^CD-[0-9a-f-]{36}$/.test(id);
@@ -32,6 +34,7 @@ function publicReport(record: StoredReport): CareDirectReport {
 }
 async function readStored(id: string): Promise<StoredReport | null> {
   if (!validId(id)) return null;
+  if (isMysqlService()) return readMysqlReport(id);
   const db = client();
   if (db) {
     const { data, error } = await db.from("care_direct_reports").select("record").eq("id", id).maybeSingle();
@@ -51,11 +54,13 @@ export async function saveCareDirectReport(input: { name: string; problem: strin
   };
   const existing = await readStored(id);
   if (existing) return accept(existing);
-  const storagePath = `${id}/${randomUUID()}`;
+  const mysql = isMysqlService();
+  const storagePath = `${mysql ? "care-direct/" : ""}${id}/${randomUUID()}`;
   const now = new Date().toISOString();
   const { agreeNoReturn, agreeNoReview, ...details } = input;
   const consent = agreeNoReturn === true && agreeNoReview === true ? { agreeNoReturn: true as const, agreeNoReview: true as const, version: "2026-10-22-v1", acceptedAt: now } : undefined;
   const record: StoredReport = { ...details, ...(consent ? { consent } : {}), id, status: "new", createdAt: now, updatedAt: now, video: { name: path.basename(video.name).slice(0, 200), mimeType, size: video.size }, fingerprint, storagePath };
+  if (mysql) return accept(await insertMysqlReport(record, video));
   const db = client();
   if (db) {
     try {
@@ -96,6 +101,7 @@ export async function saveCareDirectReport(input: { name: string; problem: strin
   return publicReport(record);
 }
 export async function listCareDirectReports(): Promise<CareDirectReport[]> {
+  if (isMysqlService()) return (await listMysqlReports()).map(publicReport);
   const db = client();
   let records: StoredReport[];
   if (db) {
@@ -123,6 +129,7 @@ async function mutateReport<T>(id: string, action: () => Promise<T>): Promise<T>
   finally { if (mutations.get(id) === current) mutations.delete(id); }
 }
 export async function deleteCareDirectReport(id: string): Promise<void> {
+  if (isMysqlService()) return validId(id) ? deleteMysqlReport(id) : undefined;
   return mutateReport(id, async () => {
     const record = await readStored(id);
     if (!record) return;
@@ -145,6 +152,10 @@ export async function deleteCareDirectReport(id: string): Promise<void> {
   });
 }
 export async function updateCareDirectStatus(id: string, status: CareDirectStatus) {
+  if (isMysqlService()) {
+    const updated = validId(id) ? await updateMysqlReport(id, (record) => ({ ...record, status, updatedAt: new Date().toISOString() })) : null;
+    return updated && publicReport(updated);
+  }
   return mutateReport(id, async () => {
     const record = await readStored(id);
     if (!record) return null;
@@ -176,6 +187,10 @@ export async function streamCareDirectVideo(request: Request, id: string) {
   if (range) {
     headers.set("Content-Range", `bytes ${range.start}-${range.end}/${record.video.size}`);
     headers.set("Content-Length", String(range.end - range.start + 1));
+  }
+  if (isMysqlService()) {
+    const body = await readMysqlVideo(record, range, request.signal);
+    return body && new Response(body, { status, headers });
   }
   const db = client();
   if (db) {

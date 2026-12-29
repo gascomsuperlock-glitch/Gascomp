@@ -4,12 +4,12 @@ import { deleteCareDirectReport, listCareDirectReports, streamCareDirectVideo, u
 const headers = { "Cache-Control": "private, no-store" };
 const error = (message: string, status: number) => Response.json({ error: message }, { status, headers });
 export async function getCareDirectReports() {
-  if (!(await getAdminSession())) return error("Your admin session has expired. Sign in again.", 401);
+  if (!(await getAdminSession("care-direct"))) return error("Your admin session has expired. Sign in again.", 401);
   try { return Response.json({ reports: await listCareDirectReports() }, { headers }); }
   catch { return error("CareDirect reports could not be loaded.", 503); }
 }
 export async function patchCareDirectReport(request: Request, id: string) {
-  if (!(await getAdminSession())) return error("Your admin session has expired. Sign in again.", 401);
+  if (!(await getAdminSession("care-direct"))) return error("Your admin session has expired. Sign in again.", 401);
   if (!verifiedOrigin(request)) return error("This request could not be verified.", 403);
   if (!request.body) return error("Choose a valid status.", 400);
   const reader = request.body.getReader();
@@ -35,7 +35,7 @@ export async function patchCareDirectReport(request: Request, id: string) {
   finally { clearTimeout(timer); reader.releaseLock(); }
 }
 export async function getCareDirectVideo(request: Request, id: string) {
-  if (!(await getAdminSession())) return error("Your admin session has expired. Sign in again.", 401);
+  if (!(await getAdminSession("care-direct"))) return error("Your admin session has expired. Sign in again.", 401);
   try {
     const response = await streamCareDirectVideo(request, id);
     return response ?? error("Video not found.", 404);
@@ -50,7 +50,7 @@ function verifiedOrigin(request: Request): boolean {
   } catch { return false; }
 }
 export async function deleteCareDirectReportRoute(request: Request, id: string) {
-  if (!(await getAdminSession())) return error("Your admin session has expired. Sign in again.", 401);
+  if (!(await getAdminSession("care-direct"))) return error("Your admin session has expired. Sign in again.", 401);
   if (!verifiedOrigin(request)) return error("This request could not be verified.", 403);
   if (!/^CD-[0-9a-f-]{36}$/.test(id)) return error("Report not found.", 404);
   try {

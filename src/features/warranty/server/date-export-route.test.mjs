@@ -3,11 +3,13 @@ import { registerHooks } from 'node:module';
 import { test } from 'node:test';
 const state = { authorized: false, bounds: [], bases: [] };
 globalThis.dateExportTest = state;
+process.env.GASCOMP_DATA_SERVICE = 'supabase';
 const mock = source => ({url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true});
 const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier.endsWith('/auth/server/session')) return mock('export const getAdminSession = async () => globalThis.dateExportTest.authorized;');
   if (specifier.endsWith('/warranty/server/ticket-service')) return mock('export const listWarrantyTicketsForRange = async (bounds, basis) => {globalThis.dateExportTest.bounds.push(bounds); globalThis.dateExportTest.bases.push(basis); return [];};');
   if (specifier.endsWith('/warranty/model/ticket-export')) return {url:new URL('../model/ticket-export.ts',import.meta.url).href,shortCircuit:true};
+  if (specifier === '@/shared/lib/data-service') return {url:new URL('../../../shared/lib/data-service.ts',import.meta.url).href,shortCircuit:true};
   if (specifier.startsWith('.') && !/\.[a-z]+$/.test(specifier)) return next(specifier+'.ts',context);
   return next(specifier,context);
 }});

@@ -4,6 +4,7 @@ import { test } from "node:test";
 
 const state = { authorized: true, reads: 0, conversions: 0, missing: false, failPreview: false };
 globalThis.evidenceRouteTest = state;
+process.env.GASCOMP_DATA_SERVICE = "supabase";
 const mock = (source) => ({ url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true });
 const hooks = registerHooks({ resolve(specifier, context, nextResolve) {
   if (specifier === "server-only") return mock("export {};");
@@ -11,6 +12,7 @@ const hooks = registerHooks({ resolve(specifier, context, nextResolve) {
   if (specifier.endsWith("/warranty/server/ticket-service")) return mock("export const warrantyEvidenceResponse = async (request) => { const s = globalThis.evidenceRouteTest; s.reads++; return s.missing ? null : new Response(request.method === 'HEAD' ? null : new Uint8Array([1,2,3]), {headers: {'content-type':'video/quicktime','content-length':'3','content-disposition':'attachment; filename=\"original.mov\"'}}); };");
   if (specifier.endsWith("/warranty/server/video-preview")) return mock("export const createVideoPreview = async () => { const s = globalThis.evidenceRouteTest; s.conversions++; return s.failPreview ? null : new Uint8Array([4,5]); };");
   if (specifier.endsWith("/warranty/server/evidence-response")) return { url: new URL("./evidence-response.ts", import.meta.url).href, shortCircuit: true };
+  if (specifier === "@/shared/lib/data-service") return { url: new URL("../../../shared/lib/data-service.ts", import.meta.url).href, shortCircuit: true };
   return nextResolve(specifier, context);
 } });
 const { GET, HEAD } = await import("../../../app/admin/tiket/[ticketId]/lampiran/[evidenceId]/route.ts");

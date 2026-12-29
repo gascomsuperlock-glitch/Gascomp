@@ -1,10 +1,11 @@
 import { getAdminSession } from "@/features/auth/server/session";
 import { dateRangeBounds, exportFileName, isExportDateBasis, ticketCsv, jakartaDate } from "@/features/warranty/model/ticket-export";
 import { listWarrantyTicketsForRange } from "@/features/warranty/server/ticket-service";
+import { whenDataServiceOnline } from "@/shared/lib/data-service";
 
-export async function GET(request: Request) {
+export const GET = whenDataServiceOnline(async (request: Request) => {
   const headers = { "Cache-Control": "private, no-store" };
-  if (!(await getAdminSession())) return Response.json({ error: "Your admin session has expired. Sign in again." }, { status: 401, headers });
+  if (!(await getAdminSession("warranty"))) return Response.json({ error: "Your admin session has expired. Sign in again." }, { status: 401, headers });
   const params = new URL(request.url).searchParams;
   const start = params.get("start") ?? "";
   const end = params.get("end") ?? "";
@@ -29,4 +30,4 @@ export async function GET(request: Request) {
   } catch {
     return Response.json({ error: "The export could not be prepared. Please try again." }, { status: 500, headers });
   }
-}
+}, "warranty");

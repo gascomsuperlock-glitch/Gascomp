@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { isDataServiceOnline } from "@/shared/lib/data-service";
 
 function getSupabaseUrl() {
   return process.env.SUPABASE_URL?.trim() || process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "";
@@ -15,13 +16,13 @@ function getSupabasePublishableKey() {
 }
 
 export function isSupabaseConfigured() {
-  return Boolean(getSupabaseUrl() && getSupabaseSecret());
+  return isDataServiceOnline() && Boolean(getSupabaseUrl() && getSupabaseSecret());
 }
 
 export function createAdminSupabaseClient(fetchImplementation?: typeof fetch): SupabaseClient | null {
   const url = getSupabaseUrl();
   const secret = getSupabaseSecret();
-  if (!url || !secret) return null;
+  if (!isDataServiceOnline() || !url || !secret) return null;
 
   return createClient(url, secret, {
     ...(fetchImplementation ? { global: { fetch: fetchImplementation } } : {}),
@@ -32,7 +33,7 @@ export function createAdminSupabaseClient(fetchImplementation?: typeof fetch): S
 export function createPublicSupabaseClient(): SupabaseClient | null {
   const url = getSupabaseUrl();
   const key = getSupabasePublishableKey();
-  if (!url || !key) return null;
+  if (!isDataServiceOnline() || !url || !key) return null;
 
   return createClient(url, key, {
     auth: { autoRefreshToken: false, persistSession: false },

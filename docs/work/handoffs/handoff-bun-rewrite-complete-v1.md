@@ -2,7 +2,7 @@
 
 [Indeks serah terima](../README.md) · [Spesifikasi situs utama](../../product/features/main-site.md) · [Konteks folder](../../../main-site/CONTEXT.md) · [Acuan perilaku Rust](handoff-rust-rewrite-active-v2.md)
 
-Diperbarui: 2026-12-28
+Diperbarui: 2026-12-29
 Status: Selesai dan di-commit di `feat/main-site-javascript-migration`; sudah di-push ke GitHub; belum ada deployment
 
 ## Tujuan
@@ -57,8 +57,16 @@ Lokal, macOS, 28 Desember 2026, pohon kerja tanpa commit di atas `e491fe2`. Semu
 ## Pekerjaan dan keputusan yang tersisa
 
 - Rilis menunggu perintah pemilik. Atas perintah pemilik "bereskan selisih branch dengan origin/main, lalu commit" (28 Desember 2026), `origin/main` digabungkan lewat commit `78cc974`, lalu pekerjaan lokal di-commit per topik.
-- Migrasi lead situs utama diganti nomornya dari `202610230001` menjadi `202612280001_main_site_leads.sql` atas perintah pemilik (28 Desember 2026), karena skrip rilis menolak nomor yang lebih awal daripada migrasi yang sudah diterapkan. Isi SQL tidak berubah dan migrasi ini belum pernah diterapkan. Bila ada migrasi lain yang dirilis lebih dulu dengan nomor lebih baru, nomor ini harus diganti lagi.
+- Migrasi lead situs utama diganti nomornya dari `202610230001` menjadi `202612280001_main_site_leads.sql` atas perintah pemilik (28 Desember 2026), karena skrip rilis menolak nomor yang lebih awal daripada migrasi yang sudah diterapkan. Isi SQL tidak berubah dan migrasi ini belum pernah diterapkan. Bila ada migrasi lain yang dirilis lebih dulu dengan nomor lebih baru, nomor ini harus diganti lagi. Sejak 28 Desember 2026 support memakai MySQL (`5bb7321`), sehingga migrasi Supabase ini mungkin tidak terpakai: formulir lead perlu penyimpanan MySQL sebelum dinyalakan. Sampai saat itu API lead dan kotak masuknya tertutup pada mode `mysql`.
 - Formulir lead tahap 2 belum dipindahkan dan tetap di Next.js.
+
+## Penggabungan `main` 29 Desember 2026
+
+Atas perintah pemilik "oke gabungkan main terbaru, lalu commit", `origin/main` sampai `70593b1` digabungkan. Bentrok di `next.config.ts`, `package.json`, dan `product-help-page.tsx` diselesaikan dengan mempertahankan kedua sisi. Diuji di salinan kerja terpisah:
+
+- Lint, typecheck, dan build lulus. `npm run test`: 446 tes, 438 lulus, 0 gagal, 8 dilewati; kedelapannya lulus ketika `WARRANTY_PGLITE_MODULE` dan `CARE_PGLITE_MODULE` menunjuk PGlite. Tes alat situs utama: 0 gagal.
+- `npx playwright test`: 16 lulus dan 6 gagal, karena daftar produk kosong tanpa Supabase; kegagalan yang sama sudah dicatat pada `main`. Keenamnya lulus ketika `NEXT_PUBLIC_SUPABASE_URL` diarahkan ke port lokal yang mati dengan kunci palsu, sehingga katalog bawaan dipakai. Konfigurasi tes belum diubah.
+- Tidak dijalankan: `npm run test:mysql` terhadap MariaDB, karena tidak ada di mesin ini. GitHub Actions menjalankannya pada pull request.
 
 ## Tindakan selanjutnya
 

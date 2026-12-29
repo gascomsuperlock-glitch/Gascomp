@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { test } from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 const state = { calls:0 };
 globalThis.claimRouteTest = state;
+resolveAppModules();
 const hooks = registerHooks({resolve(s,c,n) {
   if (s === 'server-only') return {url:'data:text/javascript,export {};',shortCircuit:true};
   if (s === './claim-actions') return {url:'data:text/javascript,'+encodeURIComponent('export async function createWarrantyClaim(_, form) {globalThis.claimRouteTest.calls++; return {success:true,ticketId:form.get("ticket")};}'),shortCircuit:true};

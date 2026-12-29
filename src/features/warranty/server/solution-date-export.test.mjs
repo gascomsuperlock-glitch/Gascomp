@@ -7,6 +7,8 @@ import path from 'node:path';
 const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier === 'server-only') return { url: 'data:text/javascript,export{}', shortCircuit: true };
   if (specifier.endsWith('/supabase/server')) return { url: 'data:text/javascript,export const isSupabaseConfigured=()=>false;export const createAdminSupabaseClient=()=>null;', shortCircuit: true };
+  if (specifier.startsWith('@/shared/')) return next(new URL(`../../../${specifier.slice(2)}.ts`, import.meta.url).href, context);
+  if (context.parentURL?.includes('/node_modules/')) return next(specifier, context);
   if (specifier.startsWith('.') && !/\.[a-z]+$/.test(specifier)) return next(specifier + '.ts', context);
   return next(specifier, context);
 } });

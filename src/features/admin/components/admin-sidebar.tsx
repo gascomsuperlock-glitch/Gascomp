@@ -6,7 +6,7 @@ import { Brand } from "@/shared/components/brand";
 import type { MainView } from "@/features/admin/model/types";
 import type { IconType } from "@/shared/lib/icon-types";
 
-export function AdminSidebar({ view, setView, open, close }: { view: MainView; setView: (view: MainView) => void; open: boolean; close: () => void }) {
+export function AdminSidebar({ view, views, setView, open, close }: { view: MainView; views?: readonly MainView[]; setView: (view: MainView) => void; open: boolean; close: () => void }) {
   const items: Array<[MainView, IconType, string]> = [
     ["overview", LayoutDashboard, "Overview"],
     ["content", BookOpen, "Help content"],
@@ -26,7 +26,7 @@ export function AdminSidebar({ view, setView, open, close }: { view: MainView; s
         <div className="flex h-12 items-center justify-between px-2"><Brand inverse /><button type="button" onClick={close} className="grid size-8 place-items-center rounded-lg bg-white/8 lg:hidden" aria-label="Close menu"><X className="size-4" /></button></div>
         <p className="mt-7 px-3 text-[9px] font-bold tracking-[0.15em] text-white/35">MAIN MENU</p>
         <nav className="mt-2 space-y-1">
-          {items.map(([value, Icon, label]) => (
+          {items.filter(([value]) => !views || views.includes(value)).map(([value, Icon, label]) => (
             <button key={value} type="button" onClick={() => { setView(value); close(); }} className={`flex h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold transition ${view === value ? "bg-white text-[#2c3038]" : "text-white/60 hover:bg-white/7 hover:text-white"}`}><Icon className={`size-4 ${view === value ? "text-[#0035b9]" : ""}`} /> {label}</button>
           ))}
         </nav>

@@ -3,6 +3,7 @@
 import { adminTicketPath } from "@/shared/lib/ticket-links";
 import { getSessionCookieSecurity } from "@/shared/lib/session-cookie";
 import { cookies } from "next/headers";
+import { isDataServiceOnline } from "@/shared/lib/data-service";
 import { ADMIN_SESSION_COOKIE, adminSessionOptions, createSessionToken, getAdminSession, isAuthConfigured, verifyCredentials } from "@/features/auth/server/session";
 
 export type LoginState = {
@@ -14,6 +15,9 @@ export async function loginAction(
   _previousState: LoginState,
   formData: FormData,
 ): Promise<LoginState> {
+  if (!isDataServiceOnline("admin")) {
+    return { error: "The admin panel is paused while the database is being moved." };
+  }
   if (!isAuthConfigured()) {
     return { error: "Admin login is not configured on the server." };
   }
@@ -42,7 +46,7 @@ export async function loginAction(
 }
 
 export async function logoutAction() {
-  const session = await getAdminSession();
+  const session = await getAdminSession("admin");
   if (!session) return;
 
   const cookieStore = await cookies();

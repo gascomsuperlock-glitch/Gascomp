@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { test } from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 const state = { calls:0 };
 globalThis.careRouteTest = state;
+resolveAppModules();
 const hooks = registerHooks({resolve(s,c,n) {
   if (s === 'server-only') return {url:'data:text/javascript,export {};',shortCircuit:true};
   if (s === './submission') return {url:'data:text/javascript,'+encodeURIComponent('export async function createCareDirectReport(form) {globalThis.careRouteTest.calls++; return {status:200,body:{success:true,reportId:form.get("ticket")}};}'),shortCircuit:true};
