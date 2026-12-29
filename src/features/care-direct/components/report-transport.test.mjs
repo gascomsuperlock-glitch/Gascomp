@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { submitReport, REPORT_CONNECTION_ERROR, REPORT_TIMEOUT_ERROR } from './report-transport.ts';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
+resolveAppModules();
+const { submitReport, REPORT_CONNECTION_ERROR, REPORT_TIMEOUT_ERROR } = await import('./report-transport.ts');
 class FakeXHR {
   upload = {}; status = 200; static current;
   constructor() { FakeXHR.current = this; }

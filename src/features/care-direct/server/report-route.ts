@@ -1,18 +1,14 @@
 import "server-only";
+import { isSameOrigin } from "@/shared/lib/request-guard";
+import { submitUploadedFiles } from "@/shared/uploads/server/uploaded-files";
 import { createCareDirectReport } from "./submission";
 
 const MAX_BODY_BYTES = 51 * 1024 * 1024;
 const response = (error: string, status: number) => Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function postCareDirectReport(request: Request) {
-  // Route Handlers do not receive Server Actions' automatic origin/body checks.
-  const origin = request.headers.get("origin");
-  let validOrigin = false;
-  try {
-    const parsed = new URL(origin ?? "");
-    validOrigin = ["http:", "https:"].includes(parsed.protocol) && parsed.origin === origin && parsed.host === (request.headers.get("host") ?? new URL(request.url).host);
-  } catch { /* Invalid origins are rejected before reading evidence. */ }
-  if (!validOrigin) return response("This request could not be verified. Reload the page and try again.", 403);
+  // Invalid origins are rejected before reading evidence.
+  if (!isSameOrigin(request)) return response("This request could not be verified. Reload the page and try again.", 403);
   const contentType = request.headers.get("content-type") ?? "";
   if (!contentType.startsWith("multipart/form-data;")) return response("The submission could not be processed.", 415);
   if (Number(request.headers.get("content-length")) > MAX_BODY_BYTES) return response("The submission is too large. Check the evidence file sizes.", 413);
@@ -41,7 +37,7 @@ export async function postCareDirectReport(request: Request) {
     const body = new Blob(chunks as BlobPart[]);
     // Blob.type lowercases values; multipart boundary tokens are case-sensitive.
     const formData = await new Response(body, { headers: { "Content-Type": contentType } }).formData();
-    const result = await createCareDirectReport(formData);
+    const result = await submitUploadedFiles("care-direct", formData, ["video"], MAX_BODY_BYTES, createCareDirectReport);
     return Response.json(result.body, { status: result.status, headers: { "Cache-Control": "no-store" } });
   } catch {
     void reader.cancel().catch(() => {});

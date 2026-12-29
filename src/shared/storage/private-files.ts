@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { mkdir, open, readdir, readFile, realpath, rename, rmdir, unlink, writeFile } from "node:fs/promises";
+import { mkdir, open, readdir, readFile, realpath, rename, rm, rmdir, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
 
@@ -99,4 +99,36 @@ export async function readPrivateFile(key: string, size: number, range: { start:
     await handle.close().catch(() => {});
     throw error;
   }
+}
+
+// For small temporary files that are read whole. Returns null when the file is missing.
+export async function readPrivateBytes(key: string) {
+  try { return await readFile(resolveKey(await openRoot(), key)); }
+  catch (error) { if (missing(error)) return null; throw error; }
+}
+
+// Lists the folders directly inside `parent` with the sizes of their files.
+export async function listPrivateFolders(parent: string) {
+  if (!KEY_PART.test(parent)) throw new Error("Invalid private folder.");
+  const root = path.join(await openRoot(), parent);
+  const folders: { name: string; createdAt: number; changedAt: number; sizes: number[] }[] = [];
+  let entries;
+  try { entries = await readdir(root, { withFileTypes: true }); } catch (error) { if (missing(error)) return folders; throw error; }
+  for (const entry of entries) {
+    const { name } = entry;
+    if (!entry.isDirectory() || !KEY_PART.test(name)) continue; // Not created by this app.
+    const folder = path.join(root, name);
+    try {
+      const { birthtimeMs, mtimeMs } = await stat(folder);
+      const files = await readdir(folder);
+      const sizes = await Promise.all(files.map(async (file) => (await stat(path.join(folder, file))).size));
+      folders.push({ name, createdAt: birthtimeMs || mtimeMs, changedAt: mtimeMs, sizes });
+    } catch (error) { if (!missing(error)) throw error; } // Finished uploads disappear meanwhile.
+  }
+  return folders;
+}
+
+// Deletes one folder with everything in it. Only for temporary files.
+export async function removePrivateFolder(parent: string, name: string) {
+  await rm(resolveKey(await openRoot(), `${parent}/${name}`), { recursive: true, force: true });
 }

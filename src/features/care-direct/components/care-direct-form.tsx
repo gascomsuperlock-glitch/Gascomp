@@ -15,7 +15,7 @@ import { REPORT_CONNECTION_ERROR, submitReport, type ReportProgress, type Report
 
 const inputClass = "mt-2 min-h-12 w-full rounded-xl border border-[#021b40]/20 bg-white px-4 py-3 text-base outline-none focus:border-[#0035b9] focus:ring-2 focus:ring-[#0035b9]/20 disabled:bg-slate-50";
 
-export function CareDirectForm() {
+export function CareDirectForm({ uploadInParts = false }: { uploadInParts?: boolean }) {
   const { language } = useLanguage();
   const { content, hydrated } = useContent();
   const copy = careDirectCopy[language];
@@ -112,7 +112,7 @@ export function CareDirectForm() {
       setLocked(true);
       const abort = new AbortController();
       controller.current = abort;
-      const response = await submitReport(snapshot.current, setProgress, abort.signal);
+      const response = await submitReport(snapshot.current, setProgress, abort.signal, uploadInParts);
       if (!mounted.current) return;
       if (response.success) { setTicketData(snapshot.current); setTicketOrigin(window.location.origin); }
       setResult(response);

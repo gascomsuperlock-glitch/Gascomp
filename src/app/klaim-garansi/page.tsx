@@ -2,7 +2,9 @@ import { connection } from "next/server";
 import type { Metadata } from "next";
 import { WarrantyClaimPage as WarrantyClaimPageContent } from "@/features/warranty/components/warranty-claim-page";
 import { DataServiceUnavailable } from "@/features/catalog/components/data-service-unavailable";
+import { isMysqlService } from "@/shared/lib/data-service";
 import { isPublicIntakeOpen } from "@/shared/storage/public-intake";
+import { startUploadCleanup } from "@/shared/uploads/server/part-store";
 
 export const metadata: Metadata = {
   title: "Warranty Claim",
@@ -21,5 +23,7 @@ export default async function WarrantyClaimPage({
   await connection();
   if (!(await isPublicIntakeOpen("warranty"))) return <DataServiceUnavailable productName={defaultProduct || undefined} />;
 
-  return <WarrantyClaimPageContent defaultProduct={defaultProduct} defaultSku={defaultSku} />;
+  const uploadInParts = isMysqlService();
+  if (uploadInParts) startUploadCleanup();
+  return <WarrantyClaimPageContent defaultProduct={defaultProduct} defaultSku={defaultSku} uploadInParts={uploadInParts} />;
 }

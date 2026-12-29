@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { submitClaim, CLAIM_CONNECTION_ERROR, CLAIM_TIMEOUT_ERROR } from './claim-transport.ts';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
+resolveAppModules();
+const { submitClaim, CLAIM_CONNECTION_ERROR, CLAIM_TIMEOUT_ERROR } = await import('./claim-transport.ts');
 class FakeXHR {
   upload = {};
   status = 200;

@@ -33,9 +33,11 @@ const fileClass = "mt-2 block w-full cursor-pointer rounded-xl border border-das
 export function WarrantyClaimForm({
   defaultProduct,
   defaultSku,
+  uploadInParts = false,
 }: {
   defaultProduct: string;
   defaultSku: string;
+  uploadInParts?: boolean;
 }) {
   const { language } = useLanguage();
   const copy = dictionaries[language].warranty;
@@ -111,7 +113,7 @@ export function WarrantyClaimForm({
       if (preparedVideo.current && preparedVideo.current.source === selectedVideo) {
         formData.set("damageVideo", preparedVideo.current.result.file);
       }
-      const result = await submitClaim(formData, setProgress);
+      const result = await submitClaim(formData, setProgress, uploadInParts);
       if (epoch !== submissionEpoch.current) return;
       if (!result.success || !result.ticketId) {
         setState(result);
