@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function CareDirectPage() {
   await connection();
-  if (!(await isPublicIntakeOpen("care-direct"))) return <DataServiceUnavailable />;
+  if (!(await isPublicIntakeOpen())) return <DataServiceUnavailable />;
   const uploadInParts = isMysqlService();
   if (uploadInParts) startUploadCleanup();
   return <CareDirectForm uploadInParts={uploadInParts} />;

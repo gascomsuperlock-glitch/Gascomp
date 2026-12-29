@@ -81,16 +81,13 @@ test("no Supabase client is created offline even when the URL and keys are set",
   assert.equal(state.clients, 2);
 });
 
-test("MySQL serves only the features that moved to it", async () => {
+test("MySQL serves every feature and never opens Supabase", async () => {
   process.env.GASCOMP_DATA_SERVICE = "mysql";
   assert.equal(isMysqlService(), true);
-  assert.equal(isDataServiceOnline(), false);
-  for (const feature of ["admin", "warranty", "care-direct"]) assert.equal(isDataServiceOnline(feature), true, feature);
-  const handler = () => new Response("handled");
-  assert.equal((await whenDataServiceOnline(handler)()).status, 503);
-  assert.equal((await whenDataServiceOnline(handler, "warranty")()).status, 200);
+  assert.equal(isDataServiceOnline(), true);
+  assert.equal((await whenDataServiceOnline(() => new Response("handled"))()).status, 200);
   assert.equal(supabase.isSupabaseConfigured(), false);
   assert.equal(supabase.createAdminSupabaseClient(), null);
   delete process.env.GASCOMP_DATA_SERVICE;
-  assert.equal(isDataServiceOnline("warranty"), false);
+  assert.equal(isDataServiceOnline(), false);
 });

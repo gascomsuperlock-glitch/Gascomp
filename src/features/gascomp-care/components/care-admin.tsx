@@ -11,7 +11,7 @@ import { CareCoverageAdmin } from "./care-coverage-admin";
 const button = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 text-sm font-bold transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0035b9]";
 const input = "mt-1 min-h-11 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0035b9]";
 const errors: Record<string, string> = {
-  unavailable: "GascompCare is unavailable. Check the Supabase configuration and migration, then retry.",
+  unavailable: "GascompCare could not reach the database. Retry in a moment. If it continues, check the server log.",
   unauthorized: "Your admin session has expired. Sign in again.",
   invalidInput: "Check the member details and try again.",
   duplicateUsername: "That username is already in use. Choose another username.",

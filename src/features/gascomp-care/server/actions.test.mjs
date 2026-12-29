@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { beforeEach, test } from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 
 const state = { admin: false, headers: new Headers(), cookie: undefined, writes: [], queries: [], rpcCalls: [], results: [], rpcResults: [], configured: true };
 const db = {
@@ -22,6 +23,7 @@ const db = {
 };
 globalThis.careActionTest = { state, db };
 const mock = source => ({ url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true });
+resolveAppModules();
 const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier === 'server-only') return mock('export {};');
   if (specifier === '@/shared/lib/session-cookie') return mock('export const getSessionCookieSecurity = async () => true;');
@@ -30,7 +32,7 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
     export const cookies = async () => ({ get: () => ({value: globalThis.careActionTest.state.cookie}), set: (...args) => {globalThis.careActionTest.state.writes.push(args); globalThis.careActionTest.state.cookie=args[1];} });
   `);
   if (specifier === 'next/navigation') return mock('export const redirect = path => {throw new Error(`REDIRECT:${path}`)};');
-  if (specifier === '@/shared/lib/data-service') return mock('export const isDataServiceOnline = () => true;');
+  if (specifier === '@/shared/lib/data-service') return mock('export const isDataServiceOnline = () => true; export const isMysqlService = () => false;');
   if (specifier === '@/features/auth/server/session') return mock('export const getAdminSession = async () => globalThis.careActionTest.state.admin;');
   if (specifier === '@/shared/integrations/supabase/server') return mock('export const createAdminSupabaseClient = () => globalThis.careActionTest.state.configured ? globalThis.careActionTest.db : null;');
   if (specifier.startsWith('./') && context.parentURL?.includes('/gascomp-care/server/') && !specifier.endsWith('.ts') && !specifier.endsWith('.mjs')) return next(`${specifier}.ts`, context);
@@ -65,15 +67,21 @@ test('member and admin mutation endpoints reject missing or foreign origins befo
   assert.equal(state.queries.length, 0);
   assert.equal(state.rpcCalls.length, 0);
 });
-test('request IP uses a validated final proxy hop and unknown fallback', async () => {
+test('request IP uses a validated final proxy hop; a shared or missing address identifies nobody', async (t) => {
+  const warning = t.mock.method(console, 'warn', () => {});
   state.headers.set('x-forwarded-for', 'spoofed, 198.51.100.8');
   assert.equal(await careRequestIpKey(), hashCareToken('198.51.100.8'));
   state.headers.set('x-forwarded-for', '2001:db8::1');
   assert.equal(await careRequestIpKey(), hashCareToken('2001:db8::1'));
-  state.headers.set('x-forwarded-for', 'arbitrary-attacker-key');
-  assert.equal(await careRequestIpKey(), hashCareToken('unknown'));
+  state.headers.set('x-forwarded-for', '::ffff:198.51.100.8');
+  assert.equal(await careRequestIpKey(), hashCareToken('198.51.100.8'));
+  for (const address of ['arbitrary-attacker-key', '127.0.0.1', '::1', '::ffff:127.0.0.1', '198.51.100.8, 10.1.2.3', '172.20.0.1', '192.168.1.1', '100.64.0.9', 'fd00::1', 'fe80::1']) {
+    state.headers.set('x-forwarded-for', address);
+    assert.equal(await careRequestIpKey(), null, address);
+  }
   state.headers.delete('x-forwarded-for');
-  assert.equal(await careRequestIpKey(), hashCareToken('unknown'));
+  assert.equal(await careRequestIpKey(), null);
+  assert.equal(warning.mock.callCount(), 1);
 });
 test('admin session is required to create, list, and reset accounts even through direct action calls', async () => {
   assert.equal((await create({}, form({}))).error, 'unauthorized');

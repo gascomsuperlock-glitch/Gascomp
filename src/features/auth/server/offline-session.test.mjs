@@ -55,12 +55,11 @@ test("correct credentials create a session only while the database is online", a
   assert.equal(state.writes, 1);
 });
 
-test("on MySQL a session exists only for callers that name a moved feature", async () => {
+test("on MySQL a signed session is accepted and a forged one is not", async () => {
   state.cookie = createSessionToken(settings.GASCOMP_ADMIN_USERNAME);
   process.env.GASCOMP_DATA_SERVICE = "mysql";
-  assert.equal(await getAdminSession(), null);
-  for (const feature of ["admin", "warranty", "care-direct"]) assert.equal((await getAdminSession(feature))?.username, settings.GASCOMP_ADMIN_USERNAME, feature);
+  assert.equal((await getAdminSession())?.username, settings.GASCOMP_ADMIN_USERNAME);
   state.cookie = "forged.token";
-  assert.equal(await getAdminSession("warranty"), null);
+  assert.equal(await getAdminSession(), null);
   assert.ok((await loginAction({}, credentials())).redirectTo);
 });

@@ -20,14 +20,14 @@ const FORMS_CLOSED = "The public warranty and CareDirect forms are still closed.
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ ticket?: string | string[] }> }) {
   await connection();
-  if (!isDataServiceOnline("admin")) return <AdminDataUnavailable />;
+  if (!isDataServiceOnline()) return <AdminDataUnavailable />;
   // The layout renders alongside this page, so its redirect does not keep this data from being sent.
-  if (!(await getAdminSession("admin"))) redirect("/admin/login");
+  if (!(await getAdminSession())) redirect("/admin/login");
   const ticketId = parseTicketId((await searchParams).ticket);
   const publicBaseUrl = getPublicBaseUrl();
   const [loaded, intakeOpen, ticketResult] = await Promise.all([
     loadAdminSiteContent(),
-    isPublicIntakeOpen("warranty"),
+    isPublicIntakeOpen(),
     listWarrantyTickets().then(
       (tickets) => ({ tickets, error: undefined }),
       (error: unknown) => {

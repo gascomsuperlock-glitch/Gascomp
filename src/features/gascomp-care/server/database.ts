@@ -14,12 +14,6 @@ export function careDatabase() {
   if (!db) throw new Error("unavailable");
   return db;
 }
-export async function getCareAvailability(): Promise<boolean> {
-  try {
-    const { data, error } = await careDatabase().rpc("care_schema_ready");
-    return !error && data === true;
-  } catch { return false; }
-}
 export function toCareMember(row: Record<string, unknown>): CareMember {
   return {
     id: String(row.id), memberNumber: String(row.member_number), name: String(row.name),

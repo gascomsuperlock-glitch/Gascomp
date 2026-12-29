@@ -2,15 +2,16 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {registerHooks} from 'node:module';
 import {beforeEach,test} from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 const state={admin:false,token:null,writes:[],calls:[],result:{data:{messages:[],pending:false,availability:'offline',greeting:null,handoff:null},error:null}};
 globalThis.assistanceHandlerTest=state;
 const mock=source=>({url:`data:text/javascript,${encodeURIComponent(source)}`,shortCircuit:true});
+resolveAppModules();
 const hooks=registerHooks({resolve(specifier,context,next){
   if(specifier==='server-only')return mock('export {};');
   if(specifier==='next/headers')return mock('export const cookies=async()=>({get:()=>({value:globalThis.assistanceHandlerTest.token}),set:(...args)=>globalThis.assistanceHandlerTest.writes.push(args)});');
   if(specifier==='@/features/auth/server/session')return mock('export const getAdminSession=async()=>globalThis.assistanceHandlerTest.admin;');
   if(specifier==='./database')return mock('export const assistanceDatabase=()=>{if(globalThis.assistanceHandlerTest.databaseError)throw new Error(globalThis.assistanceHandlerTest.databaseError);return {rpc:async(...args)=>{globalThis.assistanceHandlerTest.calls.push(args);return globalThis.assistanceHandlerTest.result;}};};');
-  if((specifier.startsWith('./')||specifier.startsWith('../'))&&!specifier.endsWith('.ts'))return next(`${specifier}.ts`,context);
   return next(specifier,context);
 }});
 const {handleSession,handleMessages,handleWorker,handleStatus}=await import('./handlers.ts');

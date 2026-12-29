@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ContentProvider } from "@/features/catalog/components/content-provider";
 import { AssistantPanel } from "@/features/ai-assistance/components/assistant-panel";
+import { isAssistantShown } from "@/features/ai-assistance/server/visibility";
 import { FloatingWhatsappButton } from "@/features/catalog/components/floating-whatsapp-button";
 import { loadPublicSiteContent } from "@/features/catalog/server/content-store";
 import { LanguageProvider } from "@/shared/i18n/language-context";
 import { requestLanguage } from "@/shared/i18n/request-language";
-import { isDataServiceOnline } from "@/shared/lib/data-service";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const [loaded, language] = await Promise.all([loadPublicSiteContent(), requestLanguage()]);
+  const [loaded, language, assistantShown] = await Promise.all([loadPublicSiteContent(), requestLanguage(), isAssistantShown()]);
   return (
     <html lang={language} className="h-full antialiased" data-scroll-behavior="smooth">
       <body className="min-h-full flex flex-col">
         <LanguageProvider initialLanguage={language}>
           <ContentProvider initialContent={loaded.content} storageMode={loaded.storageMode}>
             {children}
-            {isDataServiceOnline() && process.env.GASCOMP_AI_ASSISTANCE_ENABLED === "true" ? <AssistantPanel /> : <FloatingWhatsappButton />}
+            {assistantShown ? <AssistantPanel /> : <FloatingWhatsappButton />}
           </ContentProvider>
         </LanguageProvider>
       </body>

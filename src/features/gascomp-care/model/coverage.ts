@@ -24,6 +24,12 @@ export function validCareDate(value: string): boolean {
   const date = new Date(`${value}T00:00:00Z`);
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
+// The last covered day: the same date `units` years later, minus one day. 29 February becomes 28 February first.
+export function careExpiry(purchaseDate: string, units: number): string {
+  const [year, month, day] = purchaseDate.split("-").map(Number);
+  const lastDayOfMonth = new Date(Date.UTC(year + units, month, 0)).getUTCDate();
+  return new Date(Date.UTC(year + units, month - 1, Math.min(day, lastDayOfMonth) - 1)).toISOString().slice(0, 10);
+}
 export function validCareId(value: string): boolean {
   return /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(value);
 }

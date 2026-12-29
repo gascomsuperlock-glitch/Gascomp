@@ -19,12 +19,12 @@ export function getVideoUrl(video: { videoUrl?: string; youtubeUrl?: string }) {
   return video.videoUrl ?? video.youtubeUrl ?? "";
 }
 
-// Media bundled with the site by scripts/catalog/build-catalog-snapshot.mjs.
-const BUNDLED_VIDEO = /^\/catalog-media\/product-videos\/(?:[\w-]+\/)*[\w-]+\.(?:mp4|webm)$/;
+// Media bundled with the site by scripts/catalog/build-catalog-snapshot.mjs, and videos uploaded in the admin panel.
+const OWN_VIDEO = /^\/(?:catalog-media\/product-videos|catalog-files\/products)\/(?:[\w-]+\/)*[\w-]+\.(?:mp4|webm)$/;
 
 export function parseVideoSource(value: string): VideoSource | null {
   const bundled = value.trim();
-  if (BUNDLED_VIDEO.test(bundled)) return { provider: "file", kind: "video", url: bundled, playbackUrl: bundled };
+  if (OWN_VIDEO.test(bundled)) return { provider: "file", kind: "video", url: bundled, playbackUrl: bundled };
   try {
     const url = new URL(value.trim());
     if (url.protocol !== "https:" || url.username || url.password || url.port) return null;

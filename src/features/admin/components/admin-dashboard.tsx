@@ -33,8 +33,8 @@ import { IssuesEditor } from "@/features/catalog/components/issues-editor";
 import { SettingsEditor } from "@/features/catalog/components/settings-editor";
 import { ContentEditorNavigation } from "@/features/admin/components/content-editor-navigation";
 
-// Shown while the catalog comes from the bundled snapshot: it cannot be saved, and the other sections have no database yet.
-const SNAPSHOT_VIEWS: readonly MainView[] = ["tickets", "care-direct"];
+// Shown while the catalog could not be read from the database, so it cannot be edited.
+const VIEWS_WITHOUT_CATALOG: readonly MainView[] = ["tickets", "resolution", "care-direct", "care", "service-centers", "ai-assistance"];
 
 export function AdminDashboard({ initialTicketId, initialTickets = [], backendError, ticketError, publicBaseUrl }: { initialTicketId?: string; initialTickets?: WarrantyTicket[]; backendError?: string; ticketError?: string; publicBaseUrl?: string }) {
   const { content, updateContent, saveContent, cancelContent, resetContent, storageMode, saveState, hasUnsavedChanges, saveError } = useContent();
@@ -151,7 +151,7 @@ export function AdminDashboard({ initialTicketId, initialTickets = [], backendEr
 
   return (
     <div className="min-h-screen bg-[#f4f3ef] text-[#2c3038]">
-      <AdminSidebar view={view} views={catalogLocked ? SNAPSHOT_VIEWS : undefined} setView={setView} open={sidebarOpen} close={() => setSidebarOpen(false)} />
+      <AdminSidebar view={view} views={catalogLocked ? VIEWS_WITHOUT_CATALOG : undefined} setView={setView} open={sidebarOpen} close={() => setSidebarOpen(false)} />
 
       <div className="lg:pl-[244px]">
         <header className="sticky top-0 z-30 flex min-h-[68px] flex-wrap items-center justify-between gap-3 border-b border-[#2c3038]/8 bg-white/95 px-4 py-3 backdrop-blur-xl sm:h-[68px] sm:flex-nowrap sm:px-7 sm:py-0">
@@ -163,7 +163,7 @@ export function AdminDashboard({ initialTicketId, initialTickets = [], backendEr
             </div>
           </div>
           <div className="flex items-center gap-1 sm:gap-2">
-            <span aria-live="polite" className={`${hideCatalogControls ? "hidden" : "hidden sm:flex"} items-center gap-1.5 text-[10px] font-bold transition ${saveState === "error" ? "text-[#b33b31]" : hasUnsavedChanges ? "text-[#9a6a2f]" : saveState === "saved" ? "text-[#3f8759]" : "text-[#90979b]"}`}>{!hasUnsavedChanges && saveState === "saved" ? <Check className="size-3.5" /> : <Save className="size-3.5" />}{saveState === "saving" ? "Saving changes..." : saveState === "error" ? "Save failed" : hasUnsavedChanges ? "Unsaved changes" : saveState === "saved" ? "Changes saved" : storageMode === "supabase" ? "Supabase active" : "Local storage ready"}</span>
+            <span aria-live="polite" className={`${hideCatalogControls ? "hidden" : "hidden sm:flex"} items-center gap-1.5 text-[10px] font-bold transition ${saveState === "error" ? "text-[#b33b31]" : hasUnsavedChanges ? "text-[#9a6a2f]" : saveState === "saved" ? "text-[#3f8759]" : "text-[#90979b]"}`}>{!hasUnsavedChanges && saveState === "saved" ? <Check className="size-3.5" /> : <Save className="size-3.5" />}{saveState === "saving" ? "Saving changes..." : saveState === "error" ? "Save failed" : hasUnsavedChanges ? "Unsaved changes" : saveState === "saved" ? "Changes saved" : storageMode === "database" ? "Database active" : "Local storage ready"}</span>
             <WarrantyNotifications
               tickets={tickets}
               setTickets={setTickets}
@@ -190,9 +190,9 @@ export function AdminDashboard({ initialTicketId, initialTickets = [], backendEr
 
         <main className={`px-4 ${view === "tickets" || view === "content" ? "py-4" : "py-6"} sm:px-7 sm:py-8`}>
           <div className="mx-auto max-w-[1220px]">
-            <div className={`${view === "content" ? "mb-4 sm:mb-6" : "mb-6"} ${hideCatalogControls && !backendError ? "hidden" : compactTicketHeader && !backendError && !saveError ? "hidden sm:flex" : "flex"} items-start gap-3 rounded-2xl border ${view === "content" ? "p-3 sm:p-4" : "p-4"} text-xs leading-5 ${backendError || saveError ? "border-[#d65d50]/30 bg-[#fff0ef] text-[#a23f36]" : storageMode === "supabase" ? "border-[#79ab8a]/35 bg-[#edf8f0] text-[#3e7652]" : "border-[#e5b895]/40 bg-[#fff5ec] text-[#8c4a2d]"}`}>
+            <div className={`${view === "content" ? "mb-4 sm:mb-6" : "mb-6"} ${hideCatalogControls && !backendError ? "hidden" : compactTicketHeader && !backendError && !saveError ? "hidden sm:flex" : "flex"} items-start gap-3 rounded-2xl border ${view === "content" ? "p-3 sm:p-4" : "p-4"} text-xs leading-5 ${backendError || saveError ? "border-[#d65d50]/30 bg-[#fff0ef] text-[#a23f36]" : storageMode === "database" ? "border-[#79ab8a]/35 bg-[#edf8f0] text-[#3e7652]" : "border-[#e5b895]/40 bg-[#fff5ec] text-[#8c4a2d]"}`}>
               <MonitorPlay className="mt-0.5 size-4 shrink-0" />
-              <p>{backendError || saveError ? <><strong>{saveError ? "Save failed." : "Storage connection issue."}</strong> {saveError || backendError}</> : storageMode === "supabase" ? <><strong>Supabase connected.</strong> Changes remain in the editor until you select Save.</> : <><strong>Local mode.</strong> Changes remain in this browser and are committed only when you select Save.</>}</p>
+              <p>{backendError || saveError ? <><strong>{saveError ? "Save failed." : "Storage connection issue."}</strong> {saveError || backendError}</> : storageMode === "database" ? <><strong>Database connected.</strong> Changes remain in the editor until you select Save.</> : <><strong>Local mode.</strong> Changes remain in this browser and are committed only when you select Save.</>}</p>
             </div>
 
             {view === "overview" && (
@@ -276,7 +276,7 @@ export function AdminDashboard({ initialTicketId, initialTickets = [], backendEr
                 update={(whatsappNumber, supportHours) => {
                   updateContent((current) => ({ ...current, whatsappNumber, supportHours }));
                 }}
-                reset={resetContent}
+                reset={storageMode === "local" ? resetContent : undefined}
               />
             )}
           </div>

@@ -5,6 +5,7 @@ import { getAdminSession } from "@/features/auth/server/session";
 import type { SiteContent } from "@/features/catalog/model/types";
 import type { ContentSaveInput } from "@/features/catalog/model/content-changes";
 import { persistSiteContent } from "@/features/catalog/server/content-store";
+import { CatalogSaveError } from "@/features/catalog/server/mysql-content";
 
 export async function saveAdminContentAction(content: ContentSaveInput): Promise<
   { success: true; content: SiteContent } | { success: false; error: string }
@@ -17,7 +18,8 @@ export async function saveAdminContentAction(content: ContentSaveInput): Promise
     revalidatePath("/produk/[slug]", "page");
     return { success: true, content: savedContent };
   } catch (error) {
+    if (error instanceof CatalogSaveError) return { success: false, error: error.message, ...(error.uploadsMissing && { uploadsMissing: true }) };
     console.error("Admin content save failed", error);
-    return { success: false, error: "Changes were not saved to Supabase. Check the connection and try again." };
+    return { success: false, error: "Changes were not saved. Check the connection and try again." };
   }
 }

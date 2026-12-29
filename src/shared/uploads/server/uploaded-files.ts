@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { decodeReference, type UploadReference } from "../part-policy";
 import { readUpload, removeUpload } from "./part-store";
 
-type Result = { status: number; body: { success?: boolean; error?: string; uploadsMissing?: boolean } };
+type Result = { status: number; body: { success?: boolean; error?: string; uploadsMissing?: boolean; [detail: string]: unknown } };
 type Entry = { field: string; values: (FormDataEntryValue | UploadReference)[] };
 
 const BUSY: Result = { status: 503, body: { error: "The service is busy. Please try again shortly with the same details." } };

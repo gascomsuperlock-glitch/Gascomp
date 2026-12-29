@@ -18,7 +18,7 @@ export function ContentProvider({
 }: {
   children: ReactNode;
   initialContent?: SiteContent;
-  storageMode?: "local" | "supabase" | "static";
+  storageMode?: "local" | "database" | "static";
 }) {
   const [content, setContent] = useState<SiteContent>(initialContent);
   const [hydrated, setHydrated] = useState(storageMode !== "local");
@@ -89,7 +89,12 @@ export function ContentProvider({
     if (!hasUnsavedChanges) return true;
     const savingRevision = latestRevision.current;
 
-    if (storageMode !== "supabase") {
+    if (storageMode === "static") {
+      setSaveState("error");
+      setSaveError("The catalog cannot be edited now. Reload the page to try again.");
+      return false;
+    }
+    if (storageMode === "local") {
       setSaveState("saving");
       try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(content));

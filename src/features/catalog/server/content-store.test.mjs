@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { registerHooks } from "node:module";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { resolveAppModules } from "../../../shared/lib/test-modules.mjs";
 
 // All database writes run in disposable PostgreSQL; Storage is mocked.
 const db = new PGlite();
@@ -92,6 +93,7 @@ globalThis.catalogDiagnosticClient = {
   }) },
 };
 const mock = code => ({ url: "data:text/javascript," + encodeURIComponent(code), shortCircuit: true });
+const appModules = resolveAppModules();
 const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier === "server-only") return mock("export {};");
   if (specifier.endsWith("/integrations/supabase/server")) return mock(`
@@ -100,13 +102,12 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
     export const isSupabaseConfigured = () => true;
   `);
   if (specifier.endsWith("/model/default-content")) return mock('export const DEFAULT_CONTENT = {products:[],whatsappNumber:"",supportHours:""};');
-  if (specifier.endsWith(".json")) return { url: pathToFileURL(resolve("src", specifier.slice(2))).href, format: "json", shortCircuit: true };
-  if (specifier.startsWith("@/")) return { url: pathToFileURL(resolve("src", specifier.slice(2) + ".ts")).href, shortCircuit: true };
-  if (specifier.startsWith(".") && !/\.[a-z]+$/.test(specifier)) return next(specifier + ".ts", context);
+  if (specifier.startsWith("@/") && specifier.endsWith(".json")) return { url: pathToFileURL(resolve("src", specifier.slice(2))).href, format: "json", shortCircuit: true };
   return next(specifier, context);
 } });
 const { loadFromSupabase, persistSiteContent } = await import("./content-store.ts");
 hooks.deregister();
+appModules.deregister();
 after(async () => { delete globalThis.catalogDiagnosticClient; await db.close(); });
 
 const newProduct = (id) => ({ id, slug: id, sku: id.toUpperCase(), name: "New product", model: "", description: "", tone: "orange", published: false, archived: false, everPublished: false, variations: [], images: [], videos: [], issues: [], faqs: [] });

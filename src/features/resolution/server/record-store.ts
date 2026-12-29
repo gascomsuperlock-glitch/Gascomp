@@ -3,9 +3,11 @@ import { randomUUID } from "node:crypto";
 import { link, mkdir, readFile, readdir, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createAdminSupabaseClient } from "@/shared/integrations/supabase/server";
+import { isMysqlService } from "@/shared/lib/data-service";
 import { isResolutionRecord, sameResolutionInput } from "../model/input";
 import { RESOLUTION_ID_PATTERN } from "../model/types";
 import type { ResolutionInput, ResolutionRecord } from "../model/types";
+import { deleteMysqlRecord, insertMysqlRecord, listMysqlRecords, readMysqlRecord, updateMysqlRecord } from "./mysql-record-store";
 
 export class ResolutionConflict extends Error {}
 export type ResolutionUpdateResult =
@@ -99,11 +101,13 @@ async function listLocal(): Promise<ResolutionRecord[]> {
 }
 
 export async function listResolutionRecords(): Promise<ResolutionRecord[]> {
+  if (isMysqlService()) return (await listMysqlRecords()).sort(byCreatedDesc);
   const db = client();
   return (db ? await listRemote(db) : await listLocal()).sort(byCreatedDesc);
 }
 
 export async function listResolutionRecordsForRange(bounds: { start: string; end: string }): Promise<ResolutionRecord[]> {
+  if (isMysqlService()) return (await listMysqlRecords(bounds)).sort(byCreatedAsc);
   const db = client();
   if (db) return (await listRemote(db, bounds)).sort(byCreatedAsc);
   const start = Date.parse(bounds.start);
@@ -123,6 +127,15 @@ export async function createResolutionRecord(id: string, input: ResolutionInput)
     if (!sameResolutionInput(existing, input)) throw new ResolutionConflict("This record ID was already used for different details.");
     return { record: existing, created: false };
   };
+  if (isMysqlService()) {
+    try { await insertMysqlRecord(record); return { record, created: true }; }
+    catch (failure) {
+      // A duplicate key or lost response may mean this very request already committed.
+      let existing: ResolutionRecord | null;
+      try { existing = await readMysqlRecord(id); } catch { throw failure; }
+      return accept(existing, failure);
+    }
+  }
   const db = client();
   if (db) {
     let failure: unknown;
@@ -159,6 +172,17 @@ export async function updateResolutionRecord(id: string, expectedVersion: number
     if (existing.version === expectedVersion + 1 && sameResolutionInput(existing, input)) return { status: "updated", record: existing };
     return { status: "conflict", record: existing };
   };
+  if (isMysqlService()) {
+    let failure: unknown;
+    try {
+      const record = await updateMysqlRecord(id, expectedVersion, input, now);
+      if (record) return { status: "updated", record };
+    } catch (error) { failure = error; }
+    let result: ResolutionUpdateResult;
+    try { result = classify(await readMysqlRecord(id)); } catch (error) { throw failure ?? error; }
+    if (failure && result.status !== "updated") throw failure;
+    return result;
+  }
   const db = client();
   if (db) {
     let failure: unknown;
@@ -189,6 +213,7 @@ export async function updateResolutionRecord(id: string, expectedVersion: number
 
 export async function deleteResolutionRecord(id: string): Promise<void> {
   if (!validId(id)) return;
+  if (isMysqlService()) return deleteMysqlRecord(id);
   const db = client();
   if (db) {
     const { error } = await db.from(TABLE).delete().eq("id", id);

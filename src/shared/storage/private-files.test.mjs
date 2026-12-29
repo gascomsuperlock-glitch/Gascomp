@@ -73,46 +73,46 @@ test("a key cannot leave its folder", async () => {
 test("public forms open only after files from an earlier deployment are found", async () => {
   await build("build-one");
   const first = await start();
-  assert.equal(await first.isPublicIntakeOpen("warranty"), false);
-  assert.equal(await first.isPublicIntakeOpen("warranty"), false);
-  assert.equal(await (await start()).isPublicIntakeOpen("warranty"), false, "a restart of the same build proves nothing");
+  assert.equal(await first.isPublicIntakeOpen(), false);
+  assert.equal(await first.isPublicIntakeOpen(), false);
+  assert.equal(await (await start()).isPublicIntakeOpen(), false, "a restart of the same build proves nothing");
   await build("build-two");
   const second = await start();
-  assert.equal(await second.isPublicIntakeOpen("warranty"), true);
-  assert.equal(await second.isPublicIntakeOpen("care-direct"), true);
+  assert.equal(await second.isPublicIntakeOpen(), true);
+  assert.equal(await second.isPublicIntakeOpen(), true);
 });
 
 test("an old process does not restore its marker after the folder is wiped", async () => {
   await build("build-one");
   const old = await start();
-  await old.isPublicIntakeOpen("warranty");
+  await old.isPublicIntakeOpen();
   await rm(root, { recursive: true });
-  assert.equal(await old.isPublicIntakeOpen("warranty"), false);
+  assert.equal(await old.isPublicIntakeOpen(), false);
   await build("build-two");
-  assert.equal(await (await start()).isPublicIntakeOpen("warranty"), false);
+  assert.equal(await (await start()).isPublicIntakeOpen(), false);
 });
 
 test("public forms stay closed when the folder is lost, misconfigured or the service is offline", async () => {
   await build("build-one");
-  await (await start()).isPublicIntakeOpen("warranty");
+  await (await start()).isPublicIntakeOpen();
   await rm(root, { recursive: true });
   await build("build-two");
-  assert.equal(await (await start()).isPublicIntakeOpen("warranty"), false);
+  assert.equal(await (await start()).isPublicIntakeOpen(), false);
   await build("build-three");
   process.env.GASCOMP_FILES_DIR = "";
-  assert.equal(await (await start()).isPublicIntakeOpen("warranty"), false);
+  assert.equal(await (await start()).isPublicIntakeOpen(), false);
   process.env.GASCOMP_FILES_DIR = root;
   delete process.env.GASCOMP_DATA_SERVICE;
-  assert.equal(await (await start()).isPublicIntakeOpen("warranty"), false);
+  assert.equal(await (await start()).isPublicIntakeOpen(), false);
   process.env.GASCOMP_DATA_SERVICE = "supabase";
-  assert.equal(await (await start()).isPublicIntakeOpen("warranty"), true);
+  assert.equal(await (await start()).isPublicIntakeOpen(), true);
 });
 
 test("a closed form answers without reading the submission", async () => {
   await build("build-one");
   const { whenPublicIntakeOpen } = await start();
   let calls = 0;
-  const route = whenPublicIntakeOpen("warranty", () => { calls++; return new Response("saved"); });
+  const route = whenPublicIntakeOpen(() => { calls++; return new Response("saved"); });
   const request = new Request("https://example.test/claims", { method: "POST", body: "private claim" });
   assert.equal((await route(request)).status, 503);
   assert.deepEqual([calls, request.bodyUsed], [0, false]);

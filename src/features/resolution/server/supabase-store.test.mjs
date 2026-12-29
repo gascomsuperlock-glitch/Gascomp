@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { test } from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 
 const state = { rows: new Map(), calls: [], insertError: null, loseInsert: false, loseUpdate: false, readFails: false, deleteError: null, clientArgs: [] };
 
@@ -68,6 +69,7 @@ const client = {
 };
 globalThis.resolutionStoreClient = (fetchImplementation) => { state.clientArgs.push(fetchImplementation); return client; };
 
+resolveAppModules();
 const hooks = registerHooks({
   resolve(specifier, context, next) {
     if (specifier === 'server-only') return { url: 'data:text/javascript,export {};', shortCircuit: true };

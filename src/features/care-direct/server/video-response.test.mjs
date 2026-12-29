@@ -1,11 +1,8 @@
 import assert from "node:assert/strict";
-import { registerHooks } from "node:module";
 import { test } from "node:test";
+import { resolveAppModules } from "../../../shared/lib/test-modules.mjs";
 
-const hooks = registerHooks({ resolve(specifier, context, nextResolve) {
-  if (specifier === "server-only") return { url: "data:text/javascript,export {};", shortCircuit: true };
-  return nextResolve(specifier, context);
-} });
+const hooks = resolveAppModules();
 const { evidenceResponse } = await import("./video-response.ts");
 hooks.deregister();
 const evidence = { bytes: new Uint8Array([0, 1, 2, 3, 4, 5]), name: "issue.mov", mimeType: "video/quicktime" };

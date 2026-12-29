@@ -8,12 +8,14 @@ import { isDataServiceOnline, isMysqlService } from "@/shared/lib/data-service";
 import { jsonArray, type Row, text, statusFromProduct, mapProduct } from "@/features/catalog/model/product-mappers";
 
 import { videoRecords } from "@/features/catalog/model/video-records";
-import { getVideoUrl, parseVideoSource } from "@/features/catalog/model/video-source";
+import { assertContent } from "@/features/catalog/model/content-rules";
+import { loadMysqlPublicContent, readMysqlContent, saveMysqlContent } from "@/features/catalog/server/mysql-content";
 
 import { uploadNewImages } from "@/features/catalog/server/product-images";
 import { applyContentChanges, isContentChanges, type ContentSaveInput } from "@/features/catalog/model/content-changes";
 
-export type StorageMode = "local" | "supabase" | "static";
+// "database" can be edited, "local" is kept in this browser only, and "static" is read-only.
+export type StorageMode = "local" | "database" | "static";
 
 export type LoadedSiteContent = {
   content: SiteContent;
@@ -84,6 +86,7 @@ const CATALOG_SNAPSHOT = snapshot as SiteContent;
 
 export async function loadPublicSiteContent(): Promise<LoadedSiteContent> {
   if (!isDataServiceOnline()) return { content: CATALOG_SNAPSHOT, storageMode: "static" };
+  if (isMysqlService()) return { content: await loadMysqlPublicContent(), storageMode: "static" };
   if (!isSupabaseConfigured()) return { content: DEFAULT_CONTENT, storageMode: "local" };
   try {
     return { content: await loadFromSupabase(false), storageMode: "static" };
@@ -94,31 +97,19 @@ export async function loadPublicSiteContent(): Promise<LoadedSiteContent> {
 }
 
 export async function loadAdminSiteContent(): Promise<LoadedSiteContent> {
-  // The catalog has not moved to MySQL yet, so the admin panel shows it without editing.
-  if (isMysqlService()) return { content: CATALOG_SNAPSHOT, storageMode: "static" };
+  if (isMysqlService()) {
+    try { return { content: await readMysqlContent(), storageMode: "database" }; }
+    catch (error) {
+      console.error("MySQL admin content load failed", { code: (error as { code?: string } | null)?.code });
+      return { content: CATALOG_SNAPSHOT, storageMode: "static", error: "The catalog could not be loaded from the database, so it cannot be edited now. Reload the page to try again." };
+    }
+  }
   if (!isSupabaseConfigured()) return { content: DEFAULT_CONTENT, storageMode: "local" };
   try {
-    return { content: await loadFromSupabase(true), storageMode: "supabase" };
+    return { content: await loadFromSupabase(true), storageMode: "database" };
   } catch (error) {
     console.error("Supabase admin content load failed", error);
     return { content: DEFAULT_CONTENT, storageMode: "local", error: "The Supabase connection failed. Temporary changes are stored in this browser." };
-  }
-}
-
-export function assertContent(content: SiteContent) {
-  if (!content || !Array.isArray(content.products) || content.products.length > 5000) throw new Error("Content data is invalid.");
-  const ids = new Set<string>();
-  const slugs = new Set<string>();
-  for (const product of content.products) {
-    if (!product.id || !product.slug || !product.sku || !product.name) throw new Error("A product is missing required identity fields.");
-    if (ids.has(product.id) || slugs.has(product.slug)) throw new Error("A product ID or URL is duplicated.");
-    if (product.images.length > 6 || product.videos.length > 50 || product.faqs.length > 100) throw new Error(`Content for ${product.sku} exceeds the allowed limits.`);
-    for (const video of product.videos) {
-      const url = getVideoUrl(video);
-      if (url && !parseVideoSource(url)) throw new Error(`A tutorial for ${product.sku} has an unsupported video URL.`);
-    }
-    ids.add(product.id);
-    slugs.add(product.slug);
   }
 }
 
@@ -199,7 +190,11 @@ async function loadAdminSaveSnapshot(client: ReturnType<typeof createAdminSupaba
   };
 }
 
+// Reads what is stored, never a fallback, so a save can be confirmed with it.
+export const loadStoredContent = (): Promise<SiteContent> => isMysqlService() ? readMysqlContent() : loadFromSupabase(true);
+
 export async function persistSiteContent(requested: ContentSaveInput): Promise<SiteContent> {
+  if (isMysqlService()) return saveMysqlContent(requested);
   const changes = isContentChanges(requested) ? requested : null;
   if (!changes) assertContent(requested as SiteContent);
   const client = createAdminSupabaseClient();

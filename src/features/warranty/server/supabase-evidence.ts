@@ -1,6 +1,7 @@
 import "server-only";
 import { createAdminSupabaseClient } from "@/shared/integrations/supabase/server";
-import { byteRange, evidenceHeaders } from "./evidence-response";
+import { byteRange } from "@/shared/lib/byte-range";
+import { evidenceHeaders } from "./evidence-response";
 
 const MAX_EVIDENCE_BYTES = 50 * 1024 * 1024;
 

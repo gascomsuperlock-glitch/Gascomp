@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { mkdir, open, readdir, readFile, realpath, rename, rm, rmdir, stat, unlink, writeFile } from "node:fs/promises";
+import { mkdir, open, readdir, readFile, realpath, rename, rm, rmdir, stat, unlink, utimes, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
 
@@ -105,6 +105,40 @@ export async function readPrivateFile(key: string, size: number, range: { start:
 export async function readPrivateBytes(key: string) {
   try { return await readFile(resolveKey(await openRoot(), key)); }
   catch (error) { if (missing(error)) return null; throw error; }
+}
+
+// Returns null when the file is missing.
+export async function privateFileInfo(key: string) {
+  try {
+    const info = await stat(resolveKey(await openRoot(), key));
+    return info.isFile() ? { size: info.size, changedAt: info.mtimeMs } : null;
+  } catch (error) { if (missing(error)) return null; throw error; }
+}
+
+// Marks files as changed now, which postpones their removal as unused files.
+export async function touchPrivateFiles(keys: string[]) {
+  const root = await openRoot();
+  const now = new Date();
+  for (const key of keys) {
+    try { await utimes(resolveKey(root, key), now, now); } catch (error) { if (!missing(error)) throw error; }
+  }
+}
+
+// Lists every complete file below `parent`, with keys that the other functions accept.
+export async function listPrivateFiles(parent: string) {
+  if (!KEY_PART.test(parent)) throw new Error("Invalid private folder.");
+  const root = await openRoot();
+  const files: { key: string; changedAt: number }[] = [];
+  let entries;
+  try { entries = await readdir(path.join(root, parent), { recursive: true, withFileTypes: true }); } catch (error) { if (missing(error)) return files; throw error; }
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    const key = path.relative(root, path.join(entry.parentPath, entry.name)).split(path.sep).join("/");
+    if (!key.split("/").every((part) => KEY_PART.test(part))) continue; // A file that is still being written.
+    const info = await privateFileInfo(key);
+    if (info) files.push({ key, changedAt: info.changedAt });
+  }
+  return files;
 }
 
 // Lists the folders directly inside `parent` with the sizes of their files.

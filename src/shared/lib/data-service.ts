@@ -1,8 +1,5 @@
-// "supabase" serves every feature. "mysql" serves only the features moved to it, so callers name
-// their feature; a call without one stays closed there. Unset means offline: the public catalog
-// comes from the bundled snapshot and no database request is made.
-export type MysqlFeature = "admin" | "warranty" | "care-direct";
-
+// "mysql" and "supabase" serve every feature. Unset means offline: the public catalog comes from the
+// bundled snapshot and no database request is made.
 function selectedService() {
   const value = process.env.GASCOMP_DATA_SERVICE?.trim();
   return value === "supabase" || value === "mysql" ? value : null;
@@ -12,9 +9,12 @@ export function isMysqlService() {
   return selectedService() === "mysql";
 }
 
-export function isDataServiceOnline(feature?: MysqlFeature) {
-  const service = selectedService();
-  return service === "supabase" || (service === "mysql" && feature !== undefined);
+export function isSupabaseService() {
+  return selectedService() === "supabase";
+}
+
+export function isDataServiceOnline() {
+  return selectedService() !== null;
 }
 
 export function dataServiceUnavailable() {
@@ -26,8 +26,8 @@ export function dataServiceUnavailable() {
 
 // Wraps a route handler that needs the database. Offline requests are answered
 // without calling the handler, so the request body is never read.
-export function whenDataServiceOnline<Args extends unknown[]>(handler: (...args: Args) => Response | Promise<Response>, feature?: MysqlFeature) {
+export function whenDataServiceOnline<Args extends unknown[]>(handler: (...args: Args) => Response | Promise<Response>) {
   return async (...args: Args): Promise<Response> => {
-    return isDataServiceOnline(feature) ? handler(...args) : dataServiceUnavailable();
+    return isDataServiceOnline() ? handler(...args) : dataServiceUnavailable();
   };
 }

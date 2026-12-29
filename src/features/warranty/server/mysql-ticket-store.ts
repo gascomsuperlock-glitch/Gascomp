@@ -9,7 +9,8 @@ import type { WarrantyTicketInput } from "../model/input";
 import type { ExportDateBasis } from "../model/ticket-export";
 import type { WarrantyEvidence, WarrantyEvidenceKind, WarrantySolution, WarrantyTicket, WarrantyTicketStatus } from "../model/types";
 import { uploadClaimEvidence } from "./claim-storage";
-import { byteRange, evidenceHeaders } from "./evidence-response";
+import { byteRange } from "@/shared/lib/byte-range";
+import { evidenceHeaders } from "./evidence-response";
 
 // One claim per order number and SKU. The unique key also covers deleted tickets.
 export function claimKey(orderNumber: string, sku: string) {

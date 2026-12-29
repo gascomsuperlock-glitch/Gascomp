@@ -1,6 +1,6 @@
 import "server-only";
 import { getAdminSession } from "@/features/auth/server/session";
-import { loadFromSupabase } from "@/features/catalog/server/content-store";
+import { loadStoredContent } from "@/features/catalog/server/content-store";
 import { createSaveResponse } from "@/features/catalog/model/save-response";
 
 export async function handleContentReadback() {
@@ -9,7 +9,7 @@ export async function handleContentReadback() {
   }
   try {
     // Never use the admin page's local-data fallback to confirm a database write.
-    const content = await loadFromSupabase(true);
+    const content = await loadStoredContent();
     const response = createSaveResponse({ success: true, content }, 200);
     response.headers.set("Cache-Control", "private, no-store, no-transform");
     return response;

@@ -1,6 +1,7 @@
 import type { SiteContent } from "./types";
 import { savedContentMatches } from "./save-readback";
 import { applyContentChanges, createContentChanges } from "./content-changes";
+import type { uploadCatalogFile } from "./upload-catalog-file";
 import { uploadProductImages, type ImageUploadCache } from "./upload-product-images";
 
 export type SaveResult = { success: true; content: SiteContent } | { success: false; error: string };
@@ -27,9 +28,9 @@ async function verifyInterruptedSave(content: SiteContent, send: typeof fetch, e
   return { success: false, error };
 }
 
-export async function requestContentSave(content: SiteContent, send: typeof fetch = fetch, baseline?: SiteContent, imageUploads: ImageUploadCache = new Map()): Promise<SaveResult> {
+export async function requestContentSave(content: SiteContent, send: typeof fetch = fetch, baseline?: SiteContent, imageUploads: ImageUploadCache = new Map(), upload?: typeof uploadCatalogFile): Promise<SaveResult> {
   try {
-    content = await uploadProductImages(content, imageUploads, send);
+    content = await uploadProductImages(content, imageUploads, upload);
   } catch (failure) {
     const message = failure instanceof Error ? failure.message : "The image upload was interrupted.";
     return { success: false, error: `Image upload failed: ${message} Your edits are still in this tab. Retry Save after the connection recovers.` };
@@ -80,7 +81,11 @@ export async function requestContentSave(content: SiteContent, send: typeof fetc
         }
         return result;
       }
-      if (result?.success === false && typeof result.error === "string") return result;
+      if (result?.success === false && typeof result.error === "string") {
+        // The server removed a photo that was uploaded long ago, so the next Save sends it again.
+        if (result.uploadsMissing) imageUploads.clear();
+        return result;
+      }
     } catch {
       // A proxy can truncate a response after the server has saved the content.
     }

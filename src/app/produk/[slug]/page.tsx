@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { ProductHelpPage } from "@/features/catalog/components/product-help-page";
 import { getPublicProductBySlug } from "@/features/catalog/server/content-store";
 
@@ -13,6 +14,8 @@ export async function generateMetadata({ params }: PageProps<"/produk/[slug]">):
 }
 
 export default async function ProductPage({ params }: PageProps<"/produk/[slug]">) {
+  // Help content changes without a deployment, so this page is never prerendered.
+  await connection();
   const { slug } = await params;
   return <ProductHelpPage slug={slug} />;
 }

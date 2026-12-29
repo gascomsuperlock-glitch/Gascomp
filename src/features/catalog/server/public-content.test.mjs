@@ -4,10 +4,12 @@ import { registerHooks } from "node:module";
 import { after, beforeEach, test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { resolveAppModules } from "../../../shared/lib/test-modules.mjs";
 
 const state = { clients: 0 };
 globalThis.publicContentTest = state;
 const mock = (source) => ({ url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true });
+const appModules = resolveAppModules();
 const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier === "server-only") return mock("export {};");
   // Every query fails, as it does when the Supabase project no longer exists.
@@ -19,13 +21,12 @@ const hooks = registerHooks({ resolve(specifier, context, next) {
     return { from: () => query };
   };`);
   if (specifier.endsWith("/model/default-content")) return mock('export const DEFAULT_CONTENT = { products: [], whatsappNumber: "", supportHours: "" };');
-  if (specifier.endsWith(".json")) return { url: pathToFileURL(resolve("src", specifier.slice(2))).href, format: "json", shortCircuit: true };
-  if (specifier.startsWith("@/")) return { url: pathToFileURL(resolve("src", specifier.slice(2) + ".ts")).href, shortCircuit: true };
-  if (specifier.startsWith(".") && !/\.[a-z]+$/.test(specifier)) return next(specifier + ".ts", context);
+  if (specifier.startsWith("@/") && specifier.endsWith(".json")) return { url: pathToFileURL(resolve("src", specifier.slice(2))).href, format: "json", shortCircuit: true };
   return next(specifier, context);
 } });
 const { loadPublicSiteContent } = await import("./content-store.ts");
 hooks.deregister();
+appModules.deregister();
 
 const snapshot = JSON.parse(await readFile(new URL("../data/catalog-snapshot.json", import.meta.url), "utf8"));
 const keys = ["GASCOMP_DATA_SERVICE", "SUPABASE_URL", "SUPABASE_SECRET_KEY"];

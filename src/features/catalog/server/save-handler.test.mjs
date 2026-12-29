@@ -1,22 +1,24 @@
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
-import { test } from "node:test";
+import { after, test } from "node:test";
+import { resolveAppModules } from "../../../shared/lib/test-modules.mjs";
 
 const product = { id: "new", name: "New product" };
 const content = { products: [{ id: "existing", name: "Existing product" }, product], whatsappNumber: "123", supportHours: "Monday" };
 const state = { authorized: false, calls: [], result: { success: true, content } };
 globalThis.compactSaveRouteTest = state;
 const mock = (source) => ({ url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true });
+const appModules = resolveAppModules();
 const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier === "server-only") return mock("");
   if (specifier.endsWith("/auth/server/session")) return mock("export const getAdminSession = async () => globalThis.compactSaveRouteTest.authorized;");
   if (specifier.endsWith("/catalog/server/actions")) return mock("export async function saveAdminContentAction(input) { const s=globalThis.compactSaveRouteTest; s.calls.push(input); return s.result; }");
-  if (specifier.includes("/catalog/model/")) return { url: new URL(`../model/${specifier.split('/').at(-1)}.ts`, import.meta.url).href, shortCircuit: true };
-  if (specifier === "./content-changes") return { url: new URL("../model/content-changes.ts", import.meta.url).href, shortCircuit: true };
   return next(specifier, context);
 } });
 const { handleContentSave } = await import("./save-handler.ts");
 hooks.deregister();
+appModules.deregister();
+after(() => { delete process.env.GASCOMP_DATA_SERVICE; });
 const request = (body, origin="https://example.test") => new Request("https://example.test/admin/content", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(body) });
 
 test("compact saves keep origin/session checks and legacy full-content responses", async () => {
@@ -36,4 +38,16 @@ test("compact saves keep origin/session checks and legacy full-content responses
   const failed = await handleContentSave(request(changes));
   assert.equal(failed.status, 422);
   assert.deepEqual(await failed.json(), state.result);
+});
+
+test("on MySQL a save that still carries photos is refused before it is stored", async () => {
+  state.authorized = true;
+  state.result = { success: true, content };
+  const photo = { id: "photo", name: "photo.jpg", alt: "", isPrimary: true, dataUrl: `data:image/jpeg;base64,${"A".repeat(2 * 1024 * 1024)}` };
+  const changes = { mode: "changes", products: [{ ...product, images: [photo] }], removedProductIds: [], settings: {} };
+  assert.equal((await handleContentSave(request(changes))).status, 200);
+  state.calls.length = 0;
+  process.env.GASCOMP_DATA_SERVICE = "mysql";
+  assert.equal((await handleContentSave(request(changes))).status, 413);
+  assert.deepEqual(state.calls, []);
 });

@@ -30,7 +30,7 @@
     "brochure:preview": "node scripts/catalog/import-brochure-descriptions.mjs",
     "brochure:push": "node scripts/catalog/import-brochure-descriptions.mjs --apply",
     "supabase:check": "node scripts/supabase/check-supabase-connection.mjs",
-    "test:mysql": "node --test src/shared/integrations/mysql/server.test.mjs src/features/warranty/server/mysql-ticket-store.test.mjs src/features/care-direct/server/mysql-report-store.test.mjs",
+    "test:mysql": "node --test src/shared/integrations/mysql/server.test.mjs src/features/warranty/server/mysql-ticket-store.test.mjs src/features/care-direct/server/mysql-report-store.test.mjs src/features/catalog/server/mysql-content.test.mjs src/features/service-center/server/mysql-store.test.mjs src/features/resolution/server/mysql-record-store.test.mjs src/features/gascomp-care/server/mysql-store.test.mjs src/features/ai-assistance/server/mysql-command.test.mjs src/features/ai-assistance/server/visibility.test.mjs",
     "test": "node --test \"src/**/*.test.mjs\" \"scripts/**/*.test.mjs\"",
     "typecheck": "next typegen && tsc --noEmit",
     "ai:check": "scraping/.venv/bin/python -m scraping.ai_assistance.worker --check",

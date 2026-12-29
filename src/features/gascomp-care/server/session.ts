@@ -1,10 +1,10 @@
 import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { careDatabase, toCareMember } from "./database";
 import { hashCareToken } from "./password";
+import { readCareSession } from "./store";
 import type { CareMember } from "../model/types";
-export { getCareAvailability } from "./database";
+export { getCareAvailability } from "./store";
 
 export const CARE_SESSION_COOKIE = "gascomp_care_session";
 export const careSessionOptions = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/gascomp-care", maxAge: 8 * 60 * 60 };
@@ -14,9 +14,8 @@ export async function getCareSessionToken() {
 export async function getCareSession(): Promise<{ member: CareMember } | null> {
   const token = await getCareSessionToken();
   if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return null;
-  const { data, error } = await careDatabase().rpc("care_read_session", { p_token_hash: hashCareToken(token) });
-  if (error) throw new Error("unavailable");
-  return data?.length ? { member: toCareMember(data[0]) } : null;
+  const member = await readCareSession(hashCareToken(token));
+  return member ? { member } : null;
 }
 export async function requireCareMember(): Promise<CareMember> {
   const session = await getCareSession();

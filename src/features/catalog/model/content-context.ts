@@ -6,7 +6,7 @@ import type { SiteContent } from "./types";
 export type ContentContextValue = {
   content: SiteContent;
   hydrated: boolean;
-  storageMode: "local" | "supabase" | "static";
+  storageMode: "local" | "database" | "static";
   saveState: "idle" | "saving" | "saved" | "error";
   hasUnsavedChanges: boolean;
   saveError?: string;

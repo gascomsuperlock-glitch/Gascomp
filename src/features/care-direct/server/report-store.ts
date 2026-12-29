@@ -4,7 +4,8 @@ import { mkdir, readFile, writeFile, link, unlink, readdir, rename, rmdir } from
 import path from "node:path";
 import { createReadStream } from "node:fs";
 import { Readable } from "node:stream";
-import { byteRange, evidenceHeaders } from "./video-response";
+import { byteRange } from "@/shared/lib/byte-range";
+import { evidenceHeaders } from "./video-response";
 import { createAdminSupabaseClient } from "@/shared/integrations/supabase/server";
 import { isMysqlService } from "@/shared/lib/data-service";
 import { deleteMysqlReport, insertMysqlReport, listMysqlReports, readMysqlReport, readMysqlVideo, updateMysqlReport } from "./mysql-report-store";

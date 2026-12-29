@@ -19,17 +19,25 @@ registerHooks({ resolve(specifier, context, next) {
   if (specifier === "mysql2/promise" && context.parentURL !== import.meta.url) return { url: import.meta.url, shortCircuit: true };
   const target = specifier.startsWith("@/") ? new URL(specifier.slice(2), source) : specifier.startsWith(".") ? new URL(specifier, context.parentURL) : null;
   if (target && !path.extname(target.pathname) && existsSync(new URL(`${target.href}.ts`))) return { url: `${target.href}.ts`, shortCircuit: true };
+  if (specifier.startsWith("@/") && specifier.endsWith(".json")) return next(target.href, context);
   return next(specifier, context);
 } });
 
 function toSqlite(sql) {
   return sql
     .replace(/ CHARACTER SET \w+/g, "").replace(/ COLLATE \w+/g, "").replace(/\) ENGINE=.*$/s, ")")
-    .replace(/^\s*KEY .*\n/gm, "").replace(/UNIQUE KEY (\w+) \((\w+)\)/g, "CONSTRAINT $1 UNIQUE ($2)")
-    .replace(/,(\s*)\)$/, "$1)").replace(/ FOR UPDATE$/, "");
+    .replace(/^\s*KEY .*\n/gm, "").replace(/UNIQUE KEY (\w+) \(([\w, ]+)\)/g, "CONSTRAINT $1 UNIQUE ($2)")
+    .replace(/,(\s*)\)$/, "$1)").replace(/ (FOR UPDATE|LOCK IN SHARE MODE)$/, "")
+    .replace("BIGINT NOT NULL AUTO_INCREMENT", "INTEGER").replace(/^INSERT IGNORE/, "INSERT OR IGNORE");
 }
 
-const uniqueKeys = { "warranty_tickets.claim_key": "warranty_tickets_claim", "warranty_evidence.storage_path": "warranty_evidence_path" };
+// Children before their parents, so a reset works with foreign keys.
+const TABLES = ["warranty_evidence", "warranty_tickets", "care_direct_reports", "service_centers", "resolution_records", "care_claims", "care_purchases", "care_login_attempts", "care_sessions", "care_members",
+  "ai_assistance_jobs", "ai_assistance_messages", "ai_assistance_sessions", "ai_assistance_limits", "catalog_products", "catalog_settings"];
+const uniqueKeys = {
+  "warranty_tickets.claim_key": "warranty_tickets_claim", "warranty_evidence.storage_path": "warranty_evidence_path",
+  "care_members.username": "care_members_username", "care_purchases.purchase_reference": "care_purchases_reference", "care_claims.reference": "care_claims_reference",
+};
 function toMysqlError(error) {
   const column = /^UNIQUE constraint failed: (\S+)/.exec(error.message)?.[1];
   return column ? Object.assign(new Error("Duplicate entry"), { errno: 1062, sqlMessage: `Duplicate entry for key '${uniqueKeys[column] ?? "PRIMARY"}'` }) : error;
@@ -135,7 +143,10 @@ export async function resetDatabase() {
     return;
   }
   const { mysqlRun } = await import("./server.ts");
-  await mysqlRun(async (db) => { for (const table of ["warranty_evidence", "warranty_tickets", "care_direct_reports"]) await db.write(`DELETE FROM ${table}`); });
+  await mysqlRun(async (db) => {
+    for (const table of TABLES) await db.write(`DELETE FROM ${table}`);
+    await db.write("UPDATE ai_assistance_runtime SET paused = 0, knowledge_ready = 0, snapshot = NULL, snapshot_version = NULL, templates = '[]', worker_ready = 0, worker_version = NULL, heartbeat_at = NULL");
+  });
   faults.statements = [];
 }
 

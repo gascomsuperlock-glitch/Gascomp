@@ -100,7 +100,7 @@ export function VideosEditor({ product, update }: { product: Product; update: (u
       </section>}
       <p role="status" aria-live="polite" aria-atomic="true" className="mt-3 text-xs leading-5 text-[#0035b9]">{announcement}</p>
       <div className="mt-7 space-y-4" inert={draggedVideoId !== null}>
-        {product.videos.map((video, index) => <VideoEditor key={`${product.id}:${video.id}`} video={video} index={index} productId={product.id} uploadsEnabled={storageMode === "supabase"}
+        {product.videos.map((video, index) => <VideoEditor key={`${product.id}:${video.id}`} video={video} index={index} productId={product.id} uploadsEnabled={storageMode === "database"}
           update={(patch) => update((current) => ({ ...current, videos: current.videos.map((item) => item.id === video.id ? { ...item, ...patch } : item) }))}
           remove={() => update((current) => ({ ...current, videos: current.videos.filter((item) => item.id !== video.id) }))} />)}
         {product.videos.length === 0 && <AdminEmpty icon={MonitorPlay} text="No tutorial videos yet." action="Add the first video" onClick={addVideo} />}
@@ -232,7 +232,7 @@ function VideoEditor({ video, index, productId, uploadsEnabled, update, remove }
             {source?.provider === "tiktok" && <p className="mt-2 text-xs leading-5 text-[#69747b]">Use a public TikTok video. Short share links open on TikTok; paste the full /@user/video/ link for an embedded preview.</p>}
           </Field> : <div>
             <label className="block text-xs font-bold text-[#69747b]">Video file (MP4 or WebM, up to {MAX_VIDEO_MB} MB)<input type="file" accept="video/mp4,video/webm,.mp4,.webm" disabled={!uploadsEnabled || busy} onChange={(event) => { void selectFile(event.target.files?.[0]); event.target.value = ""; }} className="mt-2 block w-full min-w-0 text-xs file:mr-3 file:rounded-full file:border-0 file:bg-[#edf4ff] file:px-4 file:py-2 file:font-bold file:text-[#0035b9] disabled:opacity-50" /></label>
-            {!uploadsEnabled && <p className="mt-2 text-xs text-[#bd5236]">Connect Supabase to upload video files. Video links remain available.</p>}
+            {!uploadsEnabled && <p className="mt-2 text-xs text-[#bd5236]">Connect the database to upload video files. Video links remain available.</p>}
             {phase === "preparing" && <p role="status" className="mt-3 flex items-center gap-2 text-xs text-[#0035b9]"><ImageIcon className="size-3.5" /> Creating thumbnail choices from the video...</p>}
             {progress !== null && phase !== "preparing" && <div role="status" className="mt-3 space-y-2 text-xs"><p className="flex items-center gap-2"><Upload className="size-3" />{progress === 100 ? `Finishing ${phase} upload...` : `Uploading ${phase} ${progress}%`}</p><progress max="100" value={progress} className="h-2 w-full" /><button type="button" onClick={() => upload.current?.abort()} className="font-bold underline">Cancel upload</button></div>}
             {video.storagePath && !busy && <p className="mt-2 text-xs text-[#3e7652]">Uploaded video is ready. Select Save after changing its video or thumbnail.</p>}

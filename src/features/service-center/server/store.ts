@@ -4,14 +4,18 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createAdminSupabaseClient } from "@/shared/integrations/supabase/server";
+import { isMysqlService } from "@/shared/lib/data-service";
 import { isServiceCenterId, validateServiceCenterInput } from "../model/input";
 import type { ServiceCenter, ServiceCenterInput } from "../model/types";
+import { deleteMysqlCenter, listMysqlCenters, saveMysqlCenter } from "./mysql-store";
 
 const columns = "id,name,province_code,city,address,phone,whatsapp,hours,maps_url,latitude,longitude,active";
 const localPath = path.join(process.cwd(), ".data", "service-centers.json");
 const unavailable = "Service centers are unavailable. Please try again later.";
 const migrationRequired = "Service center storage is not ready. Apply the service center database migration before managing locations.";
 let localWriteQueue: Promise<unknown> = Promise.resolve();
+const byName = (a: ServiceCenter, b: ServiceCenter) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
+const logFailure = (operation: string, error: unknown) => console.error(`Service center ${operation} failed`, { code: (error as { code?: string } | null)?.code });
 
 function database() {
   const client = createAdminSupabaseClient();
@@ -58,8 +62,9 @@ async function writeLocal(centers: ServiceCenter[]) {
 
 export async function loadServiceCenters(activeOnly = false): Promise<{ centers: ServiceCenter[]; error?: string }> {
   try {
+    if (isMysqlService()) return { centers: (await listMysqlCenters(activeOnly)).map(fromRow).sort(byName) };
     const db = database();
-    if (!db) return { centers: (await readLocal()).filter(center => !activeOnly || center.active).sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id)) };
+    if (!db) return { centers: (await readLocal()).filter(center => !activeOnly || center.active).sort(byName) };
     const centers: ServiceCenter[] = [];
     const pageSize = 500;
     for (let offset = 0; ; offset += pageSize) {
@@ -71,8 +76,9 @@ export async function loadServiceCenters(activeOnly = false): Promise<{ centers:
       centers.push(...batch.filter(center => !activeOnly || center.active));
       if (batch.length < pageSize) break;
     }
-    return { centers: centers.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id)) };
+    return { centers: centers.sort(byName) };
   } catch (error) {
+    logFailure("read", error);
     return { centers: [], error: !activeOnly && error instanceof Error && error.message === migrationRequired ? migrationRequired : unavailable };
   }
 }
@@ -86,6 +92,10 @@ export async function saveServiceCenter(input: ServiceCenterInput): Promise<{ ce
   if (!validation.value) return { error: validation.error };
   const value = validation.value;
   try {
+    if (isMysqlService()) {
+      const center = await saveMysqlCenter(value);
+      return center ? { center } : { error: "This service center no longer exists. Reload the list and try again." };
+    }
     const db = database();
     if (db) {
       const row = { name: value.name, province_code: value.provinceCode, city: value.city, address: value.address,
@@ -108,12 +118,16 @@ export async function saveServiceCenter(input: ServiceCenterInput): Promise<{ ce
     });
     localWriteQueue = operation.catch(() => undefined);
     return await operation;
-  } catch { return { error: "The service center could not be saved. Please try again later." }; }
+  } catch (error) { logFailure("save", error); return { error: "The service center could not be saved. Please try again later." }; }
 }
 
 export async function deleteServiceCenter(id: string): Promise<{ deletedId?: string; error?: string }> {
   if (!isServiceCenterId(id)) return { error: "Invalid service center identifier." };
   try {
+    if (isMysqlService()) {
+      await deleteMysqlCenter(id);
+      return { deletedId: id };
+    }
     const db = database();
     if (db) {
       const { error } = await db.from("service_centers").delete().eq("id", id);
@@ -129,5 +143,5 @@ export async function deleteServiceCenter(id: string): Promise<{ deletedId?: str
     });
     localWriteQueue = operation.catch(() => undefined);
     return await operation;
-  } catch { return { error: "The service center could not be deleted. Please try again later." }; }
+  } catch (error) { logFailure("delete", error); return { error: "The service center could not be deleted. Please try again later." }; }
 }

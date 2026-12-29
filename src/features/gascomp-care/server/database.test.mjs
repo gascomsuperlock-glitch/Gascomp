@@ -1,19 +1,21 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { after, beforeEach, test } from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 
 const state = { online: true, primaryCalls: 0, previewCalls: 0, previewAvailable: false };
 globalThis.careDatabaseRoutingTest = state;
 const mock = source => ({ url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true });
+resolveAppModules();
 const hook = registerHooks({ resolve(specifier, context, next) {
   if (specifier === 'server-only') return mock('export {};');
   if (specifier === '@supabase/supabase-js') return mock('export const createClient = () => { globalThis.careDatabaseRoutingTest.previewCalls++; return { rpc: async () => ({ data: globalThis.careDatabaseRoutingTest.previewAvailable, error: globalThis.careDatabaseRoutingTest.previewAvailable ? null : {code:"OFFLINE"} }) }; };');
   if (specifier === '@/shared/integrations/supabase/server') return mock('export const createAdminSupabaseClient = () => { globalThis.careDatabaseRoutingTest.primaryCalls++; return { rpc: async () => ({data:true,error:null}) }; };');
-  if (specifier === '@/shared/lib/data-service') return mock('export const isDataServiceOnline = () => globalThis.careDatabaseRoutingTest.online;');
+  if (specifier === '@/shared/lib/data-service') return mock('export const isDataServiceOnline = () => globalThis.careDatabaseRoutingTest.online; export const isMysqlService = () => false;');
   if (specifier === './preview-database') return next('./preview-database.ts', context);
   return next(specifier, context);
 } });
-const { getCareAvailability } = await import('./database.ts');
+const { getCareAvailability } = await import('./store.ts');
 hook.deregister();
 const original = Object.fromEntries(['NODE_ENV', 'GASCOMP_CARE_PREVIEW_URL', 'GASCOMP_CARE_PREVIEW_KEY'].map(key => [key, process.env[key]]));
 beforeEach(() => {

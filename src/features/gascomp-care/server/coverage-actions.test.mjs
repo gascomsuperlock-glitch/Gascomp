@@ -1,19 +1,20 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { beforeEach, test } from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 const memberId = '12345678-abcd-1234-abcd-123456789abc';
 const coverageId = '12345678-abcd-1234-abcd-123456789def';
 const requestId = '12345678-abcd-1234-abcd-123456789fed';
 const state = { admin: false, origin: true, session: null, result: { data: [], error: null }, calls: [], unavailable: false };
 globalThis.careCoverageTest = state;
 const mock = source => ({ url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true });
+resolveAppModules();
 const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier === 'server-only') return mock('export {};');
   if (specifier === '@/features/auth/server/session') return mock('export const getAdminSession = async () => globalThis.careCoverageTest.admin;');
   if (specifier === './request-security') return mock('export const isCareSameOrigin = async () => globalThis.careCoverageTest.origin;');
   if (specifier === './session') return mock('export const getCareSession = async () => globalThis.careCoverageTest.session;');
-  if (specifier === './database') return mock(`export const careDatabase = () => { if(globalThis.careCoverageTest.unavailable) throw new Error('offline'); return {rpc:async(...args)=>{globalThis.careCoverageTest.calls.push(args); return globalThis.careCoverageTest.result;}}; };`);
-  if ((specifier.startsWith('./') || specifier.startsWith('../')) && !specifier.endsWith('.ts')) return next(`${specifier}.ts`, context);
+  if (specifier === './database') return mock(`export const memberColumns = ''; export const toCareMember = row => row; export const careDatabase = () => { if(globalThis.careCoverageTest.unavailable) throw new Error('offline'); return {rpc:async(...args)=>{globalThis.careCoverageTest.calls.push(args); return globalThis.careCoverageTest.result;}}; };`);
   return next(specifier, context);
 } });
 const { listCareCoverage, addCarePurchaseAction: purchase, recordCareClaimAction: claim } = await import('./coverage-actions.ts');

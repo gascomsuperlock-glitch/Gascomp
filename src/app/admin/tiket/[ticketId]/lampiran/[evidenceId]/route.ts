@@ -9,7 +9,7 @@ export const GET = whenDataServiceOnline(async (
   { params }: { params: Promise<{ ticketId: string; evidenceId: string }> },
 ) => {
   const privateHeaders = { "Cache-Control": "private, no-store" };
-  if (!(await getAdminSession("warranty"))) return new Response("Unauthorized", { status: 401, headers: privateHeaders });
+  if (!(await getAdminSession())) return new Response("Unauthorized", { status: 401, headers: privateHeaders });
   const { ticketId, evidenceId } = await params;
   if (!/^GWC-\d{8}-[A-F0-9]{6}$/.test(ticketId) || !/^[A-Za-z0-9-]+$/.test(evidenceId)) {
     return new Response("Evidence not found", { status: 404, headers: privateHeaders });
@@ -35,6 +35,6 @@ export const GET = whenDataServiceOnline(async (
   }
   return await warrantyEvidenceResponse(request, ticketId, evidenceId)
     ?? new Response("Evidence not found", { status: 404, headers: privateHeaders });
-}, "warranty");
+});
 
 export const HEAD = GET;

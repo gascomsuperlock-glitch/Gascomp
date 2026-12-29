@@ -4,6 +4,7 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { after, beforeEach, test } from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 
 const directory = await mkdtemp(path.join(os.tmpdir(), 'service-center-test-'));
 const state = { admin: false, configured: true, results: [], queries: [], revalidated: [], headers: new Headers() };
@@ -18,6 +19,7 @@ const db = { from(table) {
 } };
 globalThis.serviceCenterTest = { state, db };
 const mock = source => ({ url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true });
+resolveAppModules();
 const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier === 'server-only') return mock('export {};');
   if (specifier === 'next/headers') return mock('export const headers = async () => globalThis.serviceCenterTest.state.headers;');

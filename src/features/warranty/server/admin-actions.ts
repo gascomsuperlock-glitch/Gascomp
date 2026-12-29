@@ -9,7 +9,7 @@ export async function setWarrantyTicketStatusAction(
   ticketId: string,
   status: WarrantyTicketStatus,
 ): Promise<{ success: false; error: string } | { success: true; updatedAt: string }> {
-  if (!(await getAdminSession("warranty"))) return { success: false, error: "Your admin session has expired. Sign in again." };
+  if (!(await getAdminSession())) return { success: false, error: "Your admin session has expired. Sign in again." };
   if (typeof ticketId !== "string" || !/^GWC-\d{8}-[A-F0-9]{6}$/.test(ticketId) || !WARRANTY_TICKET_STATUSES.includes(status)) {
     return { success: false, error: "The ticket data is invalid." };
   }
@@ -29,7 +29,7 @@ export async function updateWarrantyTicketStatusAction(
   solution: WarrantySolution | undefined,
   done = false,
 ): Promise<{ success: false; error: string } | { success: true; updatedAt: string }> {
-  if (!(await getAdminSession("warranty"))) return { success: false, error: "Your admin session has expired. Sign in again." };
+  if (!(await getAdminSession())) return { success: false, error: "Your admin session has expired. Sign in again." };
   if (!/^GWC-\d{8}-[A-F0-9]{6}$/.test(ticketId) || typeof done !== "boolean" || (solution !== undefined && !isWarrantySolution(solution)) || (!done && solution === undefined)) {
     return { success: false, error: "The ticket data is invalid." };
   }
@@ -45,7 +45,7 @@ export async function updateWarrantyTicketStatusAction(
 }
 
 export async function deleteWarrantyTicketsAction(ticketIds: string[]): Promise<{ deletedIds: string[]; error?: string }> {
-  if (!(await getAdminSession("warranty"))) return { deletedIds: [], error: "Your admin session has expired. Sign in again." };
+  if (!(await getAdminSession())) return { deletedIds: [], error: "Your admin session has expired. Sign in again." };
   if (!Array.isArray(ticketIds) || !ticketIds.length || ticketIds.length > 100 || ticketIds.some((id) => typeof id !== "string" || !/^GWC-\d{8}-[A-F0-9]{6}$/.test(id))) {
     return { deletedIds: [], error: "Select between 1 and 100 valid tickets." };
   }

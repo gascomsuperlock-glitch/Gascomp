@@ -3,7 +3,10 @@ import "server-only";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { getAdminSession } from "@/features/auth/server/session";
+import { isMysqlService } from "@/shared/lib/data-service";
+import { isTrustedOrigin } from "@/shared/lib/request-guard";
 import { assistanceDatabase } from "./database";
+import { runAssistanceCommand } from "./mysql-command";
 import { isLanguage, isRecord, UUID_PATTERN, validateSnapshot } from "../model/validation";
 import { validateGeneratedResponse } from "../model/generated-response";
 
@@ -19,9 +22,7 @@ function enabled() { return process.env.GASCOMP_AI_ASSISTANCE_ENABLED === "true"
 function hash(value: string) { return createHash("sha256").update(value).digest("hex"); }
 function verifyOrigin(request: Request, required = true) {
   const origin = request.headers.get("origin");
-  const origins = new Set([new URL(request.url).origin]);
-  try { if (process.env.GASCOMP_PUBLIC_BASE_URL) origins.add(new URL(process.env.GASCOMP_PUBLIC_BASE_URL).origin); } catch { /* Ignore invalid configuration. */ }
-  if ((required && !origin) || (origin && !origins.has(origin)) || request.headers.get("sec-fetch-site") === "cross-site") throw new RequestError("Request origin is not allowed.", 403);
+  if ((required && !origin) || (origin && !isTrustedOrigin(request)) || request.headers.get("sec-fetch-site") === "cross-site") throw new RequestError("Request origin is not allowed.", 403);
 }
 async function body(request: Request, maximum = 8192) {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) throw new RequestError("JSON is required.", 415);
@@ -49,10 +50,20 @@ async function body(request: Request, maximum = 8192) {
 function keys(data: Record<string, unknown>, allowed: string[]) {
   if (Object.keys(data).some(key => !allowed.includes(key))) throw new RequestError("Unexpected request fields.", 400);
 }
+async function runCommand(action: string, payload: Record<string, unknown>): Promise<unknown> {
+  if (isMysqlService()) return runAssistanceCommand(action, payload);
+  const { data, error } = await assistanceDatabase().rpc("gascomp_ai_command", { action, payload });
+  if (error) throw error;
+  return data;
+}
 async function command(action: string, payload: Record<string, unknown>) {
-  const db = assistanceDatabase();
-  const { data, error } = await db.rpc("gascomp_ai_command", { action, payload });
-  if (error || !isRecord(data)) throw new RequestError("Assistant service is unavailable.", 503);
+  let data: unknown;
+  try { data = await runCommand(action, payload); }
+  catch (error) {
+    console.error("Assistant command failed", { action, code: (error as { code?: string } | null)?.code });
+    throw new RequestError("Assistant service is unavailable.", 503);
+  }
+  if (!isRecord(data)) throw new RequestError("Assistant service is unavailable.", 503);
   if (typeof data.error === "string") throw new RequestError(data.error, typeof data.status === "number" ? data.status : 503);
   return data;
 }

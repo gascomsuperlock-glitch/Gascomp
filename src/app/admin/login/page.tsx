@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default async function AdminLoginPage({ searchParams }: { searchParams: Promise<{ ticket?: string | string[] }> }) {
   const ticketId = parseTicketId((await searchParams).ticket);
-  const session = await getAdminSession("admin");
+  const session = await getAdminSession();
   if (session) redirect(adminTicketPath(ticketId));
 
   return (
@@ -39,7 +39,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           <p className="mt-7 text-[10px] font-extrabold tracking-[0.16em] text-[#0066ff]">RESTRICTED AREA</p>
           <h1 className="mt-2 text-3xl font-black tracking-[-0.045em]">Admin login</h1>
           <p className="mt-3 text-sm leading-6 text-[#758089]">Sign in to manage Gascomp product SKUs, tutorials, FAQs, and QR codes.</p>
-          {isDataServiceOnline("admin") ? (
+          {isDataServiceOnline() ? (
             <AdminLoginForm ticketId={ticketId} configured={isAuthConfigured()} />
           ) : (
             <p role="status" className="mt-6 rounded-2xl bg-[#fff6e5] p-4 text-sm font-semibold leading-6 text-[#6b4a00]">

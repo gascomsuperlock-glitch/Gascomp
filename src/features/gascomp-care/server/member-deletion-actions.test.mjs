@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
 import { beforeEach, test } from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 const one = '12345678-abcd-1234-abcd-123456789abc';
 const two = '12345678-abcd-1234-abcd-123456789def';
 const state = { admin: false, origin: true, calls: [], result: { data: { deletedIds: [one] }, error: null }, unavailable: false };
 globalThis.careDeletionTest = state;
 const mock = source => ({ url: `data:text/javascript,${encodeURIComponent(source)}`, shortCircuit: true });
+resolveAppModules();
 const hooks = registerHooks({ resolve(specifier, context, next) {
   if (specifier === '@/features/auth/server/session') return mock('export const getAdminSession = async () => globalThis.careDeletionTest.admin;');
   if (specifier === './request-security') return mock('export const isCareSameOrigin = async () => globalThis.careDeletionTest.origin;');
-  if (specifier === './database') return mock(`export const careDatabase = () => {if(globalThis.careDeletionTest.unavailable) throw new Error('offline'); return {rpc:async(...args)=>{globalThis.careDeletionTest.calls.push(args);return globalThis.careDeletionTest.result;}};};`);
-  if (specifier.startsWith('../') && !specifier.endsWith('.ts')) return next(`${specifier}.ts`, context);
+  if (specifier === './database') return mock(`export const memberColumns = ''; export const toCareMember = row => row; export const careDatabase = () => {if(globalThis.careDeletionTest.unavailable) throw new Error('offline'); return {rpc:async(...args)=>{globalThis.careDeletionTest.calls.push(args);return globalThis.careDeletionTest.result;}};};`);
   return next(specifier, context);
 } });
 const { deleteCareMembersAction: remove } = await import('./member-deletion-actions.ts');

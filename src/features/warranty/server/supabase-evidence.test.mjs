@@ -1,14 +1,8 @@
 import assert from "node:assert/strict";
-import { registerHooks } from "node:module";
 import { beforeEach, after, test } from "node:test";
+import { resolveAppModules } from "../../../shared/lib/test-modules.mjs";
 
-const hooks = registerHooks({ resolve(specifier, context, nextResolve) {
-  if (specifier === "server-only") return { url: "data:text/javascript,export {};", shortCircuit: true };
-  if (specifier === "@/shared/integrations/supabase/server") return { url: new URL("../../../shared/integrations/supabase/server.ts", import.meta.url).href, shortCircuit: true };
-  if (specifier === "./evidence-response") return { url: new URL("./evidence-response.ts", import.meta.url).href, shortCircuit: true };
-  if (specifier === "@/shared/lib/data-service") return { url: new URL("../../../shared/lib/data-service.ts", import.meta.url).href, shortCircuit: true };
-  return nextResolve(specifier, context);
-} });
+const hooks = resolveAppModules();
 const { supabaseEvidenceResponse } = await import("./supabase-evidence.ts");
 hooks.deregister();
 const originalFetch = globalThis.fetch;

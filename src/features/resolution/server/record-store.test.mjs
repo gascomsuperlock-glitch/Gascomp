@@ -4,7 +4,9 @@ import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { resolveAppModules } from '../../../shared/lib/test-modules.mjs';
 
+resolveAppModules();
 const hooks = registerHooks({
   resolve(specifier, context, next) {
     if (specifier === 'server-only') return { url: 'data:text/javascript,export {};', shortCircuit: true };

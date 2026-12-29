@@ -1,16 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { registerHooks } from "node:module";
 import { savedContentMatches } from "./save-readback.ts";
 import { createContentChanges, applyContentChanges } from "./content-changes.ts";
 import { createSaveResponse } from "./save-response.ts";
+import { resolveAppModules } from "../../../shared/lib/test-modules.mjs";
 
-const hooks = registerHooks({ resolve(specifier, context, next) {
-  if (specifier === "./save-readback") return { url: new URL("./save-readback.ts", import.meta.url).href, shortCircuit: true };
-  if (specifier === "./content-changes") return { url: new URL("./content-changes.ts", import.meta.url).href, shortCircuit: true };
-  if (specifier.startsWith(".") && !/\.[a-z]+$/.test(specifier)) return next(specifier + ".ts", context);
-  return next(specifier, context);
-} });
+const hooks = resolveAppModules();
 const { requestContentSave } = await import("./save-request.ts");
 const { readSaveRequest } = await import("./save-request-body.ts");
 hooks.deregister();
