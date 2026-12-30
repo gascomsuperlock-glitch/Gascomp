@@ -214,7 +214,8 @@ export const MYSQL_MIGRATIONS: readonly { id: string; statements: readonly strin
         PRIMARY KEY (singleton),
         CONSTRAINT ai_assistance_runtime_single CHECK (singleton = 1)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
-      "INSERT IGNORE INTO ai_assistance_runtime (singleton, paused, knowledge_ready, templates, worker_ready) VALUES (1, 0, 0, '[]', 0)",
+      // Starts paused: a worker may already be waiting for the site, and an admin decides when it answers customers.
+      "INSERT IGNORE INTO ai_assistance_runtime (singleton, paused, knowledge_ready, templates, worker_ready) VALUES (1, 1, 0, '[]', 0)",
       `CREATE TABLE IF NOT EXISTS ai_assistance_sessions (
         id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
         token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,

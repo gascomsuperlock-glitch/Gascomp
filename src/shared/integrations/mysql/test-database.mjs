@@ -145,7 +145,7 @@ export async function resetDatabase() {
   const { mysqlRun } = await import("./server.ts");
   await mysqlRun(async (db) => {
     for (const table of TABLES) await db.write(`DELETE FROM ${table}`);
-    await db.write("UPDATE ai_assistance_runtime SET paused = 0, knowledge_ready = 0, snapshot = NULL, snapshot_version = NULL, templates = '[]', worker_ready = 0, worker_version = NULL, heartbeat_at = NULL");
+    await db.write("UPDATE ai_assistance_runtime SET paused = 1, knowledge_ready = 0, snapshot = NULL, snapshot_version = NULL, templates = '[]', worker_ready = 0, worker_version = NULL, heartbeat_at = NULL");
   });
   faults.statements = [];
 }

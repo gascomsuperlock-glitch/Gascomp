@@ -6,7 +6,7 @@ const { mysqlRun, toSqlTime } = await import("../../../shared/integrations/mysql
 let instance = 0;
 // Each import with a new query is a fresh process: no remembered result.
 const start = async () => (await import(`./visibility.ts?${++instance}`)).isAssistantShown;
-const setWorker = (ready, heartbeat) => mysqlRun((db) => db.write("UPDATE ai_assistance_runtime SET knowledge_ready = 1, snapshot = '{}', snapshot_version = 'v', worker_ready = ?, worker_version = 'v', heartbeat_at = ?", [ready ? 1 : 0, toSqlTime(new Date(heartbeat).toISOString())]));
+const setWorker = (ready, heartbeat) => mysqlRun((db) => db.write("UPDATE ai_assistance_runtime SET paused = 0, knowledge_ready = 1, snapshot = '{}', snapshot_version = 'v', worker_ready = ?, worker_version = 'v', heartbeat_at = ?", [ready ? 1 : 0, toSqlTime(new Date(heartbeat).toISOString())]));
 beforeEach(async () => { await resetDatabase(); process.env.GASCOMP_AI_ASSISTANCE_ENABLED = "true"; });
 after(async () => { delete process.env.GASCOMP_AI_ASSISTANCE_ENABLED; await closeDatabase(); });
 

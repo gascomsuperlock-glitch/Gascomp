@@ -18,12 +18,22 @@ const snapshot = knowledge({ id: "general", answer: "General answer" }, { id: "d
 const tokenHash = "a".repeat(64);
 const past = (ms) => toSqlTime(new Date(Date.now() - ms).toISOString());
 async function goOnline(content = snapshot) {
+  await run("pause", { paused: false });
   await run("knowledge", { ready: true, snapshot: content });
   await run("heartbeat", { ready: true, knowledgeVersion: content.version });
 }
 const send = (text, change = {}) => run("send", { tokenHash, language: "en", requestId: randomUUID(), text, ...change });
 const complete = (job, result) => run("complete", { jobId: job.id, leaseToken: job.leaseToken, knowledgeVersion: job.knowledgeVersion, ...result });
 const lastMessage = async () => (await run("messages", { tokenHash, language: "en" })).messages.at(-1);
+
+test("a new database keeps the assistant paused, even when its worker is ready", async () => {
+  await run("knowledge", { ready: true, snapshot });
+  await run("heartbeat", { ready: true, knowledgeVersion: snapshot.version });
+  assert.equal(await isAssistanceReady(), false);
+  assert.equal((await run("status", {})).paused, true);
+  assert.equal((await run("pause", { paused: false })).paused, false);
+  assert.equal(await isAssistanceReady(), true);
+});
 
 test("a question is claimed once, answered from its source and shown in the conversation", async () => {
   await goOnline();
@@ -78,6 +88,7 @@ test("two different products only allow a clarification or a handoff", async () 
 });
 
 test("without a running worker every question goes to a person at once", async () => {
+  await run("pause", { paused: false });
   await run("session", { tokenHash, language: "en" });
   assert.deepEqual([(await send("Hello?")).availability, (await lastMessage()).role], ["unavailable", "user"]);
   await run("knowledge", { ready: true, snapshot });
